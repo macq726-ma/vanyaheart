@@ -10,8 +10,8 @@ const UI = {
     brandSub: 'FORMULA ATELIER',
     navProducts: 'Products', navLab: 'Formula Lab', navProcess: 'Process', navContact: 'Contact',
     heroKicker: 'OEM · ODM · PRIVATE LABEL',
-    heroTitle: 'Compose the formula<br>your brand deserves.',
-    heroSub: 'Eighteen cosmetic categories. Every finish, every efficacy, every shade — engineered to your brief, produced under ISO 22716.',
+    heroTitle: 'The atelier for<br><em>every cosmetic.</em>',
+    heroSub: 'Eighteen categories. Choose texture, finish, efficacy, shade and packaging — the brief is priced and timed while you build it.',
     heroMeta1: '18 categories', heroMeta2: 'MOQ from 2,000', heroMeta3: 'Sample in 7 days',
     railTitle: 'Categories', groupBase: 'Base', groupColor: 'Colour', groupSkin: 'Skincare',
     steps: 'steps', step: 'Step',
@@ -41,8 +41,8 @@ const UI = {
     brandSub: '配方工坊',
     navProducts: '产品', navLab: '配方工坊', navProcess: '流程', navContact: '联系',
     heroKicker: 'OEM · ODM · 贴牌定制',
-    heroTitle: '为你的品牌<br>调配一支专属配方。',
-    heroSub: '十八大品类，妆效、功效、色号逐项可选，按需求工程化开发，ISO 22716 体系生产。',
+    heroTitle: '每一件化妆品，<br><em>都在这里调配。</em>',
+    heroSub: '十八大品类，质地、妆效、功效、色号与包装逐项可选——边选边算起订量、打样费与周期。',
     heroMeta1: '18 个品类', heroMeta2: '2000 支起订', heroMeta3: '7 天出样',
     railTitle: '品类', groupBase: '底妆', groupColor: '色彩', groupSkin: '护肤',
     steps: '步', step: '第',
@@ -968,6 +968,15 @@ if (!CATS.some(c => c.id === state.cat)) state.cat = 'foundation';
 if (!state.picks) state.picks = {};
 if (!state.contact) state.contact = {};
 
+// deep link: /customize/?cat=lipstick
+try {
+  const q = new URLSearchParams(location.search);
+  const qc = q.get('cat');
+  if (qc && CATS.some(c => c.id === qc)) state.cat = qc;
+  if (q.get('lang') === 'zh') lang = 'zh';
+  if (q.get('lang') === 'en') lang = 'en';
+} catch (e) { /* ignore */ }
+
 const $ = (sel, root) => (root || document).querySelector(sel);
 const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
 const cat = () => CATS.find(c => c.id === state.cat) || CATS[0];
@@ -1036,9 +1045,10 @@ function renderStage() {
   const singleSteps = c.steps.filter(s => s.type === 'single' || s.type === 'shade');
 
   stage.innerHTML = `
-    <header class="stage-head">
-      <div>
-        <p class="kicker">${esc(UI[lang].navLab)}</p>
+    <header class="spotlight" data-group="${esc(c.group)}">
+      <div class="spot-orb"><span>${esc(c.mono)}</span></div>
+      <div class="spot-copy">
+        <p class="kicker">${esc(UI[lang].navLab)} · ${esc(UI[lang][c.group === 'base' ? 'groupBase' : c.group === 'color' ? 'groupColor' : 'groupSkin'])}</p>
         <h2 class="stage-title">${esc(L(c.name))}</h2>
         <p class="stage-sub">${esc(L(c.blurb))}</p>
       </div>
