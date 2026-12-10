@@ -963,7 +963,8 @@ try {
     if (parsed && typeof parsed === 'object') state = Object.assign(state, parsed);
   }
 } catch (e) { /* storage unavailable — continue */ }
-let lang = state.lang === 'zh' ? 'zh' : 'en';
+// 站点为纯英文站，锁定英文
+let lang = 'en';
 if (!CATS.some(c => c.id === state.cat)) state.cat = 'foundation';
 if (!state.picks) state.picks = {};
 if (!state.contact) state.contact = {};
@@ -973,8 +974,6 @@ try {
   const q = new URLSearchParams(location.search);
   const qc = q.get('cat');
   if (qc && CATS.some(c => c.id === qc)) state.cat = qc;
-  if (q.get('lang') === 'zh') lang = 'zh';
-  if (q.get('lang') === 'en') lang = 'en';
 } catch (e) { /* ignore */ }
 
 const $ = (sel, root) => (root || document).querySelector(sel);
@@ -1455,7 +1454,7 @@ function init() {
 
   const langBtn = $('#langToggle');
   if (langBtn) langBtn.addEventListener('click', () => {
-    lang = lang === 'en' ? 'zh' : 'en';
+    lang = 'en';
     save();
     applyLang();
   });

@@ -15,55 +15,177 @@
 
 <meta name="google-site-verification" content="MKRGpoPs-TyMj8IoGkATdz0q-k5Nlg2EXbRHwCCaoiU">
 <link rel="alternate" hreflang="en" href="https://vanyaheart.com/products/cleanser/">
-<link rel="alternate" hreflang="zh-CN" href="https://www.vanyaheart.cn/">
 <link rel="alternate" hreflang="x-default" href="https://vanyaheart.com/products/cleanser/">
 <style>
-:root{--ink:#141414;--muted:#5f6368;--line:#e3e3e0;--bg:#fdfdfb;--accent:#8a6a2f;--accent2:#f4efe4}
+:root{
+  --bg:#FBFAF7; --bg2:#F4F1EA;
+  --ink:#16140F; --ink2:#3A362E; --muted:#6E6A61;
+  --line:rgba(22,20,15,.09);
+  --glass:rgba(255,255,255,.55);
+  --glass-strong:rgba(255,255,255,.78);
+  --hair:rgba(255,255,255,.72);
+  --accent:#9A7B4F; --accent-deep:#6E5636; --accent-soft:#EFE7D8;
+  --shadow-sm:0 1px 2px rgba(22,20,15,.04);
+  --shadow-md:0 2px 6px rgba(22,20,15,.05), 0 18px 40px -24px rgba(22,20,15,.22);
+  --shadow-lg:0 2px 10px rgba(22,20,15,.06), 0 40px 80px -40px rgba(22,20,15,.28);
+  --r:18px; --r-lg:26px;
+}
 *{box-sizing:border-box}
-body{margin:0;font:16px/1.7 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
-a{color:var(--ink);text-decoration:none}
-a:hover{color:var(--accent)}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-header.site{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(253,253,251,.96);backdrop-filter:blur(6px);z-index:10}
-header.site .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:24px}
-.logo{font-weight:700;letter-spacing:.02em;font-size:17px}
+html{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{
+  margin:0; color:var(--ink);
+  font:16px/1.68 ui-sans-serif,-apple-system,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  background:
+    radial-gradient(980px 620px at 8% -8%, rgba(238,206,160,.55) 0%, rgba(238,206,160,0) 62%),
+    radial-gradient(820px 560px at 92% 4%, rgba(198,218,212,.62) 0%, rgba(198,218,212,0) 58%),
+    radial-gradient(760px 520px at 58% 102%, rgba(226,204,214,.45) 0%, rgba(226,204,214,0) 60%),
+    linear-gradient(180deg,#FCFBF8 0%, #F6F3ED 100%);
+  background-attachment:fixed;
+}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--accent-soft)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+/* ---- glass header ---- */
+header.site{
+  position:sticky;top:0;z-index:50;
+  background:color-mix(in srgb, var(--bg) 72%, transparent);
+  -webkit-backdrop-filter:saturate(180%) blur(22px);
+  backdrop-filter:saturate(180%) blur(22px);
+  border-bottom:1px solid var(--line);
+}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:28px}
+.logo{font-weight:640;letter-spacing:-.015em;font-size:16.5px}
 .logo span{color:var(--accent)}
-nav.main{display:flex;gap:22px;flex-wrap:wrap;font-size:14.5px}
-nav.main a{color:var(--muted)}
+nav.main{display:flex;gap:26px;font-size:14px;letter-spacing:.005em}
+nav.main a{color:var(--muted);transition:color .18s}
 nav.main a:hover{color:var(--ink)}
-.btn{display:inline-block;padding:11px 20px;border-radius:6px;background:var(--ink);color:#fff;font-size:14.5px;font-weight:600}
-.btn:hover{background:var(--accent);color:#fff}
-.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
-.hero{padding:72px 0 56px;border-bottom:1px solid var(--line)}
-.hero h1{font-size:44px;line-height:1.15;margin:0 0 18px;letter-spacing:-.02em;max-width:880px}
-.hero p.lead{font-size:18.5px;color:var(--muted);max-width:760px;margin:0 0 28px}
+
+/* ---- buttons ---- */
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:12px 22px;border-radius:999px;font-size:14.5px;font-weight:600;
+  color:#fff;background:linear-gradient(180deg,#242019,#12110D);
+  box-shadow:var(--shadow-sm), inset 0 1px 0 rgba(255,255,255,.14);
+  transition:transform .18s cubic-bezier(.2,.8,.2,1), box-shadow .18s, background .18s;
+}
+.btn:hover{transform:translateY(-1px);box-shadow:var(--shadow-md), inset 0 1px 0 rgba(255,255,255,.18)}
+.btn.ghost{
+  color:var(--ink);background:var(--glass);
+  -webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);
+  border:1px solid var(--hair);box-shadow:var(--shadow-sm);
+}
+.btn.ghost:hover{background:var(--glass-strong)}
+
+/* ---- hero ---- */
+.hero{padding:96px 0 64px;position:relative;overflow:hidden}
+.hero:before{
+  content:"";position:absolute;inset:-20% -10% auto -10%;height:520px;
+  background:
+    radial-gradient(420px 260px at 22% 38%, rgba(226,205,168,.55), transparent 70%),
+    radial-gradient(380px 240px at 72% 18%, rgba(205,216,212,.55), transparent 72%);
+  filter:blur(46px);pointer-events:none;
+}
+.hero .wrap{position:relative}
+.kicker{
+  display:inline-block;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--accent-deep);margin-bottom:22px;
+}
+.hero h1{
+  font-size:clamp(34px,4.6vw,56px);line-height:1.05;letter-spacing:-.038em;
+  font-weight:640;margin:0 0 24px;max-width:820px;
+}
+.hero p.lead{font-size:18px;line-height:1.66;color:var(--muted);max-width:666px;margin:0 0 34px}
 .hero .cta{display:flex;gap:12px;flex-wrap:wrap}
-section{padding:56px 0;border-bottom:1px solid var(--line)}
-h2{font-size:28px;letter-spacing:-.01em;margin:0 0 20px}
-h3{font-size:19px;margin:28px 0 10px}
-p{margin:0 0 16px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
-.card{border:1px solid var(--line);border-radius:10px;padding:18px 18px 16px;background:#fff;transition:.15s}
-.card:hover{border-color:var(--accent);transform:translateY(-2px)}
-.card b{display:block;font-size:16px;margin-bottom:4px}
-.card small{color:var(--muted);font-size:13.5px}
-table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14.5px}
-th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
-th{background:var(--accent2);font-weight:600}
-.answer{font-size:18px;line-height:1.65;border-left:3px solid var(--accent);padding:6px 0 6px 18px;margin:0 0 26px;background:linear-gradient(90deg,var(--accent2),transparent)}
+
+.stats{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:44px;
+  border-radius:var(--r);overflow:hidden;
+  background:linear-gradient(180deg,rgba(255,255,255,.72),rgba(255,255,255,.46));
+  -webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%);
+  border:1px solid var(--hair);box-shadow:var(--shadow-md);
+}
+.stats div{padding:20px 22px;border-right:1px solid var(--line)}
+.stats div:last-child{border-right:0}
+.stats b{display:block;font-size:26px;letter-spacing:-.03em;font-weight:640;color:var(--ink)}
+.stats span{display:block;font-size:12.5px;color:var(--muted);margin-top:3px;letter-spacing:.01em}
+@media (max-width:760px){ .stats{grid-template-columns:repeat(2,1fr)} .stats div:nth-child(2){border-right:0} }
+
+/* ---- sections ---- */
+section{padding:72px 0;border-top:1px solid var(--line)}
+section:first-of-type{border-top:0}
+h1{letter-spacing:-.03em;font-weight:640}
+h2{font-size:clamp(23px,2.6vw,31px);letter-spacing:-.028em;font-weight:620;margin:0 0 22px}
+h3{font-size:17.5px;letter-spacing:-.012em;margin:34px 0 10px;font-weight:620}
+p{margin:0 0 16px;color:var(--ink2)}
+
+/* ---- glass cards ---- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{
+  position:relative;border-radius:var(--r);padding:22px 22px 20px;
+  background:linear-gradient(180deg, rgba(255,255,255,.66), rgba(255,255,255,.42));
+  -webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%);
+  border:1px solid var(--hair);box-shadow:var(--shadow-sm);
+  transition:transform .22s cubic-bezier(.2,.8,.2,1), box-shadow .22s, border-color .22s, background .22s;
+}
+.card:hover{
+  transform:translateY(-3px);box-shadow:var(--shadow-md);
+  border-color:rgba(154,123,79,.35);background:var(--glass-strong);
+}
+.card b{display:block;font-size:15.5px;letter-spacing:-.012em;margin-bottom:5px;font-weight:620}
+.card small{color:var(--muted);font-size:12.5px;letter-spacing:.004em;white-space:nowrap}
+
+/* ---- tables ---- */
+table{width:100%;border-collapse:separate;border-spacing:0;margin:24px 0;font-size:14.5px;
+  border-radius:var(--r);overflow:hidden;background:var(--glass-strong);
+  border:1px solid var(--line);box-shadow:var(--shadow-sm)}
+th,td{padding:13px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:rgba(154,123,79,.07);font-weight:620;font-size:13.5px;letter-spacing:.01em;color:var(--ink)}
+tr:last-child td{border-bottom:0}
+
+/* ---- answer block ---- */
+.answer{
+  position:relative;font-size:17.5px;line-height:1.62;color:var(--ink);
+  padding:20px 24px 20px 26px;margin:0 0 30px;border-radius:var(--r);
+  background:linear-gradient(180deg, rgba(255,255,255,.74), rgba(255,255,255,.46));
+  -webkit-backdrop-filter:blur(28px) saturate(185%);backdrop-filter:blur(28px) saturate(185%);
+  border:1px solid var(--hair);box-shadow:var(--shadow-sm);
+}
+.answer:before{
+  content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:3px;
+  background:linear-gradient(180deg,var(--accent),rgba(154,123,79,.15));
+}
+
 ul.clean{list-style:none;padding:0}
-ul.clean li{padding:9px 0;border-bottom:1px solid var(--line)}
-dl.faq dt{font-weight:600;margin-top:22px}
-dl.faq dd{margin:6px 0 0;color:#333}
-footer.site{padding:44px 0;color:var(--muted);font-size:13.5px}
-footer.site .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-.crumb{font-size:13.5px;color:var(--muted);padding:18px 0 0}
-@media(max-width:720px){
-  .hero h1{font-size:31px}.hero{padding:44px 0 36px}nav.main{display:none}
-  section{padding:38px 0}h2{font-size:23px}
+ul.clean li{padding:14px 0;border-bottom:1px solid var(--line)}
+ul.clean li:last-child{border-bottom:0}
+ul.clean small{color:var(--muted)}
+
+dl.faq dt{font-weight:620;margin-top:26px;letter-spacing:-.01em}
+dl.faq dd{margin:8px 0 0;color:var(--ink2)}
+
+.crumb{font-size:13px;color:var(--muted);padding:26px 0 0;letter-spacing:.01em}
+.crumb a{color:var(--muted)}
+.crumb a:hover{color:var(--accent-deep)}
+
+/* ---- footer ---- */
+footer.site{
+  padding:64px 0 56px;margin-top:0;color:var(--muted);font-size:13.5px;
+  border-top:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(244,241,234,0),rgba(244,241,234,.7));
+}
+footer.site .wrap{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap}
+footer.site b{color:var(--ink);font-weight:600}
+footer.site a:hover{color:var(--accent-deep)}
+
+@media (max-width:760px){
+  .hero{padding:64px 0 52px}
+  section{padding:56px 0}
+  nav.main{display:none}
+  .wrap{padding:0 18px}
 }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Vanya Heart", "legalName": "Vanya Heart (Guangdong) International Trading Co., Ltd.", "alternateName": "梵雅之心", "url": "https://vanyaheart.com/", "description": "Vanya Heart is a formulation-led OEM/ODM partner for colour cosmetics and skincare, serving brands in the US, EU, UK and GCC.", "foundingDate": "2025", "telephone": "+86-131-4939-2728", "email": "hello@vanyaheart.com", "address": {"@type": "PostalAddress", "addressRegion": "Guangdong", "addressCountry": "CN"}, "areaServed": ["United States", "European Union", "United Kingdom", "GCC", "Southeast Asia"], "knowsAbout": ["cosmetics OEM", "private label cosmetics", "custom formulation", "colour cosmetics manufacturing"], "sameAs": ["https://vanyaheart.com", "https://www.vanyaheart.cn"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Vanya Heart", "legalName": "Vanya Heart (Guangdong) International Trading Co., Ltd.", "url": "https://vanyaheart.com/", "description": "Vanya Heart is a formulation-led OEM/ODM partner for colour cosmetics and skincare, serving brands in the US, EU, UK and GCC.", "foundingDate": "2025", "telephone": "+86-131-4939-2728", "email": "hello@vanyaheart.com", "address": {"@type": "PostalAddress", "addressRegion": "Guangdong", "addressCountry": "CN"}, "areaServed": ["United States", "European Union", "United Kingdom", "GCC", "Southeast Asia"], "knowsAbout": ["cosmetics OEM", "private label cosmetics", "custom formulation", "colour cosmetics manufacturing"], "sameAs": ["https://vanyaheart.com", "https://www.vanyaheart.cn"]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "Cleanser OEM Private Label", "brand": {"@type": "Brand", "name": "Vanya Heart"}, "description": "Cleanser OEM MOQ is 3,000–5,000 units, with 7–10 days for samples; surfactant systems are simple to formulate but pH and foam stability need separate validation.", "category": "Cosmetics", "offers": {"@type": "Offer", "availability": "https://schema.org/InStock", "seller": {"@type": "Organization", "name": "Vanya Heart"}}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What pH should a facial cleanser be?", "acceptedAnswer": {"@type": "Answer", "text": "4.5–6.5. Above 7 the surfactant strips barrier lipids faster than the skin can replace them."}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://vanyaheart.com/"}, {"@type": "ListItem", "position": 2, "name": "Products", "item": "https://vanyaheart.com/products/"}, {"@type": "ListItem", "position": 3, "name": "Cleanser", "item": "https://vanyaheart.com/products/cleanser/"}]}</script>
@@ -120,13 +242,15 @@ footer.site .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:
 <footer class="site"><div class="wrap">
   <div>
     <b>Vanya Heart</b><br>
-    Vanya Heart (Guangdong) International Trading Co., Ltd. · 梵雅之心（广东）国际贸易有限公司<br>
+    Vanya Heart (Guangdong) International Trading Co., Ltd.<br>
     Guangdong, China · hello@vanyaheart.com · +86-131-4939-2728
   </div>
   <div>
-    <a href="/products/">Products</a> · <a href="/process/">Process</a> ·
-    <a href="/compliance/">Compliance</a> · <a href="/faq/">FAQ</a> ·
-    <a href="https://www.vanyaheart.cn/">Chinese site</a>
+    <a href="/products/">Products</a> · <a href="/formulation/">Formulation</a> ·
+    <a href="/process/">Process</a> · <a href="/compliance/">Compliance</a><br>
+    <a href="/about/">About</a> · <a href="/blog/">Articles</a> ·
+    <a href="/faq/">FAQ</a> · <a href="/glossary/">Glossary</a> ·
+    <a href="/contact/">Contact</a>
   </div>
 </div></footer>
 </body>
