@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Formula Atelier — Custom Cosmetics OEM/ODM | Vanya Heart</title>
+<meta name="description" content="Build your own cosmetic formula online: 18 categories — foundation, cushion, lipstick, blush, eyeshadow, serum, cream, mask and more. Choose texture, finish, efficacy, shade and packaging; get MOQ, sample fee and lead time instantly. OEM/ODM private label by Vanya Heart.">
+<link rel="canonical" href="https://vanyaheart.com/customize/">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Formula Atelier — Build Your Custom Cosmetic | Vanya Heart">
+<meta property="og:description" content="Compose any cosmetic: 18 categories, every finish and efficacy, live MOQ, sample fee and lead time. OEM/ODM private label manufacturing.">
+<meta property="og:url" content="https://vanyaheart.com/customize/">
+<meta property="og:site_name" content="Vanya Heart">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://vanyaheart.com/assets/factory/workshop-1.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23e0c08a'/%3E%3Cstop offset='1' stop-color='%23a9803f'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='28' fill='white' text-anchor='middle'%3EV%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Custom Cosmetic Formula Atelier",
+  "serviceType": "Cosmetics OEM / ODM private label formulation",
+  "provider": {
+    "@type": "Organization",
+    "name": "Vanya Heart",
+    "url": "https://vanyaheart.com/"
+  },
+  "areaServed": "Worldwide",
+  "description": "Online configurator for custom cosmetics: foundation, cushion, concealer, powder, primer, sunscreen, lipstick, lip gloss, blush, eyeshadow, eyeliner, mascara, brow, serum, cream, mask, cleanser and makeup remover.",
+  "offers": {
+    "@type": "Offer",
+    "priceCurrency": "USD",
+    "price": "20",
+    "description": "Custom sample development, deductible from bulk order"
+  }
+}
+</script>
+</head>
+<body>
+
+<div class="ambient" aria-hidden="true">
+  <span class="orb orb-a"></span>
+  <span class="orb orb-b"></span>
+  <span class="orb orb-c"></span>
+  <span class="orb orb-d"></span>
+</div>
+<div class="grain" aria-hidden="true"></div>
+
+<div class="shell">
+
+  <nav class="nav">
+    <a class="nav-brand" href="https://vanyaheart.com/">
+      <b>VANYA HEART</b>
+      <span data-i18n="brandSub">FORMULA ATELIER</span>
+    </a>
+    <div class="nav-links">
+      <a href="https://vanyaheart.com/#products" data-i18n="navProducts">Products</a>
+      <a href="#lab" data-i18n="navLab">Formula Lab</a>
+      <a href="https://vanyaheart.com/#process" data-i18n="navProcess">Process</a>
+      <a href="https://vanyaheart.com/#inquiry" data-i18n="navContact">Contact</a>
+    </div>
+    <button class="lang" id="langToggle" type="button" aria-label="Switch language">中文</button>
+  </nav>
+
+  <header class="hero">
+    <p class="hero-kicker" data-i18n="heroKicker">OEM · ODM · PRIVATE LABEL</p>
+    <h1 data-i18n="heroTitle">The atelier for<br><em>every cosmetic.</em></h1>
+    <p class="hero-sub" data-i18n="heroSub">Eighteen categories. Choose texture, finish, efficacy, shade and packaging — the brief is priced and timed while you build it.</p>
+    <div class="hero-meta">
+      <span data-i18n="heroMeta1">18 categories</span>
+      <span data-i18n="heroMeta2">MOQ from 2,000</span>
+      <span data-i18n="heroMeta3">Sample in 7 days</span>
+    </div>
+  </header>
+
+  <div class="lab" id="lab">
+
+    <aside class="rail glass" id="rail" aria-label="Product categories"></aside>
+
+    <main class="stage" id="stage"></main>
+
+    <aside class="brief glass" id="brief" aria-labelledby="briefTitle">
+      <div class="brief-head">
+        <h2 class="brief-title" id="briefTitle" data-i18n="briefTitle">Your Formula Brief</h2>
+        <button class="brief-reset" id="btnReset" type="button" data-i18n="reset">Reset</button>
+      </div>
+
+      <div id="briefBody"></div>
+
+      <form class="contact" id="contactForm" autocomplete="on" novalidate>
+        <p class="contact-title" data-i18n="contactTitle">Where should we send the quote?</p>
+        <div class="field-row">
+          <div class="field">
+            <label for="c_name" data-label-en="Name" data-label-zh="姓名">Name</label>
+            <input id="c_name" name="name" type="text" data-ph-en="Your name" data-ph-zh="你的称呼" placeholder="Your name">
+          </div>
+          <div class="field">
+            <label for="c_brand" data-label-en="Brand / Company" data-label-zh="品牌 / 公司">Brand / Company</label>
+            <input id="c_brand" name="brand" type="text" data-ph-en="Brand name" data-ph-zh="品牌名称" placeholder="Brand name">
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="c_email" data-label-en="Email" data-label-zh="邮箱">Email</label>
+            <input id="c_email" name="email" type="email" data-ph-en="you@brand.com" data-ph-zh="you@brand.com" placeholder="you@brand.com">
+          </div>
+          <div class="field">
+            <label for="c_whatsapp" data-label-en="WhatsApp" data-label-zh="WhatsApp">WhatsApp</label>
+            <input id="c_whatsapp" name="whatsapp" type="tel" data-ph-en="+1 234 567 890" data-ph-zh="+86 138 0000 0000" placeholder="+1 234 567 890">
+          </div>
+        </div>
+        <div class="field">
+          <label for="c_notes" data-label-en="Notes" data-label-zh="补充说明">Notes</label>
+          <textarea id="c_notes" name="notes" data-ph-en="Target market, budget, timeline…" data-ph-zh="目标市场、预算、时间要求…" placeholder="Target market, budget, timeline…"></textarea>
+        </div>
+        <div class="actions">
+          <button class="btn btn-primary" id="btnSend" type="submit" data-i18n="send">Send brief on WhatsApp</button>
+          <a class="btn btn-ghost btn-pay" id="btnPay" href="#" target="_blank" rel="noopener" data-i18n="pay">Pay sample fee</a>
+          <div class="btn-row">
+            <button class="btn btn-ghost" id="btnCopy" type="button" data-i18n="copy">Copy</button>
+            <button class="btn btn-ghost" id="btnDownload" type="button" data-i18n="download">Download</button>
+            <button class="btn btn-ghost" id="btnPrint" type="button" data-i18n="print">Print</button>
+          </div>
+        </div>
+        <p class="footnote" data-i18n="footnote">All formulas are developed and filled by our partner GMPC / ISO 22716 facility. Certificates available on request.</p>
+      </form>
+    </aside>
+  </div>
+
+  <footer class="page-foot">
+    <span>© Vanya Heart · Formula Atelier</span>
+    <span><a href="https://wa.me/8613149392728">WhatsApp +86 131 4939 2728</a></span>
+  </footer>
+</div>
+
+<div class="jump" id="jumpBar">
+  <span id="jumpText">Your formula brief is ready</span>
+  <button id="btnJumpBrief" type="button">View brief</button>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="./app.js"></script>
+</body>
+</html>

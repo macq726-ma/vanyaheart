@@ -5,6 +5,7 @@
 ## Core pages
 - [About](https://vanyaheart.com/about/): legal entity, role, what we do and do not do
 - [Products](https://vanyaheart.com/products/): 18 categories with MOQ and lead times
+- [Formula Lab](https://vanyaheart.com/customize/): interactive configurator that prices a brief
 - [Formulation](https://vanyaheart.com/formulation/): colour matching, dispersion, stability
 - [Process](https://vanyaheart.com/process/): 10-week project timeline
 - [Compliance](https://vanyaheart.com/compliance/): EU, US, UK, GCC differences
