@@ -167,6 +167,33 @@ p{margin:0 0 16px;color:var(--ink2)}
 .steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}
 @media (max-width:860px){ .steps3{grid-template-columns:1fr} }
 
+/* ---------------- category chooser ---------------- */
+.grp{margin:0 0 46px}
+.grp h2{font-size:15px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
+  font-weight:600;margin:0 0 16px}
+.catgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:12px}
+.cat{
+  position:relative;display:block;padding:18px 18px 16px;border-radius:20px;
+  border:1px solid rgba(255,255,255,.85);
+  background:linear-gradient(150deg,rgba(255,255,255,.72),rgba(255,255,255,.42));
+  -webkit-backdrop-filter:blur(28px) saturate(190%);backdrop-filter:blur(28px) saturate(190%);
+  box-shadow:var(--sh1),inset 0 1px 0 rgba(255,255,255,.95);
+  transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s,background .22s;
+}
+.cat:hover{transform:translateY(-3px);box-shadow:var(--sh2),inset 0 1px 0 rgba(255,255,255,.95);
+  background:linear-gradient(150deg,rgba(255,255,255,.9),rgba(255,255,255,.6))}
+.cat .mono{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:34px;height:34px;border-radius:11px;margin-bottom:12px;
+  font-size:11.5px;font-weight:700;letter-spacing:.03em;color:#fff;
+  background:linear-gradient(160deg,#B99A6A,#8A6A40);box-shadow:inset 0 1px 0 rgba(255,255,255,.4)
+}
+.cat b{display:block;font-size:14.5px;font-weight:640;letter-spacing:-.012em;margin-bottom:3px}
+.cat small{display:block;font-size:12px;color:var(--muted)}
+.cat i{position:absolute;right:16px;bottom:14px;font-style:normal;color:var(--accent);
+  opacity:0;transform:translateX(-4px);transition:.2s}
+.cat:hover i{opacity:1;transform:translateX(0)}
+
 /* ---------------- tables ---------------- */
 table{
   width:100%;border-collapse:separate;border-spacing:0;margin:26px 0;font-size:14.5px;overflow:hidden;
@@ -242,7 +269,7 @@ footer.site a:hover{color:var(--accent-deep)}
 <header class="site"><div class="bar">
   <a class="logo" href="/">Vanya <span>Heart</span></a>
   <nav class="main"><a href="/">Home</a><a href="/products/">Products</a><a href="/customize/">Formula Lab</a><a href="/formulation/">Formulation</a><a href="/process/">Process</a><a href="/compliance/">Compliance</a><a href="/about/">About</a><a href="/blog/">Articles</a><a href="/contact/">Contact</a></nav>
-  <a class="btn" href="/customize/">Design yours</a>
+  <a class="btn" href="/design/">Design yours</a>
 </div></header>
 <main>
 
@@ -253,7 +280,7 @@ footer.site a:hover{color:var(--accent-deep)}
   and packaging in the Formula Lab and get a real MOQ, sample date and cost range before you
   talk to anyone.</p>
   <div class="cta">
-    <a class="btn btn-xl" href="/customize/">Design your product &nbsp;→</a>
+    <a class="btn btn-xl" href="/design/">Design your product &nbsp;→</a>
     <a class="btn btn-xl ghost" href="/contact/">Talk to a formulator</a>
   </div>
   <p class="hint">18 categories · MOQ from 2,000 units · first sample in 7–10 days · no account needed</p>
@@ -271,14 +298,14 @@ footer.site a:hover{color:var(--accent-deep)}
   at what volume, and at what price. The Formula Lab answers that in about three minutes,
   and produces a brief you can send to any supplier for comparison.</p>
   <div class="steps3">
-    <a class="card" href="/customize/"><b>1 · Pick a category</b>
+    <a class="card" href="/design/"><b>1 · Pick a category</b>
       <small>Foundation, lipstick, serum, mask — 18 formats</small></a>
-    <a class="card" href="/customize/"><b>2 · Set texture and finish</b>
+    <a class="card" href="/design/"><b>2 · Set texture and finish</b>
       <small>Each choice updates MOQ, sample fee and lead time</small></a>
-    <a class="card" href="/customize/"><b>3 · Get the brief</b>
+    <a class="card" href="/design/"><b>3 · Get the brief</b>
       <small>Cost range, timing, and a document to send</small></a>
   </div>
-  <p style="margin-top:30px"><a class="btn btn-xl" href="/customize/">Open the Formula Lab &nbsp;→</a></p>
+  <p style="margin-top:30px"><a class="btn btn-xl" href="/design/">Choose a category &nbsp;→</a></p>
 </div></section>
 
 <section><div class="wrap">
@@ -313,7 +340,7 @@ footer.site a:hover{color:var(--accent-deep)}
   <p>No sign-up, no sales call first. Choose the category and parameters, and the Formula Lab
   returns an MOQ, a sample fee and a lead time you can take to a budget meeting.</p>
   <div class="cta">
-    <a class="btn btn-xl" href="/customize/">Design your product &nbsp;→</a>
+    <a class="btn btn-xl" href="/design/">Design your product &nbsp;→</a>
     <a class="btn btn-xl ghost" href="mailto:macq726@gmail.com">Email macq726@gmail.com</a>
   </div>
 </div></div></section>
