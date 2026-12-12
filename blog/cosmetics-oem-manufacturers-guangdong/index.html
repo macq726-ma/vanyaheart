@@ -18,166 +18,230 @@
 <link rel="alternate" hreflang="x-default" href="https://vanyaheart.com/blog/cosmetics-oem-manufacturers-guangdong/">
 <style>
 :root{
-  --bg:#FBFAF7; --bg2:#F4F1EA;
-  --ink:#16140F; --ink2:#3A362E; --muted:#6E6A61;
-  --line:rgba(22,20,15,.09);
-  --glass:rgba(255,255,255,.55);
-  --glass-strong:rgba(255,255,255,.78);
-  --hair:rgba(255,255,255,.72);
-  --accent:#9A7B4F; --accent-deep:#6E5636; --accent-soft:#EFE7D8;
-  --shadow-sm:0 1px 2px rgba(22,20,15,.04);
-  --shadow-md:0 2px 6px rgba(22,20,15,.05), 0 18px 40px -24px rgba(22,20,15,.22);
-  --shadow-lg:0 2px 10px rgba(22,20,15,.06), 0 40px 80px -40px rgba(22,20,15,.28);
-  --r:18px; --r-lg:26px;
+  --ink:#141210; --ink2:#38342D; --muted:#6B665D;
+  --line:rgba(20,18,16,.10);
+  --accent:#8F6F45; --accent-deep:#6A5230;
+  --r:22px; --r-lg:30px; --r-xl:40px;
+  --sh1:0 1px 2px rgba(20,18,16,.05);
+  --sh2:0 4px 14px -6px rgba(20,18,16,.14), 0 26px 60px -34px rgba(20,18,16,.30);
+  --sh3:0 10px 30px -12px rgba(20,18,16,.20), 0 60px 120px -60px rgba(20,18,16,.42);
 }
 *{box-sizing:border-box}
-html{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+html{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;scroll-behavior:smooth}
 body{
-  margin:0; color:var(--ink);
+  margin:0;color:var(--ink);position:relative;min-height:100vh;background:#F7F4EE;
   font:16px/1.68 ui-sans-serif,-apple-system,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-  background:
-    radial-gradient(1200px 600px at 12% -10%, #F6EFE2 0%, rgba(246,239,226,0) 60%),
-    radial-gradient(900px 500px at 88% 0%, #EEF1F0 0%, rgba(238,241,240,0) 55%),
-    linear-gradient(180deg,#FCFBF8 0%, #F7F5F0 100%);
-  background-attachment:fixed;
 }
+body:before{
+  content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+    radial-gradient(50vw 42vw at 4% 0%,  rgba(240,206,164,.72) 0%, rgba(240,206,164,0) 60%),
+    radial-gradient(44vw 38vw at 96% 4%, rgba(168,214,199,.62) 0%, rgba(168,214,199,0) 58%),
+    radial-gradient(48vw 44vw at 84% 92%, rgba(196,182,226,.58) 0%, rgba(196,182,226,0) 60%),
+    radial-gradient(42vw 38vw at 10% 84%, rgba(236,196,196,.55) 0%, rgba(236,196,196,0) 62%),
+    radial-gradient(40vw 36vw at 50% 48%, rgba(190,210,236,.5) 0%, rgba(190,210,236,0) 64%),
+    linear-gradient(160deg,#FBF9F4 0%,#F2EFE9 100%);
+}
+body:after{
+  content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(30vw 30vw at 30% 30%, rgba(255,255,255,.55), transparent 65%),
+    radial-gradient(26vw 26vw at 72% 62%, rgba(255,255,255,.42), transparent 68%);
+  animation:drift 26s ease-in-out infinite alternate;
+}
+@keyframes drift{
+  0%{transform:translate3d(0,0,0) scale(1)}
+  100%{transform:translate3d(-4%,3%,0) scale(1.08)}
+}
+@media (prefers-reduced-motion:reduce){body:after{animation:none}}
+
 a{color:inherit;text-decoration:none}
-::selection{background:var(--accent-soft)}
+::selection{background:rgba(143,111,69,.18)}
 .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
 
-/* ---- glass header ---- */
-header.site{
-  position:sticky;top:0;z-index:50;
-  background:color-mix(in srgb, var(--bg) 72%, transparent);
-  -webkit-backdrop-filter:saturate(180%) blur(22px);
-  backdrop-filter:saturate(180%) blur(22px);
-  border-bottom:1px solid var(--line);
+/* ---------------- glass base ---------------- */
+.glass{
+  position:relative;border-radius:var(--r);isolation:isolate;
+  background:linear-gradient(150deg,rgba(255,255,255,.62),rgba(255,255,255,.32) 52%,rgba(255,255,255,.48));
+  -webkit-backdrop-filter:blur(34px) saturate(200%);backdrop-filter:blur(34px) saturate(200%);
+  box-shadow:var(--sh2),inset 0 1px 0 rgba(255,255,255,.92),inset 0 -1px 0 rgba(255,255,255,.35);
 }
-header.site .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:28px}
-.logo{font-weight:640;letter-spacing:-.015em;font-size:16.5px}
+.glass:before{
+  content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;z-index:1;pointer-events:none;
+  background:linear-gradient(150deg,rgba(255,255,255,.98),rgba(255,255,255,.16) 38%,rgba(255,255,255,.05) 62%,rgba(255,255,255,.75));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;
+}
+.glass:after{
+  content:"";position:absolute;left:8%;right:8%;top:0;height:44%;border-radius:inherit;pointer-events:none;z-index:0;opacity:.75;
+  background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0));
+  -webkit-mask:linear-gradient(180deg,#000,transparent);mask:linear-gradient(180deg,#000,transparent);
+}
+
+/* ---------------- header ---------------- */
+header.site{position:sticky;top:14px;z-index:60;max-width:1120px;margin:14px auto 0;padding:0 24px}
+header.site .bar{
+  display:flex;align-items:center;justify-content:space-between;gap:26px;height:64px;padding:0 10px 0 24px;border-radius:999px;
+  background:linear-gradient(150deg,rgba(255,255,255,.68),rgba(255,255,255,.34));
+  -webkit-backdrop-filter:blur(32px) saturate(200%);backdrop-filter:blur(32px) saturate(200%);
+  box-shadow:var(--sh2),inset 0 1px 0 rgba(255,255,255,.95);
+  border:1px solid rgba(255,255,255,.7);
+}
+.logo{font-weight:650;letter-spacing:-.015em;font-size:16.5px}
 .logo span{color:var(--accent)}
-nav.main{display:flex;gap:26px;font-size:14px;letter-spacing:.005em}
+nav.main{display:flex;gap:24px;font-size:14px}
 nav.main a{color:var(--muted);transition:color .18s}
 nav.main a:hover{color:var(--ink)}
 
-/* ---- buttons ---- */
+/* ---------------- buttons ---------------- */
 .btn{
-  display:inline-flex;align-items:center;gap:8px;
-  padding:12px 22px;border-radius:999px;font-size:14.5px;font-weight:600;
-  color:#fff;background:linear-gradient(180deg,#242019,#12110D);
-  box-shadow:var(--shadow-sm), inset 0 1px 0 rgba(255,255,255,.14);
-  transition:transform .18s cubic-bezier(.2,.8,.2,1), box-shadow .18s, background .18s;
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  padding:13px 24px;border-radius:999px;font-size:14.5px;font-weight:600;line-height:1;
+  color:#fff;background:linear-gradient(180deg,#2A241C,#12100C);
+  box-shadow:0 1px 2px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.18),0 10px 24px -14px rgba(20,18,16,.7);
+  transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s;
 }
-.btn:hover{transform:translateY(-1px);box-shadow:var(--shadow-md), inset 0 1px 0 rgba(255,255,255,.18)}
+.btn:hover{transform:translateY(-1.5px);box-shadow:0 2px 6px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.24),0 18px 34px -16px rgba(20,18,16,.65)}
 .btn.ghost{
-  color:var(--ink);background:var(--glass);
-  -webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);
-  border:1px solid var(--hair);box-shadow:var(--shadow-sm);
+  color:var(--ink);border:1px solid rgba(255,255,255,.9);
+  background:linear-gradient(150deg,rgba(255,255,255,.8),rgba(255,255,255,.48));
+  -webkit-backdrop-filter:blur(24px) saturate(190%);backdrop-filter:blur(24px) saturate(190%);
+  box-shadow:var(--sh1),inset 0 1px 0 rgba(255,255,255,.95);
 }
-.btn.ghost:hover{background:var(--glass-strong)}
+.btn.ghost:hover{background:linear-gradient(150deg,rgba(255,255,255,.92),rgba(255,255,255,.62))}
+.btn-xl{
+  padding:19px 40px;font-size:17px;letter-spacing:-.01em;
+  box-shadow:0 3px 10px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.22),0 26px 50px -22px rgba(20,18,16,.8);
+}
+.btn-xl:hover{transform:translateY(-2px)}
+.btn-xl.ghost{box-shadow:var(--sh2),inset 0 1px 0 rgba(255,255,255,.95);color:var(--ink)}
 
-/* ---- hero ---- */
-.hero{padding:108px 0 84px;position:relative;overflow:hidden}
-.hero:before{
-  content:"";position:absolute;inset:-20% -10% auto -10%;height:520px;
-  background:
-    radial-gradient(420px 260px at 22% 38%, rgba(226,205,168,.55), transparent 70%),
-    radial-gradient(380px 240px at 72% 18%, rgba(205,216,212,.55), transparent 72%);
-  filter:blur(46px);pointer-events:none;
-}
-.hero .wrap{position:relative}
+/* ---------------- hero ---------------- */
+.hero{padding:82px 0 34px;position:relative}
+.hero .panel{padding:54px 54px 46px;border-radius:var(--r-xl)}
 .kicker{
-  display:inline-block;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;
-  color:var(--accent-deep);margin-bottom:22px;
+  display:inline-flex;align-items:center;gap:8px;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--accent-deep);margin-bottom:24px;padding:7px 15px;border-radius:999px;
+  background:rgba(255,255,255,.58);border:1px solid rgba(255,255,255,.9);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
 }
-.hero h1{
-  font-size:clamp(34px,5vw,58px);line-height:1.06;letter-spacing:-.035em;
-  font-weight:640;margin:0 0 22px;max-width:900px;
-}
-.hero p.lead{font-size:18px;line-height:1.66;color:var(--muted);max-width:666px;margin:0 0 34px}
-.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero h1{font-size:clamp(33px,4.4vw,54px);line-height:1.045;letter-spacing:-.04em;font-weight:645;margin:0 0 22px;max-width:830px}
+.hero p.lead{font-size:17.5px;line-height:1.66;color:var(--ink2);max-width:640px;margin:0 0 34px}
+.hero .cta{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.hero .hint{font-size:13px;color:var(--muted);margin-top:18px}
 
-/* ---- sections ---- */
-section{padding:84px 0;border-top:1px solid var(--line)}
-section:first-of-type{border-top:0}
-h1{letter-spacing:-.03em;font-weight:640}
-h2{font-size:clamp(23px,2.6vw,31px);letter-spacing:-.028em;font-weight:620;margin:0 0 22px}
-h3{font-size:17.5px;letter-spacing:-.012em;margin:34px 0 10px;font-weight:620}
+/* ---------------- stats ---------------- */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:44px}
+.stats .cell{
+  padding:20px 22px;border-radius:var(--r-lg);border:1px solid rgba(255,255,255,.85);
+  background:linear-gradient(150deg,rgba(255,255,255,.72),rgba(255,255,255,.42));
+  -webkit-backdrop-filter:blur(28px) saturate(190%);backdrop-filter:blur(28px) saturate(190%);
+  box-shadow:var(--sh1),inset 0 1px 0 rgba(255,255,255,.95);
+}
+.stats b{display:block;font-size:27px;letter-spacing:-.035em;font-weight:650;line-height:1.2}
+.stats span{display:block;font-size:12.5px;color:var(--muted);margin-top:2px;line-height:1.45}
+
+/* ---------------- sections ---------------- */
+section{padding:74px 0;position:relative}
+h1{letter-spacing:-.035em;font-weight:645}
+h2{font-size:clamp(23px,2.5vw,30px);letter-spacing:-.03em;font-weight:635;margin:0 0 22px}
+h3{font-size:17px;letter-spacing:-.012em;margin:32px 0 9px;font-weight:635}
 p{margin:0 0 16px;color:var(--ink2)}
 
-/* ---- glass cards ---- */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+/* ---------------- cards ---------------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(252px,1fr));gap:16px}
 .card{
-  position:relative;border-radius:var(--r);padding:22px 22px 20px;
-  background:var(--glass);
-  -webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);
-  border:1px solid var(--hair);box-shadow:var(--shadow-sm);
-  transition:transform .22s cubic-bezier(.2,.8,.2,1), box-shadow .22s, border-color .22s, background .22s;
+  display:block;padding:22px 22px 20px;border-radius:var(--r-lg);border:1px solid rgba(255,255,255,.85);
+  background:linear-gradient(150deg,rgba(255,255,255,.68),rgba(255,255,255,.38));
+  -webkit-backdrop-filter:blur(30px) saturate(195%);backdrop-filter:blur(30px) saturate(195%);
+  box-shadow:var(--sh1),inset 0 1px 0 rgba(255,255,255,.95);
+  transition:transform .24s cubic-bezier(.2,.8,.2,1),box-shadow .24s,background .24s;
 }
 .card:hover{
-  transform:translateY(-3px);box-shadow:var(--shadow-md);
-  border-color:rgba(154,123,79,.35);background:var(--glass-strong);
+  transform:translateY(-4px);box-shadow:var(--sh2),inset 0 1px 0 rgba(255,255,255,.95);
+  background:linear-gradient(150deg,rgba(255,255,255,.86),rgba(255,255,255,.56));
 }
-.card b{display:block;font-size:15.5px;letter-spacing:-.012em;margin-bottom:5px;font-weight:620}
-.card small{color:var(--muted);font-size:13px}
+.card b{display:block;font-size:15.5px;letter-spacing:-.012em;margin-bottom:5px;font-weight:640}
+.card small{color:var(--muted);font-size:12.5px;line-height:1.5;display:block}
 
-/* ---- tables ---- */
-table{width:100%;border-collapse:separate;border-spacing:0;margin:24px 0;font-size:14.5px;
-  border-radius:var(--r);overflow:hidden;background:var(--glass-strong);
-  border:1px solid var(--line);box-shadow:var(--shadow-sm)}
-th,td{padding:13px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
-th{background:rgba(154,123,79,.07);font-weight:620;font-size:13.5px;letter-spacing:.01em;color:var(--ink)}
+.steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}
+@media (max-width:860px){ .steps3{grid-template-columns:1fr} }
+
+/* ---------------- tables ---------------- */
+table{
+  width:100%;border-collapse:separate;border-spacing:0;margin:26px 0;font-size:14.5px;overflow:hidden;
+  border-radius:var(--r-lg);border:1px solid rgba(255,255,255,.85);
+  background:linear-gradient(150deg,rgba(255,255,255,.74),rgba(255,255,255,.46));
+  -webkit-backdrop-filter:blur(28px) saturate(190%);backdrop-filter:blur(28px) saturate(190%);
+  box-shadow:var(--sh2),inset 0 1px 0 rgba(255,255,255,.95);
+}
+th,td{padding:14px 18px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:rgba(255,255,255,.5);font-weight:640;font-size:12.5px;letter-spacing:.03em;text-transform:uppercase;color:var(--muted)}
 tr:last-child td{border-bottom:0}
 
-/* ---- answer block ---- */
+/* ---------------- answer ---------------- */
 .answer{
-  position:relative;font-size:17.5px;line-height:1.62;color:var(--ink);
-  padding:20px 24px 20px 26px;margin:0 0 30px;border-radius:var(--r);
-  background:var(--glass);
-  -webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%);
-  border:1px solid var(--hair);box-shadow:var(--shadow-sm);
+  position:relative;font-size:17px;line-height:1.62;color:var(--ink);padding:22px 26px 22px 28px;margin:0 0 32px;
+  border-radius:var(--r-lg);border:1px solid rgba(255,255,255,.9);
+  background:linear-gradient(150deg,rgba(255,255,255,.8),rgba(255,255,255,.5));
+  -webkit-backdrop-filter:blur(30px) saturate(195%);backdrop-filter:blur(30px) saturate(195%);
+  box-shadow:var(--sh2),inset 0 1px 0 rgba(255,255,255,.95);
 }
 .answer:before{
-  content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:3px;
-  background:linear-gradient(180deg,var(--accent),rgba(154,123,79,.15));
+  content:"";position:absolute;left:0;top:16px;bottom:16px;width:3px;border-radius:0 3px 3px 0;
+  background:linear-gradient(180deg,var(--accent),rgba(143,111,69,.2));
 }
 
 ul.clean{list-style:none;padding:0}
-ul.clean li{padding:14px 0;border-bottom:1px solid var(--line)}
+ul.clean li{padding:15px 0;border-bottom:1px solid var(--line)}
 ul.clean li:last-child{border-bottom:0}
 ul.clean small{color:var(--muted)}
-
-dl.faq dt{font-weight:620;margin-top:26px;letter-spacing:-.01em}
-dl.faq dd{margin:8px 0 0;color:var(--ink2)}
-
-.crumb{font-size:13px;color:var(--muted);padding:26px 0 0;letter-spacing:.01em}
-.crumb a{color:var(--muted)}
+dl.faq dt{font-weight:640;margin-top:28px;letter-spacing:-.01em}
+dl.faq dd{margin:9px 0 0;color:var(--ink2)}
+.crumb{font-size:13px;color:var(--muted);padding:30px 0 0}
 .crumb a:hover{color:var(--accent-deep)}
 
-/* ---- footer ---- */
-footer.site{
-  padding:64px 0 56px;margin-top:0;color:var(--muted);font-size:13.5px;
-  border-top:1px solid var(--line);
-  background:linear-gradient(180deg,rgba(244,241,234,0),rgba(244,241,234,.7));
+/* ---------------- CTA block ---------------- */
+.cta-block{
+  padding:64px 56px;border-radius:var(--r-xl);text-align:center;border:1px solid rgba(255,255,255,.9);
+  background:linear-gradient(150deg,rgba(255,255,255,.74),rgba(255,255,255,.42));
+  -webkit-backdrop-filter:blur(34px) saturate(200%);backdrop-filter:blur(34px) saturate(200%);
+  box-shadow:var(--sh3),inset 0 1px 0 rgba(255,255,255,.95);
 }
-footer.site .wrap{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap}
-footer.site b{color:var(--ink);font-weight:600}
+.cta-block h2{font-size:clamp(25px,3vw,36px);letter-spacing:-.035em;margin-bottom:14px}
+.cta-block p{max-width:560px;margin:0 auto 30px;font-size:16.5px}
+.cta-block .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+/* ---------------- footer ---------------- */
+footer.site{padding:66px 0 56px;color:var(--muted);font-size:13.5px}
+footer.site .bar{
+  padding:34px 36px;border-radius:var(--r-lg);border:1px solid rgba(255,255,255,.8);
+  background:linear-gradient(150deg,rgba(255,255,255,.62),rgba(255,255,255,.34));
+  -webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%);
+  box-shadow:var(--sh1),inset 0 1px 0 rgba(255,255,255,.9);
+  display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap;
+}
+footer.site b{color:var(--ink);font-weight:640}
 footer.site a:hover{color:var(--accent-deep)}
 
-@media (max-width:760px){
-  .hero{padding:64px 0 52px}
-  section{padding:56px 0}
+@media (max-width:860px){
+  .hero{padding:44px 0 20px}
+  .hero .panel{padding:32px 22px 28px;border-radius:var(--r-lg)}
+  section{padding:52px 0}
+  .stats{grid-template-columns:repeat(2,1fr)}
   nav.main{display:none}
-  .wrap{padding:0 18px}
+  .cta-block{padding:42px 22px}
+  .wrap,header.site{padding:0 16px}
+  .btn-xl{padding:17px 28px;font-size:16px;width:100%}
 }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Vanya Heart", "legalName": "Vanya Heart (Guangdong) International Trading Co., Ltd.", "url": "https://vanyaheart.com/", "description": "Vanya Heart is a formulation-led OEM/ODM partner for colour cosmetics and skincare, serving brands in the US, EU, UK and GCC.", "foundingDate": "2025", "telephone": "+86-131-4939-2728", "email": "hello@vanyaheart.com", "address": {"@type": "PostalAddress", "addressRegion": "Guangdong", "addressCountry": "CN"}, "areaServed": ["United States", "European Union", "United Kingdom", "GCC", "Southeast Asia"], "knowsAbout": ["cosmetics OEM", "private label cosmetics", "custom formulation", "colour cosmetics manufacturing"], "sameAs": ["https://vanyaheart.com", "https://www.vanyaheart.cn"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Vanya Heart", "legalName": "Vanya Heart (Guangdong) International Trading Co., Ltd.", "url": "https://vanyaheart.com/", "description": "Vanya Heart is a formulation-led OEM/ODM partner for colour cosmetics and skincare, serving brands in the US, EU, UK and GCC.", "foundingDate": "2025", "telephone": "+86-131-4939-2728", "email": "macq726@gmail.com", "address": {"@type": "PostalAddress", "addressRegion": "Guangdong", "addressCountry": "CN"}, "areaServed": ["United States", "European Union", "United Kingdom", "GCC", "Southeast Asia"], "knowsAbout": ["cosmetics OEM", "private label cosmetics", "custom formulation", "colour cosmetics manufacturing"], "sameAs": ["https://vanyaheart.com", "https://www.vanyaheart.cn"]}</script>
 </head>
 <body>
-<header class="site"><div class="wrap">
+<header class="site"><div class="bar">
   <a class="logo" href="/">Vanya <span>Heart</span></a>
   <nav class="main"><a href="/">Home</a><a href="/products/">Products</a><a href="/customize/">Formula Lab</a><a href="/formulation/">Formulation</a><a href="/process/">Process</a><a href="/compliance/">Compliance</a><a href="/about/">About</a><a href="/blog/">Articles</a><a href="/contact/">Contact</a></nav>
-  <a class="btn" href="/contact/">Request a quote</a>
+  <a class="btn" href="/customize/">Design yours</a>
 </div></header>
 <main>
 <nav class="nav"><a href='/'>Home</a> · <a href='/products/'>Products</a> · <a href='/formulation/'>Formulation</a> · <a href='/process/'>Process</a> · <a href='/compliance/'>Compliance</a> · <a href='/about/'>About</a> · <a href='/blog/'>Articles</a> · <a href='/contact/'>Contact</a></nav>
@@ -228,11 +292,11 @@ footer.site a:hover{color:var(--accent-deep)}
 </article>
 <nav class="nav" style="margin-top:36px"><a href="/blog/">← All articles</a></nav>
 </main>
-<footer class="site"><div class="wrap">
+<footer class="site"><div class="wrap"><div class="bar">
   <div>
     <b>Vanya Heart</b><br>
     Vanya Heart (Guangdong) International Trading Co., Ltd.<br>
-    Guangdong, China · hello@vanyaheart.com · +86-131-4939-2728
+    Guangdong, China · macq726@gmail.com · +86-131-4939-2728
   </div>
   <div>
     <a href="/products/">Products</a> · <a href="/formulation/">Formulation</a> ·
@@ -241,6 +305,6 @@ footer.site a:hover{color:var(--accent-deep)}
     <a href="/faq/">FAQ</a> · <a href="/glossary/">Glossary</a> ·
     <a href="/contact/">Contact</a>
   </div>
-</div></footer>
+</div></div></footer>
 </body>
 </html>

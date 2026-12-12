@@ -36,10 +36,12 @@ body {
   font: 15px/1.65 var(--sans);
   -webkit-font-smoothing: antialiased;
   background:
-    radial-gradient(1100px 760px at 6% -8%, #fbe9dd 0%, rgba(251, 233, 221, 0) 58%),
-    radial-gradient(980px 700px at 96% 2%, #e6eef6 0%, rgba(230, 238, 246, 0) 55%),
-    radial-gradient(900px 900px at 52% 108%, #f7e7d8 0%, rgba(247, 231, 216, 0) 60%),
-    linear-gradient(180deg, #f8f3ed 0%, #f4ede5 100%);
+    radial-gradient(50vw 42vw at 4% 0%,   rgba(240,206,164,.72) 0%, rgba(240,206,164,0) 60%),
+    radial-gradient(44vw 38vw at 96% 4%,  rgba(168,214,199,.62) 0%, rgba(168,214,199,0) 58%),
+    radial-gradient(48vw 44vw at 84% 92%, rgba(196,182,226,.58) 0%, rgba(196,182,226,0) 60%),
+    radial-gradient(42vw 38vw at 10% 84%, rgba(236,196,196,.55) 0%, rgba(236,196,196,0) 62%),
+    radial-gradient(40vw 36vw at 50% 48%, rgba(190,210,236,.50) 0%, rgba(190,210,236,0) 64%),
+    linear-gradient(160deg, #FBF9F4 0%, #F2EFE9 100%);
   background-attachment: fixed;
   min-height: 100vh;
   overflow-x: hidden;
