@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Choose a Category — Build Your Cosmetic | Vanya Heart</title>
-<meta name="description" content="Pick one of eighteen cosmetic categories, then configure texture, finish, efficacy and packaging to get an MOQ, sample fee and lead time.">
+<meta name="description" content="Eighteen cosmetic categories. Pick one and configure shade, texture, packaging and quantity to get MOQ, sample fee and lead time.">
 <link rel="canonical" href="https://vanyaheart.com/design/">
 <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Choose a Category — Build Your Cosmetic | Vanya Heart">
-<meta property="og:description" content="Pick one of eighteen cosmetic categories, then configure texture, finish, efficacy and packaging to get an MOQ, sample fee and lead time.">
+<meta property="og:description" content="Eighteen cosmetic categories. Pick one and configure shade, texture, packaging and quantity to get MOQ, sample fee and lead time.">
 <meta property="og:url" content="https://vanyaheart.com/design/">
 <meta property="og:site_name" content="Vanya Heart">
 
@@ -168,31 +168,27 @@ p{margin:0 0 16px;color:var(--ink2)}
 @media (max-width:860px){ .steps3{grid-template-columns:1fr} }
 
 /* ---------------- category chooser ---------------- */
-.grp{margin:0 0 46px}
-.grp h2{font-size:15px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
-  font-weight:600;margin:0 0 16px}
-.catgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:12px}
+.catlist{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .cat{
-  position:relative;display:block;padding:18px 18px 16px;border-radius:20px;
+  position:relative;display:block;padding:30px 30px 28px;border-radius:26px;
   border:1px solid rgba(255,255,255,.85);
-  background:linear-gradient(150deg,rgba(255,255,255,.72),rgba(255,255,255,.42));
-  -webkit-backdrop-filter:blur(28px) saturate(190%);backdrop-filter:blur(28px) saturate(190%);
+  background:linear-gradient(150deg,rgba(255,255,255,.74),rgba(255,255,255,.44));
+  -webkit-backdrop-filter:blur(30px) saturate(195%);backdrop-filter:blur(30px) saturate(195%);
   box-shadow:var(--sh1),inset 0 1px 0 rgba(255,255,255,.95);
-  transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s,background .22s;
+  transition:transform .24s cubic-bezier(.2,.8,.2,1),box-shadow .24s,background .24s;
 }
-.cat:hover{transform:translateY(-3px);box-shadow:var(--sh2),inset 0 1px 0 rgba(255,255,255,.95);
-  background:linear-gradient(150deg,rgba(255,255,255,.9),rgba(255,255,255,.6))}
-.cat .mono{
-  display:inline-flex;align-items:center;justify-content:center;
-  width:34px;height:34px;border-radius:11px;margin-bottom:12px;
-  font-size:11.5px;font-weight:700;letter-spacing:.03em;color:#fff;
-  background:linear-gradient(160deg,#B99A6A,#8A6A40);box-shadow:inset 0 1px 0 rgba(255,255,255,.4)
-}
-.cat b{display:block;font-size:14.5px;font-weight:640;letter-spacing:-.012em;margin-bottom:3px}
-.cat small{display:block;font-size:12px;color:var(--muted)}
-.cat i{position:absolute;right:16px;bottom:14px;font-style:normal;color:var(--accent);
-  opacity:0;transform:translateX(-4px);transition:.2s}
-.cat:hover i{opacity:1;transform:translateX(0)}
+.cat:hover{transform:translateY(-4px);box-shadow:var(--sh2),inset 0 1px 0 rgba(255,255,255,.95);
+  background:linear-gradient(150deg,rgba(255,255,255,.92),rgba(255,255,255,.62))}
+.cat-name{display:block;font-size:clamp(19px,1.8vw,23px);font-weight:645;letter-spacing:-.028em;
+  margin-bottom:12px;line-height:1.2}
+.cat-meta{display:block;font-size:13px;color:var(--muted);letter-spacing:.01em}
+.cat-price{display:block;font-size:15px;margin-top:10px;color:var(--ink2);font-weight:600;letter-spacing:-.01em}
+.cat-price i{font-style:normal;font-weight:400;font-size:12.5px;color:var(--muted)}
+.cat-go{position:absolute;right:26px;top:50%;transform:translateY(-50%) translateX(-6px);
+  font-size:18px;color:var(--accent);opacity:0;transition:.22s}
+.cat:hover .cat-go{opacity:1;transform:translateY(-50%) translateX(0)}
+@media (max-width:1000px){ .catlist{grid-template-columns:repeat(2,1fr)} }
+@media (max-width:640px){ .catlist{grid-template-columns:1fr} .cat{padding:24px 22px} }
 
 /* ---------------- tables ---------------- */
 table{
@@ -273,25 +269,116 @@ footer.site a:hover{color:var(--accent-deep)}
 </div></header>
 <main>
 
-<section style="border-top:0;padding:56px 0 20px"><div class="wrap">
+<section style="border-top:0;padding:72px 0 26px"><div class="wrap">
   <span class="kicker">Step 1 of 2</span>
-  <h1 style="font-size:clamp(30px,4vw,46px);margin:0 0 16px">Choose a category.</h1>
-  <p class="lead" style="font-size:17px;color:var(--ink2);max-width:620px;margin:0 0 8px">
-  Eighteen formats. Pick the one you want to build — the Formula Lab opens on that category
-  and prices the brief as you choose texture, finish and packaging.</p>
+  <h1 style="font-size:clamp(36px,5.2vw,60px);letter-spacing:-.045em;margin:0 0 18px">
+  What are you making?</h1>
+  <p class="lead" style="font-size:18px;color:var(--ink2);max-width:600px;margin:0">
+  Pick a category. You will configure shade, texture and packaging on the next page,
+  and get an MOQ, sample fee and lead time before you speak to anyone.</p>
 </div></section>
 
-<section style="padding-top:20px"><div class="wrap">
-  <div class="grp"><h2>Complexion</h2><div class="catgrid"><a class="cat" href="/customize/?cat=foundation"><span class="mono">FD</span><b>Liquid Foundation</b><small>2,000 units min</small><i aria-hidden="true">→</i></a><a class="cat" href="/customize/?cat=cushion"><span class="mono">CU</span><b>Cushion Foundation</b><small>3,000 units min</small><i aria-hidden="true">→</i></a><a class="cat" href="/customize/?cat=concealer"><span class="mono">CC</span><b>Concealer</b><small>2,000 units min</small><i aria-hidden="true">→</i></a><a class="cat" href="/customize/?cat=primer"><span class="mono">PR</span><b>Makeup Primer</b><small>2,000 units min</small><i aria-hidden="true">→</i></a><a class="cat" href="/customize/?cat=foundation"><span class="mono">BB</span><b>BB &amp; CC Cream</b><small>2,000 units min</small><i aria-hidden="true">→</i></a><a class="cat" href="/customize/?cat=powder"><span class="mono">PW</span><b>Setting Powder</b><small>3,000 units min</small><i aria-hidden="true">→</i></a><a class="cat" href="/customize/?cat=blush"><span class="mono">BL</span><b>Blush</b><small>3,000 units min</small><i aria-hidden="true">→</i></a><a class="cat" href="/customize/?cat=sunscreen"><span class="mono">SU</span><b>Sunscreen</b><small>3,000 units min</small><i aria-hidden="true">→</i></a></div></div><div class="grp"><h2>Colour</h2><div class="catgrid"><a class="cat" href="/customize/?cat=lipstick"><span class="mono">LS</span><b>Lipstick</b><small>3,000 units min</small><i aria-hidden="true">→</i></a><a class="cat" href="/customize/?cat=lipgloss"><span class="mono">LG</span><b>Lip Gloss</b><small>2,000 units min</small><i aria-hidden="true">→</i></a><a class="cat" href="/customize/?cat=eyeshadow"><span class="mono">ES</span><b>Eyeshadow</b><small>3,000 units min</small><i aria-hidden="true">→</i></a><a class="cat" href="/customize/?cat=eyeliner"><span class="mono">EL</span><b>Eyeliner</b><small>3,000 units min</small><i aria-hidden="true">→</i></a><a class="cat" href="/customize/?cat=mascara"><span class="mono">MC</span><b>Mascara</b><small>5,000 units min</small><i aria-hidden="true">→</i></a><a class="cat" href="/customize/?cat=brow"><span class="mono">BR</span><b>Eyebrow Products</b><small>5,000 units min</small><i aria-hidden="true">→</i></a></div></div><div class="grp"><h2>Skincare</h2><div class="catgrid"><a class="cat" href="/customize/?cat=serum"><span class="mono">SR</span><b>Face Serum</b><small>2,000 units min</small><i aria-hidden="true">→</i></a><a class="cat" href="/customize/?cat=cream"><span class="mono">CR</span><b>Face Cream</b><small>3,000 units min</small><i aria-hidden="true">→</i></a><a class="cat" href="/customize/?cat=mask"><span class="mono">MK</span><b>Face Mask</b><small>5,000 units min</small><i aria-hidden="true">→</i></a><a class="cat" href="/customize/?cat=cleanser"><span class="mono">CL</span><b>Cleanser</b><small>3,000 units min</small><i aria-hidden="true">→</i></a></div></div>
+<section style="padding-top:18px"><div class="wrap">
+  <div class="catlist"><a class="cat" href="/design/foundation/">
+  <span class="cat-name">Liquid Foundation</span>
+  <span class="cat-meta">MOQ 2,000 · Sample 7–10 days</span>
+  <span class="cat-price">USD 0.85–1.40<i> / unit</i></span>
+  <span class="cat-go" aria-hidden="true">→</span>
+</a><a class="cat" href="/design/cushion/">
+  <span class="cat-name">Cushion Foundation</span>
+  <span class="cat-meta">MOQ 3,000 · Sample 10–15 days</span>
+  <span class="cat-price">USD 1.20–2.40<i> / unit</i></span>
+  <span class="cat-go" aria-hidden="true">→</span>
+</a><a class="cat" href="/design/lipstick/">
+  <span class="cat-name">Lipstick</span>
+  <span class="cat-meta">MOQ 3,000 · Sample 7–10 days</span>
+  <span class="cat-price">USD 1.10–2.00<i> / unit</i></span>
+  <span class="cat-go" aria-hidden="true">→</span>
+</a><a class="cat" href="/design/lipgloss/">
+  <span class="cat-name">Lip Gloss</span>
+  <span class="cat-meta">MOQ 2,000 · Sample 5–7 days</span>
+  <span class="cat-price">USD 0.60–1.20<i> / unit</i></span>
+  <span class="cat-go" aria-hidden="true">→</span>
+</a><a class="cat" href="/design/eyeshadow/">
+  <span class="cat-name">Eyeshadow</span>
+  <span class="cat-meta">MOQ 3,000 · Sample 10–15 days</span>
+  <span class="cat-price">USD 0.90–2.60<i> / unit</i></span>
+  <span class="cat-go" aria-hidden="true">→</span>
+</a><a class="cat" href="/design/eyeliner/">
+  <span class="cat-name">Eyeliner</span>
+  <span class="cat-meta">MOQ 3,000 · Sample 7–10 days</span>
+  <span class="cat-price">USD 0.65–1.40<i> / unit</i></span>
+  <span class="cat-go" aria-hidden="true">→</span>
+</a><a class="cat" href="/design/mascara/">
+  <span class="cat-name">Mascara</span>
+  <span class="cat-meta">MOQ 5,000 · Sample 10–15 days</span>
+  <span class="cat-price">USD 1.00–1.90<i> / unit</i></span>
+  <span class="cat-go" aria-hidden="true">→</span>
+</a><a class="cat" href="/design/blush/">
+  <span class="cat-name">Blush</span>
+  <span class="cat-meta">MOQ 3,000 · Sample 10–15 days</span>
+  <span class="cat-price">USD 0.60–1.10<i> / unit</i></span>
+  <span class="cat-go" aria-hidden="true">→</span>
+</a><a class="cat" href="/design/brow/">
+  <span class="cat-name">Eyebrow Products</span>
+  <span class="cat-meta">MOQ 5,000 · Sample 10–15 days</span>
+  <span class="cat-price">USD 0.50–1.10<i> / unit</i></span>
+  <span class="cat-go" aria-hidden="true">→</span>
+</a><a class="cat" href="/design/powder/">
+  <span class="cat-name">Setting Powder</span>
+  <span class="cat-meta">MOQ 3,000 · Sample 10–15 days</span>
+  <span class="cat-price">USD 0.55–1.00<i> / unit</i></span>
+  <span class="cat-go" aria-hidden="true">→</span>
+</a><a class="cat" href="/design/concealer/">
+  <span class="cat-name">Concealer</span>
+  <span class="cat-meta">MOQ 2,000 · Sample 7–12 days</span>
+  <span class="cat-price">USD 0.75–1.30<i> / unit</i></span>
+  <span class="cat-go" aria-hidden="true">→</span>
+</a><a class="cat" href="/design/primer/">
+  <span class="cat-name">Makeup Primer</span>
+  <span class="cat-meta">MOQ 2,000 · Sample 7–10 days</span>
+  <span class="cat-price">USD 0.70–1.25<i> / unit</i></span>
+  <span class="cat-go" aria-hidden="true">→</span>
+</a><a class="cat" href="/design/bb-cream/">
+  <span class="cat-name">BB &amp; CC Cream</span>
+  <span class="cat-meta">MOQ 2,000 · Sample 10–12 days</span>
+  <span class="cat-price">USD 0.80–1.35<i> / unit</i></span>
+  <span class="cat-go" aria-hidden="true">→</span>
+</a><a class="cat" href="/design/serum/">
+  <span class="cat-name">Face Serum</span>
+  <span class="cat-meta">MOQ 2,000 · Sample 10–14 days</span>
+  <span class="cat-price">USD 1.30–3.20<i> / unit</i></span>
+  <span class="cat-go" aria-hidden="true">→</span>
+</a><a class="cat" href="/design/cream/">
+  <span class="cat-name">Face Cream</span>
+  <span class="cat-meta">MOQ 3,000 · Sample 10–14 days</span>
+  <span class="cat-price">USD 1.40–3.40<i> / unit</i></span>
+  <span class="cat-go" aria-hidden="true">→</span>
+</a><a class="cat" href="/design/mask/">
+  <span class="cat-name">Face Mask</span>
+  <span class="cat-meta">MOQ 5,000 · Sample 7–10 days</span>
+  <span class="cat-price">USD 0.35–0.90<i> / unit</i></span>
+  <span class="cat-go" aria-hidden="true">→</span>
+</a><a class="cat" href="/design/sunscreen/">
+  <span class="cat-name">Sunscreen</span>
+  <span class="cat-meta">MOQ 3,000 · Sample 10–15 days</span>
+  <span class="cat-price">USD 1.10–2.20<i> / unit</i></span>
+  <span class="cat-go" aria-hidden="true">→</span>
+</a><a class="cat" href="/design/cleanser/">
+  <span class="cat-name">Cleanser</span>
+  <span class="cat-meta">MOQ 3,000 · Sample 7–10 days</span>
+  <span class="cat-price">USD 0.70–1.50<i> / unit</i></span>
+  <span class="cat-go" aria-hidden="true">→</span>
+</a></div>
 </div></section>
 
 <section><div class="wrap"><div class="cta-block">
   <h2>Not sure which format fits?</h2>
-  <p>Tell us the reference product and the market, and we will tell you which category it
-  falls into before you spend time configuring the wrong one.</p>
+  <p>Send the reference product and the market. We will tell you which category it falls into
+  before you spend time configuring the wrong one.</p>
   <div class="cta">
     <a class="btn btn-xl" href="mailto:macq726@gmail.com">Email macq726@gmail.com</a>
-    <a class="btn btn-xl ghost" href="/products/">Browse category pages</a>
+    <a class="btn btn-xl ghost" href="/products/">Read the category pages</a>
   </div>
 </div></div></section>
 

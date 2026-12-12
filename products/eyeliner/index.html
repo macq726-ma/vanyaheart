@@ -168,31 +168,27 @@ p{margin:0 0 16px;color:var(--ink2)}
 @media (max-width:860px){ .steps3{grid-template-columns:1fr} }
 
 /* ---------------- category chooser ---------------- */
-.grp{margin:0 0 46px}
-.grp h2{font-size:15px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
-  font-weight:600;margin:0 0 16px}
-.catgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:12px}
+.catlist{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .cat{
-  position:relative;display:block;padding:18px 18px 16px;border-radius:20px;
+  position:relative;display:block;padding:30px 30px 28px;border-radius:26px;
   border:1px solid rgba(255,255,255,.85);
-  background:linear-gradient(150deg,rgba(255,255,255,.72),rgba(255,255,255,.42));
-  -webkit-backdrop-filter:blur(28px) saturate(190%);backdrop-filter:blur(28px) saturate(190%);
+  background:linear-gradient(150deg,rgba(255,255,255,.74),rgba(255,255,255,.44));
+  -webkit-backdrop-filter:blur(30px) saturate(195%);backdrop-filter:blur(30px) saturate(195%);
   box-shadow:var(--sh1),inset 0 1px 0 rgba(255,255,255,.95);
-  transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s,background .22s;
+  transition:transform .24s cubic-bezier(.2,.8,.2,1),box-shadow .24s,background .24s;
 }
-.cat:hover{transform:translateY(-3px);box-shadow:var(--sh2),inset 0 1px 0 rgba(255,255,255,.95);
-  background:linear-gradient(150deg,rgba(255,255,255,.9),rgba(255,255,255,.6))}
-.cat .mono{
-  display:inline-flex;align-items:center;justify-content:center;
-  width:34px;height:34px;border-radius:11px;margin-bottom:12px;
-  font-size:11.5px;font-weight:700;letter-spacing:.03em;color:#fff;
-  background:linear-gradient(160deg,#B99A6A,#8A6A40);box-shadow:inset 0 1px 0 rgba(255,255,255,.4)
-}
-.cat b{display:block;font-size:14.5px;font-weight:640;letter-spacing:-.012em;margin-bottom:3px}
-.cat small{display:block;font-size:12px;color:var(--muted)}
-.cat i{position:absolute;right:16px;bottom:14px;font-style:normal;color:var(--accent);
-  opacity:0;transform:translateX(-4px);transition:.2s}
-.cat:hover i{opacity:1;transform:translateX(0)}
+.cat:hover{transform:translateY(-4px);box-shadow:var(--sh2),inset 0 1px 0 rgba(255,255,255,.95);
+  background:linear-gradient(150deg,rgba(255,255,255,.92),rgba(255,255,255,.62))}
+.cat-name{display:block;font-size:clamp(19px,1.8vw,23px);font-weight:645;letter-spacing:-.028em;
+  margin-bottom:12px;line-height:1.2}
+.cat-meta{display:block;font-size:13px;color:var(--muted);letter-spacing:.01em}
+.cat-price{display:block;font-size:15px;margin-top:10px;color:var(--ink2);font-weight:600;letter-spacing:-.01em}
+.cat-price i{font-style:normal;font-weight:400;font-size:12.5px;color:var(--muted)}
+.cat-go{position:absolute;right:26px;top:50%;transform:translateY(-50%) translateX(-6px);
+  font-size:18px;color:var(--accent);opacity:0;transition:.22s}
+.cat:hover .cat-go{opacity:1;transform:translateY(-50%) translateX(0)}
+@media (max-width:1000px){ .catlist{grid-template-columns:repeat(2,1fr)} }
+@media (max-width:640px){ .catlist{grid-template-columns:1fr} .cat{padding:24px 22px} }
 
 /* ---------------- tables ---------------- */
 table{
@@ -281,7 +277,7 @@ footer.site a:hover{color:var(--accent-deep)}
   
   <p class="answer">Liquid eyeliner OEM MOQ is 3,000–5,000 units, with 7–10 days for samples; the pen applicator is usually the longest-lead component at 20–25 days.</p>
   <div class="cta">
-    <a class="btn btn-xl" href="/customize/?cat=eyeliner">Design your eyeliner &nbsp;→</a>
+    <a class="btn btn-xl" href="/design/eyeliner/">Design your eyeliner &nbsp;→</a>
     <a class="btn btn-xl ghost" href="/contact/">Talk to a formulator</a>
   </div>
 </div></section>
@@ -315,7 +311,7 @@ footer.site a:hover{color:var(--accent-deep)}
   <h2>Next step</h2>
   <p>Configure this category in the Formula Lab to get an MOQ, a sample fee and a lead time
   immediately — or send the brief and we reply within one business day.</p>
-  <p><a class="btn btn-xl" href="/customize/?cat=eyeliner">Design your eyeliner &nbsp;→</a></p>
+  <p><a class="btn btn-xl" href="/design/eyeliner/">Design your eyeliner &nbsp;→</a></p>
 </div></section>
 
 </main>

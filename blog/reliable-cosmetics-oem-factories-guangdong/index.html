@@ -167,6 +167,29 @@ p{margin:0 0 16px;color:var(--ink2)}
 .steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}
 @media (max-width:860px){ .steps3{grid-template-columns:1fr} }
 
+/* ---------------- category chooser ---------------- */
+.catlist{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.cat{
+  position:relative;display:block;padding:30px 30px 28px;border-radius:26px;
+  border:1px solid rgba(255,255,255,.85);
+  background:linear-gradient(150deg,rgba(255,255,255,.74),rgba(255,255,255,.44));
+  -webkit-backdrop-filter:blur(30px) saturate(195%);backdrop-filter:blur(30px) saturate(195%);
+  box-shadow:var(--sh1),inset 0 1px 0 rgba(255,255,255,.95);
+  transition:transform .24s cubic-bezier(.2,.8,.2,1),box-shadow .24s,background .24s;
+}
+.cat:hover{transform:translateY(-4px);box-shadow:var(--sh2),inset 0 1px 0 rgba(255,255,255,.95);
+  background:linear-gradient(150deg,rgba(255,255,255,.92),rgba(255,255,255,.62))}
+.cat-name{display:block;font-size:clamp(19px,1.8vw,23px);font-weight:645;letter-spacing:-.028em;
+  margin-bottom:12px;line-height:1.2}
+.cat-meta{display:block;font-size:13px;color:var(--muted);letter-spacing:.01em}
+.cat-price{display:block;font-size:15px;margin-top:10px;color:var(--ink2);font-weight:600;letter-spacing:-.01em}
+.cat-price i{font-style:normal;font-weight:400;font-size:12.5px;color:var(--muted)}
+.cat-go{position:absolute;right:26px;top:50%;transform:translateY(-50%) translateX(-6px);
+  font-size:18px;color:var(--accent);opacity:0;transition:.22s}
+.cat:hover .cat-go{opacity:1;transform:translateY(-50%) translateX(0)}
+@media (max-width:1000px){ .catlist{grid-template-columns:repeat(2,1fr)} }
+@media (max-width:640px){ .catlist{grid-template-columns:1fr} .cat{padding:24px 22px} }
+
 /* ---------------- tables ---------------- */
 table{
   width:100%;border-collapse:separate;border-spacing:0;margin:26px 0;font-size:14.5px;overflow:hidden;
@@ -241,7 +264,7 @@ footer.site a:hover{color:var(--accent-deep)}
 <header class="site"><div class="bar">
   <a class="logo" href="/">Vanya <span>Heart</span></a>
   <nav class="main"><a href="/">Home</a><a href="/products/">Products</a><a href="/customize/">Formula Lab</a><a href="/formulation/">Formulation</a><a href="/process/">Process</a><a href="/compliance/">Compliance</a><a href="/about/">About</a><a href="/blog/">Articles</a><a href="/contact/">Contact</a></nav>
-  <a class="btn" href="/customize/">Design yours</a>
+  <a class="btn" href="/design/">Design yours</a>
 </div></header>
 <main>
 <nav class="nav"><a href="/">Home</a> · <a href="/products/">Products</a> · <a href="/customize/">Formula Lab</a> · <a href="/formulation/">Formulation</a> · <a href="/process/">Process</a> · <a href="/compliance/">Compliance</a> · <a href="/about/">About</a> · <a href="/blog/">Articles</a> · <a href="/contact/">Contact</a></nav>

@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Liquid Foundation — Configure Your Product | Vanya Heart</title>
+<meta name="description" content="Configure a custom liquid foundation: shade, skin type, finish, packaging and order quantity. Get MOQ, sample fee and lead time, then send the brief.">
+<link rel="canonical" href="https://vanyaheart.com/design/foundation/">
+<meta name="robots" content="index,follow">
+<meta name="google-site-verification" content="MKRGpoPs-TyMj8IoGkATdz0q-k5Nlg2EXbRHwCCaoiU">
+<style>
+:root{--ink:#141210;--ink2:#38342D;--muted:#6B665D;--line:rgba(20,18,16,.10);
+  --accent:#8F6F45;--accent-deep:#6A5230}
+*{box-sizing:border-box}
+body{margin:0;padding-bottom:130px;color:var(--ink);font:16px/1.65 ui-sans-serif,-apple-system,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  background:#F7F4EE;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+    radial-gradient(50vw 42vw at 4% 0%,rgba(240,206,164,.7) 0%,rgba(240,206,164,0) 60%),
+    radial-gradient(44vw 38vw at 96% 4%,rgba(168,214,199,.6) 0%,rgba(168,214,199,0) 58%),
+    radial-gradient(48vw 44vw at 84% 92%,rgba(196,182,226,.55) 0%,rgba(196,182,226,0) 60%),
+    radial-gradient(42vw 38vw at 10% 84%,rgba(236,196,196,.5) 0%,rgba(236,196,196,0) 62%),
+    linear-gradient(160deg,#FBF9F4 0%,#F2EFE9 100%)}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:14px;z-index:40;max-width:980px;margin:14px auto 0;padding:0 24px}
+header .bar{display:flex;align-items:center;justify-content:space-between;height:60px;padding:0 12px 0 24px;
+  border-radius:999px;border:1px solid rgba(255,255,255,.7);
+  background:linear-gradient(150deg,rgba(255,255,255,.68),rgba(255,255,255,.34));
+  -webkit-backdrop-filter:blur(32px) saturate(200%);backdrop-filter:blur(32px) saturate(200%);
+  box-shadow:0 4px 14px -6px rgba(20,18,16,.14),0 26px 60px -34px rgba(20,18,16,.3),inset 0 1px 0 rgba(255,255,255,.95)}
+.logo{font-weight:650;letter-spacing:-.015em;font-size:16px}
+.logo span{color:var(--accent)}
+.back{font-size:13.5px;color:var(--muted)}
+.back:hover{color:var(--ink)}
+.hero{padding:64px 0 8px}
+.eyebrow{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-deep);
+  padding:7px 15px;border-radius:999px;display:inline-block;background:rgba(255,255,255,.58);
+  border:1px solid rgba(255,255,255,.9);margin-bottom:22px}
+h1{font-size:clamp(34px,5vw,58px);line-height:1.03;letter-spacing:-.04em;font-weight:645;margin:0 0 18px}
+.lead{font-size:17.5px;color:var(--ink2);max-width:640px;margin:0 0 10px}
+.facts{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.fact{padding:9px 16px;border-radius:999px;font-size:13px;color:var(--ink2);
+  background:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.9);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.step{padding:46px 0 6px;border-top:1px solid var(--line);margin-top:44px}
+.step-head{display:flex;align-items:baseline;gap:14px;margin-bottom:8px}
+.step-num{font-size:12px;letter-spacing:.14em;color:var(--accent);font-weight:650}
+h2{font-size:clamp(21px,2.4vw,28px);letter-spacing:-.028em;font-weight:635;margin:0}
+.hint{font-size:14px;color:var(--muted);margin:6px 0 22px}
+.opts{display:grid;gap:12px}
+.opts.c3{grid-template-columns:repeat(3,1fr)}
+.opts.c4{grid-template-columns:repeat(4,1fr)}
+.opts.c5{grid-template-columns:repeat(5,1fr)}
+.opt{position:relative;padding:18px 18px 16px;border-radius:18px;cursor:pointer;text-align:left;
+  border:1px solid rgba(255,255,255,.85);
+  background:linear-gradient(150deg,rgba(255,255,255,.7),rgba(255,255,255,.4));
+  -webkit-backdrop-filter:blur(26px) saturate(190%);backdrop-filter:blur(26px) saturate(190%);
+  box-shadow:0 1px 2px rgba(20,18,16,.05),inset 0 1px 0 rgba(255,255,255,.95);
+  transition:transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .18s,border-color .18s,background .18s;
+  font:inherit;color:inherit}
+.opt:hover{transform:translateY(-2px);box-shadow:0 6px 18px -8px rgba(20,18,16,.2)}
+.opt.on{border-color:rgba(143,111,69,.55);background:linear-gradient(150deg,rgba(255,255,255,.95),rgba(255,250,240,.72));
+  box-shadow:0 8px 26px -12px rgba(143,111,69,.55),inset 0 1px 0 #fff}
+.opt b{display:block;font-size:15px;letter-spacing:-.012em;font-weight:640;margin-bottom:3px}
+.opt small{display:block;font-size:12.5px;color:var(--muted);line-height:1.45}
+.opt .dot{display:inline-block;width:15px;height:15px;border-radius:50%;margin-right:7px;
+  vertical-align:-2px;border:1px solid rgba(0,0,0,.12)}
+.swatches .opt{padding:14px 10px 12px;text-align:center}
+.swatches .opt b{font-size:12.5px;font-weight:600}
+.sw{display:block;width:100%;height:52px;border-radius:12px;margin-bottom:10px;
+  border:1px solid rgba(0,0,0,.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+.bar-cta{position:sticky;bottom:0;z-index:30;margin-top:56px;padding:10px 24px 18px}
+.bar-cta .inner{max-width:980px;margin:0 auto;display:flex;align-items:center;gap:20px;
+  padding:14px 14px 14px 26px;border-radius:999px;border:1px solid rgba(255,255,255,.8);
+  background:linear-gradient(150deg,rgba(255,255,255,.82),rgba(255,255,255,.5));
+  -webkit-backdrop-filter:blur(30px) saturate(200%);backdrop-filter:blur(30px) saturate(200%);
+  box-shadow:0 10px 30px -12px rgba(20,18,16,.2),0 60px 120px -60px rgba(20,18,16,.42),inset 0 1px 0 #fff}
+.bar-cta .meta{flex:1;min-width:0}
+.bar-cta .meta b{display:block;font-size:14.5px;letter-spacing:-.01em}
+.bar-cta .meta small{display:block;font-size:12.5px;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:15px 32px;border-radius:999px;
+  font-size:15px;font-weight:640;line-height:1;color:#fff;border:0;cursor:pointer;
+  background:linear-gradient(180deg,#2A241C,#12100C);
+  box-shadow:0 2px 6px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.18),0 18px 34px -18px rgba(20,18,16,.7);
+  transition:transform .18s,box-shadow .18s,opacity .18s}
+.btn:hover{transform:translateY(-1.5px)}
+.btn[disabled]{opacity:.42;cursor:not-allowed;transform:none}
+.btn.ghost{color:var(--ink);background:linear-gradient(150deg,rgba(255,255,255,.85),rgba(255,255,255,.55));
+  border:1px solid rgba(255,255,255,.9);box-shadow:0 1px 2px rgba(20,18,16,.05),inset 0 1px 0 #fff}
+.modal{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:24px}
+.modal.open{display:flex}
+.modal .scrim{position:absolute;inset:0;background:rgba(20,18,16,.34);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.sheet{position:relative;width:100%;max-width:560px;max-height:88vh;overflow:auto;padding:38px 38px 32px;
+  border-radius:28px;border:1px solid rgba(255,255,255,.9);
+  background:linear-gradient(150deg,rgba(255,255,255,.96),rgba(255,253,248,.9));
+  box-shadow:0 30px 80px -30px rgba(20,18,16,.5),inset 0 1px 0 #fff;
+  animation:rise .28s cubic-bezier(.2,.8,.2,1)}
+@keyframes rise{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+.sheet h3{font-size:24px;letter-spacing:-.03em;margin:0 0 6px;font-weight:645}
+.sheet p.sub{font-size:14px;color:var(--muted);margin:0 0 24px}
+label{display:block;font-size:12.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);
+  font-weight:600;margin:16px 0 7px}
+input,textarea{width:100%;padding:13px 15px;border-radius:13px;font:inherit;font-size:15px;
+  border:1px solid rgba(20,18,16,.14);background:rgba(255,255,255,.9);color:var(--ink);outline:none;
+  transition:border-color .16s,box-shadow .16s}
+input:focus,textarea:focus{border-color:rgba(143,111,69,.6);box-shadow:0 0 0 4px rgba(143,111,69,.12)}
+textarea{min-height:88px;resize:vertical}
+.summary{margin:22px 0 4px;padding:18px 20px;border-radius:16px;font-size:13.5px;line-height:1.7;
+  background:rgba(143,111,69,.07);border:1px solid rgba(143,111,69,.18);color:var(--ink2)}
+.summary b{color:var(--ink)}
+.sheet .actions{display:flex;gap:10px;margin-top:26px}
+.sheet .actions .btn{flex:1}
+.done{text-align:center;padding:10px 0 4px}
+.done .tick{width:54px;height:54px;border-radius:50%;margin:0 auto 18px;display:flex;align-items:center;
+  justify-content:center;font-size:24px;color:#fff;background:linear-gradient(160deg,#9A7B4F,#6E5636)}
+footer{padding:46px 0 60px;text-align:center;font-size:12.5px;color:var(--muted)}
+@media(max-width:860px){
+  .opts.c3,.opts.c4,.opts.c5{grid-template-columns:repeat(2,1fr)}
+  .sheet{padding:28px 22px 24px}
+  .bar-cta .inner{flex-direction:column;align-items:stretch;border-radius:24px;padding:16px}
+  .bar-cta .btn{width:100%}
+  h1{font-size:34px}
+}
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <a class="logo" href="/">Vanya <span>Heart</span></a>
+  <a class="back" href="/design/">← All categories</a>
+</div></header>
+
+<div class="hero"><div class="wrap">
+  <span class="eyebrow">Step 2 of 2 · Configure</span>
+  <h1>Liquid Foundation</h1>
+  <p class="lead">Liquid foundation OEM in China typically starts at 2,000–3,000 units per SKU, with 7–10 days for a first lab sample and 20–30 days for bulk production after formula approval.</p>
+  <div class="facts">
+    <span class="fact">MOQ from 2,000</span>
+    <span class="fact">Sample 7–10 days</span>
+    <span class="fact">Bulk 20–30 days</span>
+    <span class="fact">No account needed</span>
+  </div>
+</div></div>
+
+<section class="step">
+  <div class="wrap">
+    <div class="step-head"><span class="step-num">01</span><h2>Shade</h2></div>
+    <p class="hint">Pick the closest match — we adjust ΔE ≤ 1.5 in sampling.</p>
+    <div class="opts swatches c5"><button class="opt" type="button" data-step="shade" data-value="#F3DFCB" data-label="Porcelain"><span class="sw" style="background:#F3DFCB"></span><b>Porcelain</b></button><button class="opt" type="button" data-step="shade" data-value="#EFD3B7" data-label="Ivory"><span class="sw" style="background:#EFD3B7"></span><b>Ivory</b></button><button class="opt" type="button" data-step="shade" data-value="#E9C6A4" data-label="Vanilla"><span class="sw" style="background:#E9C6A4"></span><b>Vanilla</b></button><button class="opt" type="button" data-step="shade" data-value="#DFB48D" data-label="Sand"><span class="sw" style="background:#DFB48D"></span><b>Sand</b></button><button class="opt" type="button" data-step="shade" data-value="#D2A075" data-label="Beige"><span class="sw" style="background:#D2A075"></span><b>Beige</b></button><button class="opt" type="button" data-step="shade" data-value="#C08B60" data-label="Honey"><span class="sw" style="background:#C08B60"></span><b>Honey</b></button><button class="opt" type="button" data-step="shade" data-value="#AC7548" data-label="Amber"><span class="sw" style="background:#AC7548"></span><b>Amber</b></button><button class="opt" type="button" data-step="shade" data-value="#8E5C36" data-label="Chestnut"><span class="sw" style="background:#8E5C36"></span><b>Chestnut</b></button><button class="opt" type="button" data-step="shade" data-value="#6B4126" data-label="Espresso"><span class="sw" style="background:#6B4126"></span><b>Espresso</b></button><button class="opt" type="button" data-step="shade" data-value="#4A2C1B" data-label="Ebony"><span class="sw" style="background:#4A2C1B"></span><b>Ebony</b></button></div>
+  </div>
+</section><section class="step">
+  <div class="wrap">
+    <div class="step-head"><span class="step-num">02</span><h2>Skin type</h2></div>
+    <p class="hint">Determines the oil phase and powder load.</p>
+    <div class="opts c4"><button class="opt" type="button" data-step="skin" data-value="Oily" data-label="Oily"><b>Oily</b><small>Shine control, 8–12 h wear</small></button><button class="opt" type="button" data-step="skin" data-value="Dry" data-label="Dry"><b>Dry</b><small>Emollient-rich, no flaking</small></button><button class="opt" type="button" data-step="skin" data-value="Combination" data-label="Combination"><b>Combination</b><small>Balanced oil phase</small></button><button class="opt" type="button" data-step="skin" data-value="Sensitive" data-label="Sensitive"><b>Sensitive</b><small>Fragrance-free, low-irritant</small></button><button class="opt" type="button" data-step="skin" data-value="Mature" data-label="Mature"><b>Mature</b><small>Firming actives, finer powder</small></button></div>
+  </div>
+</section><section class="step">
+  <div class="wrap">
+    <div class="step-head"><span class="step-num">03</span><h2>Finish</h2></div>
+    <p class="hint">How the film reads in daylight.</p>
+    <div class="opts c4"><button class="opt" type="button" data-step="finish" data-value="Matte" data-label="Matte"><b>Matte</b><small>Oil-control, pore-blurring</small></button><button class="opt" type="button" data-step="finish" data-value="Satin" data-label="Satin"><b>Satin</b><small>Natural, skin-like</small></button><button class="opt" type="button" data-step="finish" data-value="Dewy" data-label="Dewy"><b>Dewy</b><small>Hydrating, luminous</small></button><button class="opt" type="button" data-step="finish" data-value="Soft Blur" data-label="Soft Blur"><b>Soft Blur</b><small>Airbrushed, diffused</small></button></div>
+  </div>
+</section><section class="step">
+  <div class="wrap">
+    <div class="step-head"><span class="step-num">04</span><h2>Coverage</h2></div>
+    <p class="hint">Pigment load rises with coverage.</p>
+    <div class="opts c4"><button class="opt" type="button" data-step="coverage" data-value="Sheer" data-label="Sheer"><b>Sheer</b><small>Bare-skin effect</small></button><button class="opt" type="button" data-step="coverage" data-value="Medium" data-label="Medium"><b>Medium</b><small>Evens tone</small></button><button class="opt" type="button" data-step="coverage" data-value="Full" data-label="Full"><b>Full</b><small>Conceals marks and redness</small></button><button class="opt" type="button" data-step="coverage" data-value="Buildable" data-label="Buildable"><b>Buildable</b><small>Layer without caking</small></button></div>
+  </div>
+</section><section class="step">
+  <div class="wrap">
+    <div class="step-head"><span class="step-num">05</span><h2>Packaging</h2></div>
+    <p class="hint">Existing moulds avoid tooling cost.</p>
+    <div class="opts c4"><button class="opt" type="button" data-step="pack" data-value="30 ml Glass Bottle" data-label="30 ml Glass Bottle"><b>30 ml Glass Bottle</b><small>Classic</small></button><button class="opt" type="button" data-step="pack" data-value="30 ml Airless Pump" data-label="30 ml Airless Pump"><b>30 ml Airless Pump</b><small>+USD 0.25–0.60/unit</small></button><button class="opt" type="button" data-step="pack" data-value="15 ml Cushion Refill" data-label="15 ml Cushion Refill"><b>15 ml Cushion Refill</b></button><button class="opt" type="button" data-step="pack" data-value="15 ml Tube" data-label="15 ml Tube"><b>15 ml Tube</b><small>Travel size</small></button></div>
+  </div>
+</section><section class="step">
+  <div class="wrap">
+    <div class="step-head"><span class="step-num">06</span><h2>Order quantity</h2></div>
+    <p class="hint">Below 1,000 units a surcharge applies.</p>
+    <div class="opts c4"><button class="opt" type="button" data-step="qty" data-value="2,000 units" data-label="2,000 units"><b>2,000 units</b><small>Entry run</small></button><button class="opt" type="button" data-step="qty" data-value="5,000 units" data-label="5,000 units"><b>5,000 units</b><small>Best unit cost</small></button><button class="opt" type="button" data-step="qty" data-value="10,000 units" data-label="10,000 units"><b>10,000 units</b><small>Volume pricing</small></button><button class="opt" type="button" data-step="qty" data-value="25,000+ units" data-label="25,000+ units"><b>25,000+ units</b><small>Programme pricing</small></button></div>
+  </div>
+</section>
+
+<div class="bar-cta"><div class="inner">
+  <div class="meta">
+    <b id="barTitle">Liquid Foundation</b>
+    <small id="barMeta">0 of 6 selected</small>
+  </div>
+  <button class="btn" id="submitBtn" type="button" disabled>Send my brief&nbsp;&nbsp;→</button>
+</div></div>
+
+<footer>Vanya Heart · Vanya Heart (Guangdong) International Trading Co., Ltd. · Guangdong, China</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="scrim" data-close></div>
+  <div class="sheet">
+    <div id="formView">
+      <h3 id="modalTitle">Where should we send the quote?</h3>
+      <p class="sub">One business day, to your inbox. No account, no call required.</p>
+      <div class="summary" id="summary"></div>
+      <form id="briefForm" autocomplete="on">
+        <label for="f_name">Name</label>
+        <input id="f_name" name="name" required placeholder="Your name">
+        <label for="f_email">Email</label>
+        <input id="f_email" name="email" type="email" required placeholder="you@brand.com">
+        <label for="f_brand">Brand / Company</label>
+        <input id="f_brand" name="brand" placeholder="Optional">
+        <label for="f_notes">Notes</label>
+        <textarea id="f_notes" name="notes" placeholder="Target retail price, launch date, reference product"></textarea>
+        <div class="actions">
+          <button class="btn ghost" type="button" data-close>Cancel</button>
+          <button class="btn" type="submit">Send brief →</button>
+        </div>
+      </form>
+    </div>
+    <div id="doneView" style="display:none">
+      <div class="done">
+        <div class="tick">✓</div>
+        <h3>Brief ready.</h3>
+        <p class="sub">We reply within one business day. If you want it now, email
+        <b>macq726@gmail.com</b> with the summary below.</p>
+        <div class="summary" id="doneSummary"></div>
+        <div class="actions">
+          <button class="btn ghost" type="button" data-close style="flex:1">Close</button>
+          <a class="btn" style="flex:1" id="mailLink" href="#">Open in email →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var picks = {};
+  var TOTAL = 6;
+  var CAT = 'Liquid Foundation';
+  var EMAIL = 'macq726@gmail.com';
+
+  function label(step){
+    var el = document.querySelector('.opt.on[data-step="'+step+'"]');
+    return el ? el.dataset.label : null;
+  }
+  function refresh(){
+    var n = Object.keys(picks).length;
+    document.getElementById('barMeta').textContent = n + ' of ' + TOTAL + ' selected';
+    document.getElementById('submitBtn').disabled = n < 1;
+    var parts = [];
+    ['shade','skin','finish','coverage','texture','wear','format','filter','spf','actives','pack','qty'].forEach(function(k){
+      if (picks[k]) parts.push(picks[k]);
+    });
+    document.getElementById('barTitle').textContent = CAT + (parts.length ? ' · ' + parts.slice(0,3).join(' / ') : '');
+  }
+  document.querySelectorAll('.opt').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var step = btn.dataset.step, multi = btn.dataset.multi === '1';
+      document.querySelectorAll('.opt[data-step="'+step+'"]').forEach(function(o){ o.classList.remove('on'); });
+      btn.classList.add('on');
+      picks[step] = btn.dataset.label;
+      refresh();
+    });
+  });
+
+  var modal = document.getElementById('modal');
+  function openModal(){
+    var rows = [];
+    ['shade','skin','finish','coverage','texture','wear','format','filter','spf','actives','pack','qty'].forEach(function(k){
+      if (picks[k]) rows.push('<b>'+k.charAt(0).toUpperCase()+k.slice(1)+'</b> · '+picks[k]);
+    });
+    document.getElementById('summary').innerHTML = rows.join('<br>');
+    document.getElementById('formView').style.display = '';
+    document.getElementById('doneView').style.display = 'none';
+    modal.classList.add('open');
+    setTimeout(function(){ var f=document.getElementById('f_name'); if(f) f.focus(); }, 60);
+  }
+  function closeModal(){ modal.classList.remove('open'); }
+  document.getElementById('submitBtn').addEventListener('click', openModal);
+  document.querySelectorAll('[data-close]').forEach(function(el){ el.addEventListener('click', closeModal); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeModal(); });
+
+  document.getElementById('briefForm').addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var body = [];
+    Object.keys(picks).forEach(function(k){ body.push(k.charAt(0).toUpperCase()+k.slice(1) + ': ' + picks[k]); });
+    var name = document.getElementById('f_name').value;
+    var brand = document.getElementById('f_brand').value;
+    var notes = document.getElementById('f_notes').value;
+    var sum = CAT + '\n' + body.join('\n') + (brand ? '\nBrand: ' + brand : '') + (notes ? '\nNotes: ' + notes : '');
+    document.getElementById('doneSummary').innerHTML = sum.replace(/\n/g,'<br>');
+    document.getElementById('mailLink').href = 'mailto:' + EMAIL +
+      '?subject=' + encodeURIComponent(CAT + ' brief — ' + (brand || name)) +
+      '&body=' + encodeURIComponent(sum);
+    document.getElementById('formView').style.display = 'none';
+    document.getElementById('doneView').style.display = '';
+  });
+  refresh();
+})();
+</script>
+</body></html>
