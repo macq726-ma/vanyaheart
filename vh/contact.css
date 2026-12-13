@@ -1,0 +1,17 @@
+.vh-contact{--fg:#0a254b;--sub:#304a68;--hot:#075ecb;position:relative;z-index:2;box-sizing:border-box;width:100%;padding:28px;border:1px solid #ffffffdb;border-radius:32px;background:linear-gradient(130deg,#ffffffbd,#ffffff54 52%,#f9fcff8c);box-shadow:inset 1px 1px 2px #fff,inset -1px -1px 2px #ffffffab,0 16px 50px -12px #17497138,0 2px 8px #14489408;backdrop-filter:blur(24px) saturate(145%);-webkit-backdrop-filter:blur(24px) saturate(145%);color:var(--fg);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+.vh-contact *{box-sizing:border-box}
+.vh-contact h2{font:600 24px/1.18 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:inherit;letter-spacing:-.04em;margin:0}
+.vh-contact .explain{font-size:13px;line-height:1.5;margin:9px 0 17px;color:var(--sub)}
+.vh-contact a{color:var(--hot);text-decoration:underline;text-underline-offset:2px}
+.vh-contact label{display:block;margin:12px 0 0;font-size:13px;color:var(--fg);font-weight:600}
+.vh-contact input{display:block;background:#ffffffb0;box-shadow:inset 0 1px 3px #0c396615;border:1px solid #54729744;border-radius:14px;padding:0 14px;font-family:inherit;font-size:16px;font-weight:400;line-height:1.3;color:var(--fg);margin:5px 0 0;width:100%;height:46px}
+.vh-contact input::placeholder{color:#647389;font-size:14px}
+.vh-contact input:focus-visible{outline:2px solid var(--hot);outline-offset:1px}
+.vh-contact input[aria-invalid=true]{border-color:#a32322}
+.vh-contact .feedback{min-height:26px;padding-top:5px;font-size:12px;color:#005943}
+.vh-contact .failure{color:#942419}
+.vh-contact button{color:var(--hot);background:none;border:none;font:inherit;text-decoration:underline;cursor:pointer}
+.vh-contact .direct{display:flex;align-items:center;justify-content:center;gap:8px;background:#fff9;border:1px solid #fffe;box-shadow:0 3px 10px #2348740b;text-decoration:none;font-weight:600;color:var(--fg);font-size:14px;padding:12px 6px;border-radius:24px}
+.vh-contact .direct:hover{background:white}
+.vh-contact svg{width:20px;height:20px;fill:#02885e}
+@media(max-width:550px){.vh-contact{padding:21px;border-radius:25px}}
