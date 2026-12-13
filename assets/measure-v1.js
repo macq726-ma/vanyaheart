@@ -44,13 +44,14 @@
     const aw=tags.ads.split('/')[0],id=tags.ga||aw;
     if(!id){queue=[];return;}
     window.dataLayer=window.dataLayer||[];window.gtag=gtag;
-    gtag('consent','default',{ad_storage:'denied',analytics_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
-    gtag('consent','update',{analytics_storage:tags.ga?'granted':'denied',ad_storage:aw?'granted':'denied',ad_user_data:aw?'granted':'denied',ad_personalization:'denied'});
+    // Only called after opt-in. Initialize once with the allowed destinations.
+    gtag('consent','default',{analytics_storage:tags.ga?'granted':'denied',ad_storage:aw?'granted':'denied',ad_user_data:aw?'granted':'denied',ad_personalization:'denied'});
     gtag('js',new Date());
-    const settings={allow_ad_personalization_signals:false,allow_enhanced_conversions:false,send_page_view:false,page_location:location.origin+page,page_referrer:record.referrer?'https://'+record.referrer+'/':''};
+    const settings={allow_ad_personalization_signals:false,allow_enhanced_conversions:false,page_location:location.origin+page,page_referrer:record.referrer?'https://'+record.referrer+'/':''};
     if(tags.ga){
       for(const k of ['source','medium','term','content','id','campaign'])if(record['utm_'+k])settings['campaign_'+(k==='campaign'?'name':k)]=record['utm_'+k];
-      gtag('config',tags.ga,settings);gtag('event','page_view',{send_to:tags.ga});
+      // Static pages: config sends the single page_view, never send a second event.
+      gtag('config',tags.ga,settings);
     }
     if(aw)gtag('config',aw,{send_page_view:false,allow_ad_personalization_signals:false,allow_enhanced_conversions:false});
     queue.splice(0).forEach(args=>event(...args));
