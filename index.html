@@ -297,6 +297,79 @@ header .bar>a{white-space:nowrap}
 @media(max-width:430px){header.site .bar{padding-left:16px;gap:6px}header.site .bar .btn{padding:11px 14px;font-size:13px}.hero .cta a{flex-basis:100%}.hero .intro-text h1{font-size:34px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
+</style><!-- factory styles --><style>#facility{padding:0 0 clamp(48px,6vw,86px)}
+.facility-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:clamp(165px,16.5vw,235px);gap:16px}
+.facility-grid a{position:relative;isolation:isolate;display:flex;align-items:flex-end;grid-column:span 4;border-radius:22px;overflow:hidden;background:#183554;color:white}
+.facility-grid a:first-child{grid-column:span 7;grid-row:span 2}
+.facility-grid a:nth-child(2),.facility-grid a:nth-child(3){grid-column:span 5}
+.facility-grid img,.facility-grid a:before{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.facility-grid a:nth-child(2) img{object-position:50% 36%}
+.facility-grid a:before{content:"";background:linear-gradient(0deg,#02122ccc,transparent 48%);z-index:-1}
+.facility-grid a:after{content:"";position:absolute;top:16px;right:16px;width:36px;height:36px;border:1px solid #ffffff88;border-radius:50%;background:#102e4d44 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8V3h5m2 12h5v-5M3 3l4 4m4 4 4 4'/%3E%3C/svg%3E") center no-repeat;backdrop-filter:blur(14px)}
+.facility-grid span{font-size:clamp(18px,1.45vw,22px);font-weight:600;letter-spacing:-.025em;line-height:1.2;padding:22px}
+.facility-grid a:first-child span{font-size:clamp(24px,2.4vw,34px);padding:28px}
+.facility-grid a:focus-visible{outline-offset:4px}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  .facility-grid img{transition:transform .55s cubic-bezier(.2,.7,.2,1)}
+  .facility-grid a:is(:hover,:focus-visible) img{transform:scale(1.035)}
+}
+#facility-view{position:fixed;width:min(95vw,1250px);max-width:none;max-height:96dvh;padding:0;border:1px solid #ffffff45;border-radius:22px;color:#fff;background:#091a31;overflow:auto}
+#facility-view::backdrop{background:#051528dc;backdrop-filter:blur(16px)}
+.full-photo{display:block;object-fit:contain;width:100%;height:min(70vw,calc(92dvh - 84px));touch-action:pan-y pinch-zoom}
+#facility-view button{color:white;border-radius:50%;border:1px solid #ffffff66;display:grid;place-items:center;width:44px;height:44px;padding:0;font-size:23px;background:#ffffff14;line-height:1}
+#facility-view .photo-close{position:absolute;right:14px;top:14px;font-size:28px;background:#0c1a32a6;backdrop-filter:blur(14px)}
+#facility-view button:hover{background:#1767c9}
+#facility-view button:focus-visible{outline:2px solid #97d6ff}
+.photo-bar{display:flex;align-items:center;justify-content:space-between;text-align:center;gap:8px;padding:14px 22px}
+.photo-bar small{display:block;color:#c6dcf7;font-size:13px;font-variant-numeric:tabular-nums}
+@media(max-width:970px){
+  .facility-grid{gap:12px}.facility-grid span{padding:16px}
+  .facility-grid a:first-child span{padding:20px}
+}
+@media(max-width:730px){
+  .facility-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:auto;gap:10px}
+  .facility-grid a:nth-child(n){grid-column:span 1;grid-row:span 1;border-radius:16px;aspect-ratio:1.1}
+  .facility-grid a:first-child,.facility-grid a:last-child{grid-column:1/-1;aspect-ratio:1.85}
+  .facility-grid a:nth-child(3) img{object-position:78% center}
+  .facility-grid span{font-size:clamp(14px,3.6vw,17px);padding:12px}
+  .facility-grid a:first-child span,.facility-grid a:last-child span{font-size:20px;padding:16px}
+  .facility-grid a:after{width:28px;height:28px;top:9px;right:9px;background-size:15px}
+  .photo-bar{padding:12px;font-size:14px}
+  #facility-view .photo-close{right:8px;top:8px}
+}
+
+#facility.studio{padding:24px clamp(18px,4vw,24px);scroll-margin-top:90px}
+.studio .facility-grid a:nth-child(3) img{object-position:85% center}
+.studio .heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:26px}
+.studio h2{margin:0;font-size:clamp(31px,3vw,42px);line-height:1.15}
+.studio .link{color:var(--accent-deep);font-weight:600;border-bottom:1px solid #ab916d;padding:5px 0}
+.studio .facility-grid{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:auto;counter-reset:shot;gap:28px 20px}
+.studio .facility-grid a:nth-child(n){display:block;grid-column:auto;grid-row:auto;aspect-ratio:auto;border-radius:0;color:var(--ink);background:none;counter-increment:shot}
+.studio .facility-grid a:before{display:none}
+.studio .facility-grid img{display:block;position:static;aspect-ratio:1.48;height:auto;border-radius:18px;transform:none;transition:filter .25s}
+.studio .facility-grid a:hover img{filter:brightness(1.07)}
+.studio .facility-grid a:after{background-color:#452f1d42}
+.studio .facility-grid a span{display:flex;align-items:baseline;gap:12px;padding:13px 0 0;font-size:18px;letter-spacing:-.02em}
+.studio .facility-grid span:before{content:counter(shot,decimal-leading-zero);font-size:12px;color:var(--accent-deep);font-weight:500;font-variant-numeric:tabular-nums;letter-spacing:.06em}
+.studio #facility-view{background:#241e18}
+.studio #facility-view::backdrop{background:#201a15cf}
+.studio #facility-view button{cursor:pointer}
+.studio #facility-view button:hover{background:var(--accent-deep)}
+.studio .photo-bar small{color:#ead5b0}
+body:has(.studio dialog[open]){overflow:hidden}
+@media(max-width:810px){
+  .studio .facility-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}
+  .studio .heading{flex-wrap:wrap;margin-bottom:18px}
+  .studio .facility-grid a span{font-size:15px;gap:6px;padding-top:9px}
+  .studio .facility-grid img{aspect-ratio:1.22;border-radius:14px}
+}
+@media(max-width:540px){
+  .studio .facility-grid a:is(:first-child,:last-child){grid-column:1/-1}
+  .studio .facility-grid a:is(:first-child,:last-child) img{aspect-ratio:1.9}
+  .studio .facility-grid a span{font-size:clamp(13px,3.45vw,16px)}
+  .studio .facility-grid span:before{font-size:10px}
+}
+@media(max-width:389px){.studio .facility-grid span:before{display:none}}
 </style></head>
 <body>
 <header class="site"><div class="bar">
@@ -351,7 +424,48 @@ header .bar>a{white-space:nowrap}
   <div class="grid"><a class="card" href="/products/foundation/"><b>Liquid Foundation</b><small>MOQ from 2,000 units</small></a><a class="card" href="/products/cushion/"><b>Cushion Foundation</b><small>MOQ from 3,000 units</small></a><a class="card" href="/products/lipstick/"><b>Lipstick</b><small>MOQ from 3,000 units</small></a><a class="card" href="/products/lipgloss/"><b>Lip Gloss</b><small>MOQ from 2,000 units</small></a><a class="card" href="/products/eyeshadow/"><b>Eyeshadow</b><small>MOQ from 3,000 units</small></a><a class="card" href="/products/eyeliner/"><b>Eyeliner</b><small>MOQ from 3,000 units</small></a><a class="card" href="/products/mascara/"><b>Mascara</b><small>MOQ from 5,000 units</small></a><a class="card" href="/products/blush/"><b>Blush</b><small>MOQ from 3,000 units</small></a><a class="card" href="/products/brow/"><b>Eyebrow Products</b><small>MOQ from 5,000 units</small></a><a class="card" href="/products/powder/"><b>Setting Powder</b><small>MOQ from 3,000 units</small></a><a class="card" href="/products/concealer/"><b>Concealer</b><small>MOQ from 2,000 units</small></a><a class="card" href="/products/primer/"><b>Makeup Primer</b><small>MOQ from 2,000 units</small></a><a class="card" href="/products/bb-cream/"><b>BB &amp; CC Cream</b><small>MOQ from 2,000 units</small></a><a class="card" href="/products/serum/"><b>Face Serum</b><small>MOQ from 2,000 units</small></a><a class="card" href="/products/cream/"><b>Face Cream</b><small>MOQ from 3,000 units</small></a><a class="card" href="/products/mask/"><b>Face Mask</b><small>MOQ from 5,000 units</small></a><a class="card" href="/products/sunscreen/"><b>Sunscreen</b><small>MOQ from 3,000 units</small></a><a class="card" href="/products/cleanser/"><b>Cleanser</b><small>MOQ from 3,000 units</small></a></div>
 </div></section>
 
-<section><div class="wrap">
+<!-- factory start --><section id="facility" class="wrap studio" aria-labelledby="facility-title">
+  <div class="heading">
+    <h2 id="facility-title">Inside our factory</h2>
+    <a href="/design/" class="link">Design your product →</a>
+  </div>
+  <div class="facility-grid">
+    <a href="vh-production-hall.jpg">
+      <img loading="lazy" decoding="async" src="vh-production-hall.jpg" width="1320" height="872" alt="Two rows of stainless steel workstations along a blue central aisle">
+      <span>Production hall</span>
+    </a>
+    <a href="vh-control-panel.jpg">
+      <img loading="lazy" decoding="async" src="vh-control-panel.jpg" width="1320" height="870" alt="An operator in protective clothing using a machine control panel">
+      <span>Machine controls</span>
+    </a>
+    <a href="vh-line-operators.jpg">
+      <img loading="lazy" decoding="async" src="vh-line-operators.jpg" width="1320" height="718" alt="Two operators in blue protective clothing next to enclosed machinery">
+      <span>Production team</span>
+    </a>
+    <a href="vh-filling-equipment.jpg">
+      <img loading="lazy" decoding="async" src="vh-filling-equipment.jpg" width="1315" height="736" alt="A row of dispensing heads and tubes on filling equipment">
+      <span>Filling equipment</span>
+    </a>
+    <a href="vh-amber-ampoules.jpg">
+      <img loading="lazy" decoding="async" src="vh-amber-ampoules.jpg" width="1320" height="999" alt="Amber glass ampoules aligned in a rotary machine">
+      <span>Amber ampoules</span>
+    </a>
+    <a href="vh-storage-area.jpg">
+      <img loading="lazy" decoding="async" src="vh-storage-area.jpg" width="1320" height="982" alt="Sealed cartons stacked on wooden pallets in a storage area">
+      <span>Warehouse storage</span>
+    </a>
+  </div>
+  <dialog id="facility-view" aria-label="Facility photos">
+    <button type="button" class="photo-close" autofocus aria-label="Close photo">×</button>
+    <img class="full-photo" alt="">
+    <div class="photo-bar">
+      <button type="button" class="photo-prev" aria-label="Previous photo">←</button>
+      <div aria-live="polite" aria-atomic="true"><strong></strong><small></small></div>
+      <button type="button" class="photo-next" aria-label="Next photo">→</button>
+    </div>
+  </dialog>
+</section>
+<!-- factory end --><section><div class="wrap">
   <h2>What we actually do</h2>
   <p>We develop and supply finished cosmetics under your brand: formulation, colour matching,
   regulatory documentation and production management across selected GMPC-certified lines in Guangdong.</p>
@@ -533,5 +647,52 @@ header .bar>a{white-space:nowrap}
   }
 })();
 
+</script><!-- factory viewer --><script>(() => {
+  const viewer = document.getElementById('facility-view');
+  if (!viewer?.showModal) return;
+  const links = Array.from(document.querySelectorAll('.facility-grid a'));
+  const photo = viewer.querySelector('.full-photo');
+  const label = viewer.querySelector('strong');
+  const position = viewer.querySelector('small');
+  let current = 0;
+  function show(index) {
+    current = (index + links.length) % links.length;
+    const link = links[current];
+    photo.alt = link.querySelector('img').alt;
+    photo.src = link.href;
+    label.textContent = link.querySelector('span').textContent;
+    position.textContent = (current + 1) + ' / ' + links.length;
+  }
+  links.forEach((link,index) => {
+    link.setAttribute('aria-haspopup','dialog');
+    link.addEventListener('click',event => {
+      if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+      event.preventDefault();
+      show(index);
+      viewer.showModal();
+    });
+  });
+  viewer.querySelector('.photo-close').onclick = () => viewer.close();
+  viewer.querySelector('.photo-prev').onclick = () => show(current - 1);
+  viewer.querySelector('.photo-next').onclick = () => show(current + 1);
+  viewer.addEventListener('keydown',event => {
+    if (event.key === 'ArrowRight') show(current + 1);
+    if (event.key === 'ArrowLeft') show(current - 1);
+  });
+  viewer.addEventListener('click',event => {
+    if (event.target === viewer) viewer.close();
+  });
+  let start;
+  photo.addEventListener('touchstart',event => {
+    start = event.touches.length === 1 ? event.touches[0] : null;
+  },{passive:true});
+  photo.addEventListener('touchend',event => {
+    if (!start) return;
+    const dx = event.changedTouches[0].clientX - start.clientX;
+    const dy = event.changedTouches[0].clientY - start.clientY;
+    if (Math.abs(dx) > Math.max(48, Math.abs(dy)*1.6)) show(current + (dx < 0 ? 1 : -1));
+    start = null;
+  },{passive:true});
+})();
 </script></body>
 </html>
