@@ -1360,6 +1360,7 @@ function sendWhatsApp() {
     return;
   }
   const msg = encodeURIComponent(buildText());
+  try { window.vhMeasure?.chat(); } catch {}
   window.open(`https://wa.me/8613149392728?text=${msg}`, '_blank', 'noopener');
   toast(UI[lang].sent);
 }

@@ -1,0 +1,100 @@
+(() => {
+  'use strict';
+  if (!['vanyaheart.com','www.vanyaheart.com'].includes(location.hostname)) return;
+  const base='https://vanyaheart-leads.vanyaheart.workers.dev/vh/';
+  const pref='vh-measure-v1', key='vh-entry-v1';
+  const read=(k)=>{try{return JSON.parse(sessionStorage.getItem(k))}catch{return null}};
+  const write=(k,v)=>{try{sessionStorage.setItem(k,JSON.stringify(v))}catch{}};
+  const gpc=navigator.globalPrivacyControl===true;
+  let active=false, record=null, tags=null, queue=[], lastClick=0;
+  const strip=(s)=>/^\/[a-z0-9.\/_-]{0,130}$/i.test(s)?s:'/';
+  const page=strip(location.pathname);
+  function entry(){
+    const previous=read(key);
+    if(previous?.landing && Date.now()-previous.time<7200000)return [previous,false];
+    const a={landing:page,time:Date.now()},params=new URLSearchParams(location.search);
+    for(const k of ['utm_source','utm_medium','utm_campaign','utm_term','utm_content','utm_id','adgroup','device','network']){
+      const v=(params.get(k)||'').trim();
+      if(/^[\p{L}\p{N} ._~+():|/-]{1,100}$/u.test(v) && !(k==='utm_term'&&/(?:\d[ -]?){10,}/.test(v))) a[k]=v;
+    }
+    for(const k of ['gclid','gbraid','wbraid','msclkid']){
+      const v=params.get(k)||'';if(/^[A-Za-z0-9._~-]{4,256}$/.test(v))a[k]=v;
+    }
+    try{const host=new URL(document.referrer).hostname;if(!/(^|\.)vanyaheart\.com$/.test(host))a.referrer=host;}catch{}
+    write(key,a);return [a,true];
+  }
+  function data(){return active&&record?{...record,consent:true,submit_page:page}:undefined;}
+  function counter(event){
+    if(!active)return;
+    const attribution={consent:true,landing:record.landing,referrer:record.referrer,utm_source:record.utm_source,utm_medium:record.utm_medium,utm_campaign:record.utm_campaign,utm_id:record.utm_id};
+    for(const k of ['gclid','gbraid','wbraid','msclkid'])if(record[k])attribution[k]='present';
+    fetch(base+'event',{method:'POST',body:JSON.stringify({event,attribution}),headers:{'Content-Type':'application/json'},keepalive:true,credentials:'omit',referrerPolicy:'origin'}).catch(()=>{});
+  }
+  function gtag(){window.dataLayer.push(arguments);}
+  function event(name,tid){
+    if(!active)return;
+    if(!tags){queue.push([name,tid]);return;}
+    if(tags.ga)gtag('event',name,{send_to:tags.ga});
+    if(tags.ads&&name==='generate_lead')gtag('event','conversion',{send_to:tags.ads,transaction_id:tid});
+  }
+  async function startGoogle(){
+    const r=await fetch(base+'tags',{credentials:'omit',referrerPolicy:'origin',cache:'no-store'});if(!r.ok||!active)return;
+    const c=await r.json();if(!active)return;
+    tags={ga:/^G-[A-Z0-9]{6,20}$/.test(c.ga)?c.ga:'',ads:/^AW-\d{6,16}\/[a-zA-Z0-9_-]{4,100}$/.test(c.ads)?c.ads:''};
+    const aw=tags.ads.split('/')[0],id=tags.ga||aw;
+    if(!id){queue=[];return;}
+    window.dataLayer=window.dataLayer||[];window.gtag=gtag;
+    gtag('consent','default',{ad_storage:'denied',analytics_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+    gtag('consent','update',{analytics_storage:tags.ga?'granted':'denied',ad_storage:aw?'granted':'denied',ad_user_data:aw?'granted':'denied',ad_personalization:'denied'});
+    gtag('js',new Date());
+    const settings={allow_ad_personalization_signals:false,allow_enhanced_conversions:false,send_page_view:false,page_location:location.origin+page,page_referrer:record.referrer?'https://'+record.referrer+'/':''};
+    if(tags.ga){
+      for(const k of ['source','medium','term','content','id','campaign'])if(record['utm_'+k])settings['campaign_'+(k==='campaign'?'name':k)]=record['utm_'+k];
+      gtag('config',tags.ga,settings);gtag('event','page_view',{send_to:tags.ga});
+    }
+    if(aw)gtag('config',aw,{send_page_view:false,allow_ad_personalization_signals:false,allow_enhanced_conversions:false});
+    queue.splice(0).forEach(args=>event(...args));
+    const tag=document.createElement('script');tag.async=true;tag.referrerPolicy='origin';tag.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(id);document.head.appendChild(tag);
+  }
+  const seen=new Set();
+  function confirmed(id){
+    if(!active||seen.has(id))return;
+    seen.add(id);event('generate_lead','vh-'+crypto.randomUUID());
+  }
+  function click(type){if(!active||Date.now()-lastClick<600)return;lastClick=Date.now();counter(type);event(type+'_click');}
+  window.vhMeasure={data,confirmed,chat:()=>click('whatsapp')};
+  document.addEventListener('click',e=>{
+    const link=e.target.closest?.('a[href]');if(!link||!e.isTrusted)return;
+    if(/^https:\/\/(wa\.me|api\.whatsapp\.com)\//i.test(link.href))click('whatsapp');
+    else if(/^mailto:/i.test(link.href))click('email');
+  },true);
+  function start(){if(active||gpc)return;const [a,first]=entry();record=a;active=true;counter(first?'arrival':'view');startGoogle().catch(()=>{});}
+  const host=document.createElement('div');host.id='vh-privacy-controls';document.body.appendChild(host);
+  const ui=host.attachShadow({mode:'open'});
+  ui.innerHTML=`<style>
+    :host{display:block;clear:both;color:#192f49;font:14px/1.45 system-ui,sans-serif;text-align:center}
+    *{box-sizing:border-box} [hidden]{display:none!important}
+    section{position:fixed;bottom:14px;left:14px;z-index:2147483000;background:#fff;border:1px solid #d7dedf;border-radius:18px;box-shadow:0 8px 36px #172f5226;padding:16px 18px;width:min(390px,calc(100vw - 28px));max-height:45vh;overflow:auto;text-align:left}
+    p{margin:4px 0 12px;font-size:13px;color:#425571}a,button{color:#174f89}button{font:600 13px system-ui;cursor:pointer;border:1px solid #c8d7e3;border-radius:30px;padding:10px 14px;background:#f4f8fb}button:hover{background:#e3edf6}
+    div{display:flex;gap:8px}div button{flex:1}#prefs{border:none;background:transparent;text-decoration:underline;font-weight:400;margin:6px 0 12px}
+    @media print{:host{display:none}}@media(max-width:600px){section{padding:12px 14px;bottom:8px}p{font-size:12px}}
+  </style><button type="button" id="prefs">Privacy choices</button>
+  <section role="region" aria-label="Measurement choices" hidden><strong>Help us measure our site</strong>
+  <p>Allow traffic and ad measurement, including Google tags when enabled? We link campaign details to inquiries. Declining does not affect contact or quotes. <a href="/contact-privacy.html">Privacy</a></p>
+  <div><button id="no" type="button">Decline</button><button id="yes" type="button">Allow</button></div></section>`;
+  const box=ui.querySelector('section');
+  if(document.getElementById('briefForm')){host.style.paddingBottom='96px';box.style.bottom='98px';}
+  const saved=read(pref);
+  if(gpc){ui.querySelector('p').textContent='Optional measurement is off because your browser sends a privacy signal.';ui.querySelector('#yes').hidden=true;ui.querySelector('#no').textContent='Close';}
+  else if(saved==='yes')start();else if(saved!=='no')box.hidden=false;
+  ui.querySelector('#prefs').onclick=()=>{box.hidden=false;ui.querySelector('#no').focus();};
+  ui.querySelector('#yes').onclick=()=>{box.hidden=true;write(pref,'yes');start();};
+  ui.querySelector('#no').onclick=()=>{
+    box.hidden=true;write(pref,'no');write(key,null);record=null;queue=[];active=false;
+    if(tags?.ga||tags?.ads){
+      for(const id of [tags.ga,tags.ads.split('/')[0]])if(id)window['ga-disable-'+id]=true;
+      gtag('consent','update',{ad_storage:'denied',analytics_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+      for(const item of document.cookie.split(';')){const k=item.trim().split('=')[0];if(/^_(ga|gid|gcl)(_|$)/.test(k))for(const domain of ['','; Domain=vanyaheart.com'])document.cookie=k+'=; Max-Age=0; Path=/'+domain;}
+    }
+  };
+})();

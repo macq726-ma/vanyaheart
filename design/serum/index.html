@@ -124,6 +124,7 @@ footer{padding:46px 0 60px;text-align:center;font-size:12.5px;color:var(--muted)
   h1{font-size:34px}
 }
 </style>
+<script defer src="/assets/measure-v1.js"></script>
 </head>
 <body>
 <header><div class="bar">
@@ -186,7 +187,7 @@ footer{padding:46px 0 60px;text-align:center;font-size:12.5px;color:var(--muted)
       <h3 id="modalTitle">Where should we send the quote?</h3>
       <p class="sub">One business day, to your inbox. No account, no call required.</p>
       <div class="summary" id="summary"></div>
-      <form id="briefForm" autocomplete="on">
+      <form method="post" id="briefForm" autocomplete="on">
         <label for="f_name">Name</label>
         <input id="f_name" name="name" required placeholder="Your name">
         <label for="f_email">Email</label>
@@ -194,7 +195,8 @@ footer{padding:46px 0 60px;text-align:center;font-size:12.5px;color:var(--muted)
         <label for="f_brand">Brand / Company</label>
         <input id="f_brand" name="brand" placeholder="Optional">
         <label for="f_notes">Notes</label>
-        <textarea id="f_notes" name="notes" placeholder="Target retail price, launch date, reference product"></textarea>
+        <textarea id="f_notes" name="notes" placeholder="Target retail price, launch date, reference product" maxlength="4000"></textarea>
+        <small>Send your details and brief to Vanya Heart for a quote. <a href="/contact-privacy.html" target="_blank" rel="noopener">Privacy</a></small><p role="status" id="briefStatus"></p>
         <div class="actions">
           <button class="btn ghost" type="button" data-close>Cancel</button>
           <button class="btn" type="submit">Send brief →</button>
@@ -204,10 +206,9 @@ footer{padding:46px 0 60px;text-align:center;font-size:12.5px;color:var(--muted)
     <div id="doneView" style="display:none">
       <div class="done">
         <div class="tick">✓</div>
-        <h3>Brief ready.</h3>
-        <p class="sub">We reply within one business day. If you want it now, email
-        <b>macq726@gmail.com</b> with the summary below.</p>
-        <div class="summary" id="doneSummary"></div>
+        <h3>Brief sent.</h3>
+        <p class="sub">We received your brief. Expect a reply within one business day.</p>
+        <div class="summary" style="white-space:pre-wrap" id="doneSummary"></div>
         <div class="actions">
           <button class="btn ghost" type="button" data-close style="flex:1">Close</button>
           <a class="btn" style="flex:1" id="mailLink" href="#">Open in email →</a>
@@ -217,6 +218,7 @@ footer{padding:46px 0 60px;text-align:center;font-size:12.5px;color:var(--muted)
   </div>
 </div>
 
+<script src="/assets/design-send-v1.js"></script>
 <script>
 (function(){
   var picks = {};
@@ -265,21 +267,10 @@ footer{padding:46px 0 60px;text-align:center;font-size:12.5px;color:var(--muted)
   document.querySelectorAll('[data-close]').forEach(function(el){ el.addEventListener('click', closeModal); });
   document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeModal(); });
 
-  document.getElementById('briefForm').addEventListener('submit', function(ev){
-    ev.preventDefault();
-    var body = [];
-    Object.keys(picks).forEach(function(k){ body.push(k.charAt(0).toUpperCase()+k.slice(1) + ': ' + picks[k]); });
-    var name = document.getElementById('f_name').value;
-    var brand = document.getElementById('f_brand').value;
-    var notes = document.getElementById('f_notes').value;
-    var sum = CAT + '\n' + body.join('\n') + (brand ? '\nBrand: ' + brand : '') + (notes ? '\nNotes: ' + notes : '');
-    document.getElementById('doneSummary').innerHTML = sum.replace(/\n/g,'<br>');
-    document.getElementById('mailLink').href = 'mailto:' + EMAIL +
-      '?subject=' + encodeURIComponent(CAT + ' brief — ' + (brand || name)) +
-      '&body=' + encodeURIComponent(sum);
-    document.getElementById('formView').style.display = 'none';
-    document.getElementById('doneView').style.display = '';
-  });
+  if(window.vhBriefForm)window.vhBriefForm(CAT,EMAIL,picks);
+  else document.getElementById('briefForm').onsubmit=function(e){
+    e.preventDefault();document.getElementById('briefStatus').textContent='Please reload or email macq726@gmail.com';
+  };
   refresh();
 })();
 </script>
