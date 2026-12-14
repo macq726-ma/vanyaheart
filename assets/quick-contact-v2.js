@@ -96,7 +96,7 @@
     show('');
     try {
       // A late draft cannot overwrite an already confirmed inquiry.
-      await send({...ready,source:card.dataset.quick,partial:false,quick_confirm:true});
+      await send({...ready,source:card.dataset.quick,partial:false,quick_confirm:true,...(card.dataset.product ? {product:card.dataset.product} : {})});
       done = true;
       button.textContent = 'Sent ✓';
       show('Thank you! We’ll be in touch.');
