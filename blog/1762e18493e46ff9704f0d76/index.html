@@ -34,8 +34,8 @@ header{border-bottom:1px solid #cedbd5;padding:1rem 1.25rem}li{margin:.6rem 0}</
 (()=>{
 const box=document.getElementById('buyer-request'), form=box.querySelector('form'),btn=form.querySelector('button'),status=form.querySelector('[role=status]');
 if(location.origin!=='https://vanyaheart.com'&&location.origin!=='https://www.vanyaheart.com')return;
-const tags=new Map([['chatgpt.com','chatgpt'],['chatgpt','chatgpt'],['perplexity.ai','perplexity'],['perplexity','perplexity'],['gemini.google.com','gemini'],['google.com','google-search'],['bing.com','bing-search'],['linkedin.com','linkedin'],['email','email'],['instagram.com','instagram']]);
-let channel='unknown';try{const q=new URLSearchParams(location.search);let ref=document.referrer?new URL(document.referrer).hostname.replace(/^www\./,''):'';channel=q.has('gclid')?'google-cpc':tags.get(q.get('utm_source'))||tags.get(ref)||'unknown'}catch{}
+const tags=new Map([['chatgpt.com','chatgpt'],['chatgpt','chatgpt'],['perplexity.ai','perplexity'],['perplexity','perplexity'],['gemini.google.com','gemini'],['gemini','gemini'],['claude.ai','claude'],['claude','claude'],['grok.com','grok'],['grok','grok'],['google.com','google-search'],['bing.com','bing-search'],['linkedin.com','linkedin'],['email','email'],['instagram.com','instagram']]);
+let channel='unknown';try{const q=new URLSearchParams(location.search);let ref=document.referrer?new URL(document.referrer).hostname.replace(/^www\./,''):'';channel=q.has('gclid')?'google-cpc':tags.get((q.get('utm_source')||'').trim().toLowerCase())||tags.get(ref)||'unknown'}catch{}
 btn.disabled=false;status.textContent='';let id='',prior='',sent=false;
 form.addEventListener('submit',async e=>{e.preventDefault();if(sent||btn.disabled||!form.reportValidity())return;
 const data=Object.fromEntries(new FormData(form));if(Object.values(data).some(v=>!v.trim())){status.textContent='Please complete all fields.';return}
