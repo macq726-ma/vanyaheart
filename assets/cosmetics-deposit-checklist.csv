@@ -1,0 +1,11 @@
+﻿Gate,Confirm in writing,Status,Owner,Evidence reference,Due date
+Parties,"Contracting company, factory site, invoice issuer and payee are identified. Differences are explained and independently verified.",Open,,,
+Specification,"Each shade, fill quantity, formula reference, pack code and artwork revision appears in the quote.",Open,,,
+Minimums,"The order, per-shade and per-design minimums and lot sizes fit the approved plan.",Open,,,
+Samples,Both sides have the same approved sample ID and signed appearance and packaging criteria.,Open,,,
+Evidence,"The responsible team has agreed which records to check, who supplies them and when.",Open,,,
+Costs,"Setup, testing, samples, freight, taxes and exclusions are marked included, priced or not applicable.",Open,,,
+Inventory,"Ownership, storage charges, reuse window and disposal of leftover components are in writing.",Open,,,
+Schedule,"A named approval triggers each lead time, with dates for proof, production and dispatch.",Open,,,
+Changes,"Substitutions, tolerance, reinspection and remedies for rejected lots are agreed.",Open,,,
+Payment,"Deposit, balance trigger, cancellation terms and payment instructions have been independently checked.",Open,,,
