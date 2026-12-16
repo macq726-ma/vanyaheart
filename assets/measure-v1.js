@@ -86,29 +86,35 @@
       event('rfq_'+type+'_'+path[1]);
     }
   },true);
+  const selector=document.querySelector('#choose-samples');
+  selector?.addEventListener('click',e=>{
+    if(active && e.isTrusted && e.target.closest('button[data-id][aria-pressed=true]'))event('sample_select_'+selector.dataset.kind);
+  });
   function start(){if(active||gpc)return;const [a,first]=entry();record=a;active=true;counter(first?'arrival':'view');startGoogle().catch(()=>{});}
-  const host=document.createElement('div');host.id='vh-privacy-controls';document.body.appendChild(host);
+  const host=document.createElement('div');host.id='vh-privacy-controls';document.body.prepend(host);
   const ui=host.attachShadow({mode:'open'});
   ui.innerHTML=`<style>
     :host{display:block;clear:both;color:#192f49;font:14px/1.45 system-ui,sans-serif;text-align:center}
     *{box-sizing:border-box} [hidden]{display:none!important}
-    section{position:fixed;bottom:14px;left:14px;z-index:2147483000;background:#fff;border:1px solid #d7dedf;border-radius:18px;box-shadow:0 8px 36px #172f5226;padding:16px 18px;width:min(390px,calc(100vw - 28px));max-height:45vh;overflow:auto;text-align:left}
-    p{margin:4px 0 12px;font-size:13px;color:#425571}a,button{color:#174f89}button{font:600 13px system-ui;cursor:pointer;border:1px solid #c8d7e3;border-radius:30px;padding:10px 14px;background:#f4f8fb}button:hover{background:#e3edf6}
-    div{display:flex;gap:8px}div button{flex:1}#prefs{border:none;background:transparent;text-decoration:underline;font-weight:400;margin:6px 0 12px}
-    @media print{:host{display:none}}@media(max-width:600px){section{padding:12px 14px;bottom:8px}p{font-size:12px}}
-  </style><button type="button" id="prefs">Privacy choices</button>
-  <section role="region" aria-label="Measurement choices" hidden><strong>Help us measure our site</strong>
-  <p>Allow traffic and ad measurement, including Google tags when enabled? We link campaign details to inquiries. Declining does not affect contact or quotes. <a href="/contact-privacy.html">Privacy</a></p>
+    section{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 24px;background:#f3ede6;border-bottom:1px solid #dbcbbf;padding:9px 3%;text-align:left;color:#453832}
+    p{margin:0;font-size:13px}a,button{color:#4d3228}button{font:600 13px system-ui;cursor:pointer;border:1px solid #a58b79;border-radius:3px;padding:8px 16px;background:#fffdf9}button:hover{background:#eee0d1}
+    div{display:flex;gap:8px}div button{flex:1}@media print{:host{display:none}}@media(max-width:760px){section{justify-content:space-between;padding:10px 5%}div{width:100%}p{font-size:12px}}
+  </style><section role="region" aria-label="Measurement choices" hidden>
+  <p>Allow Google analytics and ad measurement linked to inquiries? Quotes work either way. <a href="/contact-privacy.html">Privacy</a></p>
   <div><button id="no" type="button">Decline</button><button id="yes" type="button">Allow</button></div></section>`;
   const box=ui.querySelector('section');
-  if(document.getElementById('briefForm')){host.style.paddingBottom='96px';box.style.bottom='98px';}
+  const prefs=document.createElement('button');prefs.type='button';prefs.textContent='Privacy choices';prefs.id='vh-prefs';
+  prefs.style.cssText='display:block;margin:8px auto;padding:12px;border:0;background:white;color:#54372e;font:14px Arial;text-decoration:underline;cursor:pointer';
+  if(document.getElementById('briefForm'))prefs.style.marginBottom='120px';
+  document.body.appendChild(prefs);
+  const close=()=>{box.hidden=true;if(prefs.dataset.open){delete prefs.dataset.open;prefs.focus();}};
   const saved=read(pref);
   if(gpc){ui.querySelector('p').textContent='Optional measurement is off because your browser sends a privacy signal.';ui.querySelector('#yes').hidden=true;ui.querySelector('#no').textContent='Close';}
   else if(saved==='yes')start();else if(saved!=='no')box.hidden=false;
-  ui.querySelector('#prefs').onclick=()=>{box.hidden=false;ui.querySelector('#no').focus();};
-  ui.querySelector('#yes').onclick=()=>{box.hidden=true;write(pref,'yes');start();};
+  prefs.onclick=()=>{prefs.dataset.open='yes';box.hidden=false;host.scrollIntoView();ui.querySelector('#no').focus();};
+  ui.querySelector('#yes').onclick=()=>{close();write(pref,'yes');start();};
   ui.querySelector('#no').onclick=()=>{
-    box.hidden=true;write(pref,'no');write(key,null);record=null;queue=[];active=false;
+    close();write(pref,'no');write(key,null);record=null;queue=[];active=false;
     if(tags?.ga||tags?.ads){
       for(const id of [tags.ga,tags.ads.split('/')[0]])if(id)window['ga-disable-'+id]=true;
       gtag('consent','update',{ad_storage:'denied',analytics_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});

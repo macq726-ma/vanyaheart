@@ -11,7 +11,7 @@ const UI = {
     navProducts: 'Products', navLab: 'Formula Lab', navProcess: 'Process', navContact: 'Contact',
     heroKicker: 'OEM · ODM · PRIVATE LABEL',
     heroTitle: 'The atelier for<br><em>every cosmetic.</em>',
-    heroSub: 'Eighteen categories. Choose texture, finish, efficacy, shade and packaging — the brief is priced and timed while you build it.',
+    heroSub: 'Eighteen categories. Choose texture, finish, efficacy, shade and packaging — we confirm sample costs, shipping and timing in writing.',
     heroMeta1: '18 categories', heroMeta2: 'MOQ from 2,000', heroMeta3: 'Timing by product',
     railTitle: 'Categories', groupBase: 'Base', groupColor: 'Colour', groupSkin: 'Skincare',
     steps: 'steps', step: 'Step',
@@ -19,7 +19,7 @@ const UI = {
     briefTitle: 'Your Formula Brief', briefEmpty: 'Select options to build the brief.',
     completion: 'completed',
     sampleFee: 'Sample fee', moq: 'MOQ', leadTime: 'Bulk lead time', unit: 'pcs', days: 'days',
-    deductible: 'deductible from bulk order',
+    deductible: 'On request',
     notesTitle: 'Formulation notes',
     contactTitle: 'Where should we send the quote?',
     name: 'Name', email: 'Email', whatsapp: 'WhatsApp', brand: 'Brand / Company', notes: 'Notes',
@@ -35,14 +35,14 @@ const UI = {
     msgContact: 'Contact',
     msgNote: 'Sent from the Vanya Heart Formula Atelier.',
     printTitle: 'Formula Brief',
-    pay: 'Pay sample fee'
+    pay: 'Request terms'
   },
   zh: {
     brandSub: '配方工坊',
     navProducts: '产品', navLab: '配方工坊', navProcess: '流程', navContact: '联系',
     heroKicker: 'OEM · ODM · 贴牌定制',
     heroTitle: '每一件化妆品，<br><em>都在这里调配。</em>',
-    heroSub: '十八大品类，质地、妆效、功效、色号与包装逐项可选——边选边算起订量、打样费与周期。',
+    heroSub: '十八大品类，质地、妆效、功效、色号与包装逐项可选——打样费、运费和周期按需求书面确认。',
     heroMeta1: '18 个品类', heroMeta2: '2000 支起订', heroMeta3: '按品类确认样期',
     railTitle: '品类', groupBase: '底妆', groupColor: '色彩', groupSkin: '护肤',
     steps: '步', step: '第',
@@ -50,7 +50,7 @@ const UI = {
     briefTitle: '配方需求单', briefEmpty: '选择选项后自动生成需求单。',
     completion: '已完成',
     sampleFee: '打样费', moq: '起订量', leadTime: '量产周期', unit: '支', days: '天',
-    deductible: '大货订单可抵扣',
+    deductible: '按需报价',
     notesTitle: '配方要点',
     contactTitle: '留下联系方式，24 小时内回复报价',
     name: '姓名', email: '邮箱', whatsapp: 'WhatsApp', brand: '品牌 / 公司', notes: '补充说明',
@@ -66,7 +66,7 @@ const UI = {
     msgContact: '联系方式',
     msgNote: '来自 Vanya Heart 配方工坊。',
     printTitle: '配方需求单',
-    pay: '支付打样费'
+    pay: '索取费用明细'
   }
 };
 
@@ -1053,7 +1053,7 @@ function renderStage() {
       </div>
       <div class="stage-meta">
         <span class="chip">${esc(UI[lang].moq)} ${lang === 'zh' ? '起 ' : 'from '}${c.moq.toLocaleString()} ${esc(moqUnit(c))}</span>
-        <span class="chip">${esc(UI[lang].sampleFee)} $${c.sample}</span>
+        <span class="chip">${esc(UI[lang].sampleFee)}: ${esc(UI[lang].deductible)}</span>
         <span class="chip">${c.leadBulk} ${esc(UI[lang].days)}</span>
       </div>
     </header>
@@ -1269,7 +1269,7 @@ function renderBrief() {
       </div>
       <div class="fig">
         <span class="fig-k">${esc(UI[lang].sampleFee)}</span>
-        <span class="fig-v">$${t.fee}<small>${esc(UI[lang].deductible)}</small></span>
+        <span class="fig-v"><small>${esc(UI[lang].deductible)}</small></span>
       </div>
       <div class="fig">
         <span class="fig-k">${esc(UI[lang].leadTime)}</span>
@@ -1280,15 +1280,6 @@ function renderBrief() {
     <div class="print-contact" id="printContact"></div>`;
 
   fillPrintContact();
-
-  const pay = $('#btnPay');
-  if (pay) {
-    const item = encodeURIComponent('Custom ' + c.name.en + ' Sample - Vanya Heart');
-    pay.href = 'https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=macq726@gmail.com'
-      + `&amount=${t.fee}&currency_code=USD&item_name=${item}&no_shipping=1`
-      + '&return=https://vanyaheart.com/customize/&cancel_return=https://vanyaheart.com/customize/';
-    pay.textContent = `${UI[lang].pay} · $${t.fee}`;
-  }
 
   const cForm = $('#contactForm');
   if (cForm) {
@@ -1339,7 +1330,7 @@ function buildText() {
   rows.forEach(r => lines.push(`${r.label}: ${r.values.join(', ')}`));
   lines.push('');
   lines.push(`${UI[lang].moq}: ${t.moq} ${moqUnit(c)}`);
-  lines.push(`${UI[lang].sampleFee}: $${t.fee} (${UI[lang].deductible})`);
+  lines.push(`${UI[lang].sampleFee}: ${UI[lang].deductible}`);
   lines.push(`${UI[lang].leadTime}: ${t.lead} ${UI[lang].days}`);
   if (notes.length) {
     lines.push('');
@@ -1393,7 +1384,7 @@ function downloadJSON() {
     categoryName: L(c.name),
     selections: rows.map(r => ({ step: r.step.id, values: r.values })),
     moq: t.moq,
-    sampleFeeUSD: t.fee,
+    sampleFeeUSD: null,
     bulkLeadTimeDays: t.lead,
     formulationNotes: notes,
     contact: state.contact

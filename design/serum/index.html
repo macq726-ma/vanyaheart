@@ -126,7 +126,7 @@ footer{padding:46px 0 60px;text-align:center;font-size:12.5px;color:var(--muted)
   h1{font-size:34px}
 }
 </style>
-<script defer src="/assets/measure-v1.js?v=2"></script>
+<script defer src="/assets/measure-v1.js?v=av17"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://vanyaheart.com/"}, {"@type": "ListItem", "position": 2, "name": "Formula Lab", "item": "https://vanyaheart.com/design/"}, {"@type": "ListItem", "position": 3, "name": "Face Serum", "item": "https://vanyaheart.com/design/serum/"}]}</script>
 </head>
 <body>
@@ -233,7 +233,7 @@ footer{padding:46px 0 60px;text-align:center;font-size:12.5px;color:var(--muted)
   var picks = {};
   var TOTAL = 4;
   var CAT = 'Face Serum';
-  var EMAIL = 'macq726@gmail.com';
+  var EMAIL = 'chao@vanyaheart.com';
 
   function label(step){
     var el = document.querySelector('.opt.on[data-step="'+step+'"]');
@@ -278,7 +278,7 @@ footer{padding:46px 0 60px;text-align:center;font-size:12.5px;color:var(--muted)
 
   if(window.vhBriefForm)window.vhBriefForm(CAT,EMAIL,picks);
   else document.getElementById('briefForm').onsubmit=function(e){
-    e.preventDefault();document.getElementById('briefStatus').textContent='Please reload or email macq726@gmail.com';
+    e.preventDefault();document.getElementById('briefStatus').textContent='Please reload or email chao@vanyaheart.com';
   };
   // Only the fixed product brief can initialise options. A buyer still reviews and sends it.
   if (new URLSearchParams(window.location.search).get('brief') === 'pack-review') {

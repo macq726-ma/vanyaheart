@@ -18,6 +18,7 @@
     const quantity=val('quantity')+(product==='Lip Gloss'?' (total)':' (per shade)');
     const brief=[product+' — '+val('request'),'Target: '+val('country'),'Units: '+quantity,
       'Shades/tints: '+(val('shades')||'TBC'),'Finish: '+val('finish'),'Pack: '+val('packaging'),form.dataset.plan||'',form.dataset.samples||'',
+      val('delivery')?'Sample destination: '+val('delivery'):'',val('launch')?'Target launch: '+val('launch'):'',
       form.elements.namedItem('reference')?.value?.trim() ? 'Buyer reference: '+val('reference') : ''].filter(Boolean).join('\n');
     const fields={partial:false,product,quantity,brief,email:val('email'),country:val('country'),
       company:val('company'),notes:val('notes'),honeypot:val('honeypot'),
@@ -38,15 +39,16 @@
         signal:controller.signal,headers:{'Content-Type':'application/json'},
         body:JSON.stringify({...fields,inquiry_id:id,attribution:window.vhMeasure?.data()})
       });
+      if(res.status===429)throw Error('Rate limited');
       const ack=await res.json();
       if(!res.ok||!ack.success||ack.receipt!==id.slice(-10))throw Error('Unconfirmed');
       complete=true;
       form.hidden=true;
-      status.textContent='Request received. Reference: '+ack.receipt+'. We’ll follow up by email.';
+      status.textContent='Request received. Reference: '+ack.receipt+'. We’ll reply by email within one business day. No payment has been taken.';
       status.focus();
       try{if(ack.confirmed===true)window.vhMeasure?.confirmed(id);}catch{}
-    }catch{
-      status.textContent='Delivery not confirmed. Your entries are still here. Retry or email chao@vanyaheart.com.';
+    }catch(error){
+      status.textContent=error.message==='Rate limited'?'Too many requests. Your entries are still here. Please try later or email chao@vanyaheart.com.':'Delivery not confirmed. Your entries are still here. Retry or email chao@vanyaheart.com.';
       status.focus();
     }finally{
       clearTimeout(timer);pending=false;
