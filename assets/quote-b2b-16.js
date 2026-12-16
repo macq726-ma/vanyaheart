@@ -1,0 +1,55 @@
+(() => {
+  'use strict';
+  const form=document.querySelector('#rfq'), status=document.querySelector('#status');
+  const button=form.querySelector('button[type=submit]'), product=form.dataset.product;
+  let pending=false, complete=false, signature='', id='';
+  form.addEventListener('invalid',e=>{
+    const panel=e.target.closest('details');
+    if(panel)panel.open=true;
+  },true);
+  form.addEventListener('submit',async e=>{
+    e.preventDefault();
+    if(pending||complete)return;
+    const val=k=>form.elements.namedItem(k).value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val('email'))||!val('country')){
+      status.textContent='Please check your email and target market.';
+      status.focus();return;
+    }
+    const quantity=val('quantity')+(product==='Lip Gloss'?' (total)':' (per shade)');
+    const brief=[product+' — '+val('request'),'Target: '+val('country'),'Units: '+quantity,
+      'Shades/tints: '+(val('shades')||'TBC'),'Finish: '+val('finish'),'Pack: '+val('packaging')].join('\n');
+    const fields={partial:false,product,quantity,brief,email:val('email'),country:val('country'),
+      company:val('company'),notes:val('notes'),honeypot:val('honeypot'),
+      source:'vanyaheart.com / design / '+product+' RFQ'};
+    const current=JSON.stringify(fields);
+    if(signature!==current){
+      id=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');
+      signature=current;
+    }
+    const controller=new AbortController(), timer=setTimeout(()=>controller.abort(),15000);
+    pending=true;
+    for(const item of form.elements)item.disabled=true;
+    status.textContent='Sending…';
+    try{
+      const res=await fetch('https://vanyaheart-leads.vanyaheart.workers.dev/',{
+        method:'POST',credentials:'omit',referrerPolicy:'origin',keepalive:true,
+        signal:controller.signal,headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({...fields,inquiry_id:id,attribution:window.vhMeasure?.data()})
+      });
+      const ack=await res.json();
+      if(!res.ok||!ack.success||ack.receipt!==id.slice(-10))throw Error('Unconfirmed');
+      complete=true;
+      form.hidden=true;
+      status.textContent='Request received. Reference: '+ack.receipt+'. We’ll follow up by email.';
+      status.focus();
+      try{if(ack.confirmed===true)window.vhMeasure?.confirmed(id);}catch{}
+    }catch{
+      status.textContent='Delivery not confirmed. Your entries are still here. Retry or email chao@vanyaheart.com.';
+      status.focus();
+    }finally{
+      clearTimeout(timer);pending=false;
+      if(!complete)for(const item of form.elements)item.disabled=false;
+    }
+  });
+  button.disabled=false;
+})();
