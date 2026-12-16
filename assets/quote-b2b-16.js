@@ -17,7 +17,7 @@
     }
     const quantity=val('quantity')+(product==='Lip Gloss'?' (total)':' (per shade)');
     const brief=[product+' — '+val('request'),'Target: '+val('country'),'Units: '+quantity,
-      'Shades/tints: '+(val('shades')||'TBC'),'Finish: '+val('finish'),'Pack: '+val('packaging')].join('\n');
+      'Shades/tints: '+(val('shades')||'TBC'),'Finish: '+val('finish'),'Pack: '+val('packaging'),form.dataset.plan||''].filter(Boolean).join('\n');
     const fields={partial:false,product,quantity,brief,email:val('email'),country:val('country'),
       company:val('company'),notes:val('notes'),honeypot:val('honeypot'),
       source:'vanyaheart.com / design / '+product+' RFQ'};

@@ -69,6 +69,23 @@
     if(/^https:\/\/(wa\.me|api\.whatsapp\.com)\//i.test(link.href))click('whatsapp');
     else if(/^mailto:/i.test(link.href))click('email');
   },true);
+  // Analytics only. Never collect field contents or count intent as a submitted lead.
+  const rf=page.match(/^\/quote\/(lipgloss|foundation)\/$/);
+  if(rf){
+    let started=false;
+    document.getElementById('rfq')?.addEventListener('input',e=>{
+      if(active && !started && e.isTrusted){started=true;event('rfq_start_'+rf[1]);}
+    });
+  }
+  document.addEventListener('click',e=>{
+    if(!active||!e.isTrusted)return;
+    const a=e.target.closest?.('a[href]');if(!a||a.origin!==location.origin)return;
+    const path=a.pathname.match(/^\/quote\/(lipgloss|foundation)\/$/);
+    if(path && !rf && a.hash==='#quote'){
+      const type=new URLSearchParams(a.search).get('intent')==='sample'?'sample':'quote';
+      event('rfq_'+type+'_'+path[1]);
+    }
+  },true);
   function start(){if(active||gpc)return;const [a,first]=entry();record=a;active=true;counter(first?'arrival':'view');startGoogle().catch(()=>{});}
   const host=document.createElement('div');host.id='vh-privacy-controls';document.body.appendChild(host);
   const ui=host.attachShadow({mode:'open'});
