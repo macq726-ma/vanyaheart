@@ -41,6 +41,7 @@
 }
 </script>
 <script defer src="/assets/measure-v1.js?v=2"></script>
+<style>#order-notes{box-sizing:border-box;width:min(1080px,92%);margin:40px auto;padding:clamp(18px,3vw,34px);border:1px solid #dfdbd5;border-radius:18px;background:#f8f6f1;color:#282923;position:relative;text-align:left}#order-notes h2{font:500 clamp(24px,3vw,33px)/1.2 Georgia,serif;color:#282923;margin:0 0 20px;letter-spacing:-.02em;text-transform:none}#order-notes .vh-grid{display:grid;gap:18px 24px;grid-template-columns:repeat(2,minmax(0,1fr))}#order-notes .vh-cell{border-top:1px solid #d9d4ca;padding-top:12px}#order-notes strong,#order-notes a{font:600 16px/1.45 Arial,sans-serif;color:#214d43;text-transform:none}#order-notes a{text-decoration:underline;text-underline-offset:3px}#order-notes p{font:400 15px/1.65 Arial,sans-serif;color:#434840;margin:8px 0 0;max-width:none}#order-notes a:focus-visible{outline:2px solid #214d43}@media(max-width:760px){#order-notes .vh-grid{grid-template-columns:1fr}}</style>
 </head>
 <body>
 
@@ -74,7 +75,7 @@
     <div class="hero-meta">
       <span data-i18n="heroMeta1">18 categories</span>
       <span data-i18n="heroMeta2">MOQ from 2,000</span>
-      <span data-i18n="heroMeta3">Sample in 7 days</span>
+      <span data-i18n="heroMeta3">Timing by product</span>
     </div>
   
 <details id="vh-oem-brief"><summary>Before you send a custom brief</summary><p>Give each version a short name and distinguish the approved choices from the options you want priced. Identify the reference sample, pack size and launch market. An estimate is not a production approval. <a href="/process/">See the project stages</a></p></details>
@@ -129,12 +130,17 @@
             <button class="btn btn-ghost" id="btnPrint" type="button" data-i18n="print">Print</button>
           </div>
         </div>
-        <p class="footnote" data-i18n="footnote">All formulas are developed and filled by our partner GMPC / ISO 22716 facility. Certificates available on request.</p>
+        <p class="footnote" data-i18n="footnote">Request the production site and applicable quality documents for your specific order before approval.</p>
       </form>
     </aside>
   </div>
 
-  <footer class="page-foot">
+  <section lang="en" id="order-notes" aria-labelledby="order-notes-title"><h2 id="order-notes-title">How to turn two sample ideas into comparable quotes</h2><div class="vh-grid"><div class="vh-cell"><strong><a href="/design/foundation/">Foundation · one reference, two finishes</a></strong><p>Name the reference shade. Price a change of finish separately from a second shade. Ask which sample the filling minimum applies to.</p></div>
+<div class="vh-cell"><strong><a href="/design/cream/">Cream · one fill weight, two jars</a></strong><p>State net weight in grams. Keep the base formula fixed and request a trial fill under the proposed liner before approving a jar.</p></div>
+<div class="vh-cell"><strong><a href="/design/mask/">Mask · one use case, two pack formats</a></strong><p>Record applications per pack, the sachet or jar size and the carton count. Request the cost of every component per retail unit.</p></div>
+<div class="vh-cell"><strong><a href="/process/">Confirm the sample schedule</a></strong><p>Ask for a sample date in working days from confirmation of the reference sample. Record revision and delivery dates separately. Estimates in this tool are not approved quotations.</p></div>
+</div></section>
+<footer class="page-foot">
     <span>© Vanya Heart · Formula Atelier</span>
     <span><a href="https://wa.me/8613149392728">WhatsApp +86 131 4939 2728</a></span>
   </footer>
@@ -147,6 +153,6 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="./app.js?v=moq17"></script>
+<script src="./app.js?v=brief-20261217"></script>
 </body>
 </html>
