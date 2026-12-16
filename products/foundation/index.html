@@ -271,8 +271,10 @@ main .sample-note a,main .shade-link{text-decoration:underline;text-underline-of
 <link rel="stylesheet" href="/assets/buyer-tools-v1.css?v=7656184"><script defer src="/assets/buyer-tools-v1.js?v=7656184"></script>
 <link rel="stylesheet" href="/assets/rfq-start-17.css?deploy=3829dbe">
 <script defer src="/assets/rfq-plan-17.js?deploy=3829dbe"></script>
+<link rel="stylesheet" href="/assets/sample-picker-v1.css">
+<script defer src="/assets/sample-picker-v1.js"></script>
 </head>
-<body>
+<body class="vh-catalog foundation">
 <header class="site"><div class="bar">
   <a class="logo" href="/">Vanya <span>Heart</span></a>
   <nav class="main"><a href="/">Home</a><a href="/products/">Products</a><a href="/customize/">Formula Lab</a><a href="/formulation/">Formulation</a><a href="/process/">Process</a><a href="/compliance/">Compliance</a><a href="/about/">About</a><a href="/blog/">Articles</a><a href="/contact/">Contact</a></nav>
@@ -286,11 +288,18 @@ main .sample-note a,main .shade-link{text-decoration:underline;text-underline-of
   <h1>Private label liquid foundation</h1><p class="rf-lead">Match a reference shade and compare coverage in a 30 ml pump. One shade starts at 2,000 bottles; three need at least 6,000.</p>
   <dl class="rf-stats"><div><dt>Starting MOQ</dt><dd>2,000 per shade</dd></div><div><dt>First lab sample</dt><dd>7–10 working days</dd></div></dl>
   <p class="rf-fine">Sample timing starts after reference confirmation and excludes delivery. Printed components may have a different minimum.</p>
-  <div class="cta"><a class="btn" href="/quote/foundation/#quote">Get a makeup quote →</a><a class="btn ghost" href="/quote/foundation/?intent=sample#quote">Ask about samples</a></div>
+  <div class="cta"><a class="btn" href="/quote/foundation/#quote">Get a quote →</a><a class="btn ghost" href="#choose-samples">Choose samples ↓</a></div>
   <p class="rf-links"><a href="#shade-check">Calculate my shade split</a> · <a href="/design/foundation/">Build a sample brief</a></p>
-</div><figure><img width="1320" height="718" src="/vh-line-operators.jpg" alt="Two operators checking a production line" fetchpriority="high"><figcaption>Production reference · <a href="/about/#site-check">How to verify the site</a></figcaption></figure>
+</div><div class="vh-picker" id="choose-samples" data-kind="foundation">
+ <div class="vh-head"><strong>Choose shades</strong><span>Select one or more</span></div>
+ <div class="vh-options" role="group" aria-label="Sample references">
+ <img width="1536" height="1024" fetchpriority="high" src="/assets/sample-foundation-768.webp" srcset="/assets/sample-foundation-768.webp 768w, /assets/sample-foundation-1536.webp 1536w" sizes="(max-width:860px) 95vw, 546px" alt="AI concepts: light neutral, medium warm and deep neutral foundation with swatches">
+ <div class="vh-picks"><button type="button" aria-pressed="false" data-id="FD01" data-label="Light / Neutral" disabled><span class="vh-hit" aria-hidden="true"></span><span class="vh-name">Light</span><span class="vh-sub">Neutral</span><span class="vh-code">FD01</span></button><button type="button" aria-pressed="false" data-id="FD02" data-label="Medium / Warm" disabled><span class="vh-hit" aria-hidden="true"></span><span class="vh-name">Medium</span><span class="vh-sub">Warm</span><span class="vh-code">FD02</span></button><button type="button" aria-pressed="false" data-id="FD03" data-label="Deep / Neutral" disabled><span class="vh-hit" aria-hidden="true"></span><span class="vh-name">Deep</span><span class="vh-sub">Neutral</span><span class="vh-code">FD03</span></button></div></div>
+ <div class="vh-disclose">AI concepts, not stock items. Confirm shade, finish and packaging by physical sample.</div>
+ <div class="vh-config"><label>Coverage<select data-choice="spec"><option value="">Please advise</option><option data-en="Sheer" value="1">Sheer</option><option data-en="Medium" value="2">Medium</option><option data-en="Full" value="3">Full</option></select></label><label>Packaging<select data-choice="pack"><option value="">Please advise</option><option data-en="30 ml airless" value="1">30 ml airless</option><option data-en="30 ml glass pump" value="2">30 ml glass pump</option><option data-en="My own packaging" value="3">My own packaging</option></select></label></div>
+ <div class="vh-footer"><span role="status" id="vh-count">No references selected</span><button type="button" class="vh-clear" hidden>Reset</button><a href="/quote/foundation/?intent=sample#quote" class="vh-next">Ask about samples →</a></div></div>
 </div></section>
-<div class="wrap rf-note"><strong>Who handles your order?</strong> Vanya Heart is a Guangzhou trading company. We coordinate sampling with private label foundation manufacturers in Guangdong. Ask us to confirm matching, pumps and printed cartons before you approve artwork.</div>
+<div class="wrap rf-note"><figure><img width="1320" height="718" src="/vh-line-operators.jpg" alt="Two operators checking a production line" loading="lazy"><figcaption>Production reference · <a href="/about/#site-check">How to verify the site</a></figcaption></figure><div><strong>Who handles your order?</strong> Vanya Heart is a Guangzhou trading company. We coordinate sampling with private label foundation manufacturers in Guangdong. Ask us to confirm matching, pumps and printed cartons before you approve artwork.</div></div>
 
 <section><div class="wrap">
   <h2>Specifications</h2><aside id="vh-order-check" style="margin:1em 0;max-width:68ch;padding:.8em 1em;border-left:3px solid currentColor;text-align:left;font-size:16px;line-height:1.55"><strong>What counts as one shade SKU?</strong><br>For a 2,000-bottle quote, specify one shade code, one formula revision and one pack. Two shades of 1,000 each fall below the typical minimum even when both use the same 30 ml pump. Ask for a separate minimum for the decorated bottle. <a href="#order-fit" style="color:inherit;text-decoration:underline">See sample checks</a></aside>

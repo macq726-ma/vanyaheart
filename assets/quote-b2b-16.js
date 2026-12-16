@@ -11,13 +11,14 @@
     e.preventDefault();
     if(pending||complete)return;
     const val=k=>form.elements.namedItem(k).value.trim();
-    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val('email'))||!val('country')){
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val('email'))||!val('country')){
       status.textContent='Please check your email and target market.';
       status.focus();return;
     }
     const quantity=val('quantity')+(product==='Lip Gloss'?' (total)':' (per shade)');
     const brief=[product+' — '+val('request'),'Target: '+val('country'),'Units: '+quantity,
-      'Shades/tints: '+(val('shades')||'TBC'),'Finish: '+val('finish'),'Pack: '+val('packaging'),form.dataset.plan||''].filter(Boolean).join('\n');
+      'Shades/tints: '+(val('shades')||'TBC'),'Finish: '+val('finish'),'Pack: '+val('packaging'),form.dataset.plan||'',form.dataset.samples||'',
+      form.elements.namedItem('reference')?.value?.trim() ? 'Buyer reference: '+val('reference') : ''].filter(Boolean).join('\n');
     const fields={partial:false,product,quantity,brief,email:val('email'),country:val('country'),
       company:val('company'),notes:val('notes'),honeypot:val('honeypot'),
       source:'vanyaheart.com / design / '+product+' RFQ'};
@@ -28,6 +29,7 @@
     }
     const controller=new AbortController(), timer=setTimeout(()=>controller.abort(),15000);
     pending=true;
+    form.dispatchEvent?.(new Event('vh-sending'));
     for(const item of form.elements)item.disabled=true;
     status.textContent='Sending…';
     try{
@@ -49,6 +51,7 @@
     }finally{
       clearTimeout(timer);pending=false;
       if(!complete)for(const item of form.elements)item.disabled=false;
+      form.dispatchEvent?.(new Event(complete?'vh-complete':'vh-retry'));
     }
   });
   button.disabled=false;
