@@ -169,7 +169,7 @@ footer{padding:46px 0 60px;text-align:center;font-size:12.5px;color:var(--muted)
   <div class="wrap">
     <div class="step-head"><span class="step-num">03</span><h2>Packaging</h2></div>
     <p class="hint">Existing moulds avoid tooling cost.</p>
-    <div class="opts c3"><button class="opt" type="button" data-step="pack" data-value="30 ml Dropper" data-label="30 ml Dropper"><b>30 ml Dropper</b></button><button class="opt" type="button" data-step="pack" data-value="30 ml Pump" data-label="30 ml Pump"><b>30 ml Pump</b></button><button class="opt" type="button" data-step="pack" data-value="15 ml Ampoule" data-label="15 ml Ampoule"><b>15 ml Ampoule</b></button></div>
+    <div class="opts c3"><button class="opt" type="button" data-step="pack" data-value="30 ml Dropper" data-label="30 ml Dropper"><b>30 ml Dropper</b></button><button class="opt" type="button" data-step="pack" data-value="30 ml Pump" data-label="30 ml Pump"><b>30 ml Pump</b></button><button class="opt" type="button" data-step="pack" data-value="15 ml Ampoule" data-label="15 ml Ampoule"><b>15 ml Ampoule</b></button><button class="opt" type="button" data-step="pack" data-value="30 ml Airless (quote required)" data-label="30 ml Airless (quote required)"><b>30 ml Airless (quote required)</b><small>Confirm component MOQ</small></button></div>
   </div>
 </section><section class="step">
   <div class="wrap">
@@ -280,6 +280,21 @@ footer{padding:46px 0 60px;text-align:center;font-size:12.5px;color:var(--muted)
   else document.getElementById('briefForm').onsubmit=function(e){
     e.preventDefault();document.getElementById('briefStatus').textContent='Please reload or email macq726@gmail.com';
   };
+  // Only the fixed product brief can initialise options. A buyer still reviews and sends it.
+  if (new URLSearchParams(window.location.search).get('brief') === 'pack-review') {
+    var preset={"pack": "30 ml Airless (quote required)", "qty": "2,000 units", "notes": "Please compare a standard pump with an airless bottle. Identify piston or pouch, the decorated bottle minimum and the dates for stability and pack compatibility review."};
+    var target=document.getElementById('f_notes');
+    ['pack','qty'].forEach(function(step){
+      var opt=Array.from(document.querySelectorAll('.opt[data-step="'+step+'"]')).find(function(el){return el.dataset.label===preset[step];});
+      if(opt) opt.click();
+    });
+    if (target && !target.value && picks.pack===preset.pack && picks.qty===preset.qty) {
+      target.value=preset.notes;
+      document.querySelectorAll('.opt[data-step="pack"]').forEach(function(el){el.addEventListener('click',function(){
+        if (picks.pack!==preset.pack && target.value===preset.notes) target.value='';
+      });});
+    }
+  }
   refresh();
 })();
 </script>

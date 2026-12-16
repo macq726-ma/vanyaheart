@@ -180,7 +180,7 @@ footer{padding:46px 0 60px;text-align:center;font-size:12.5px;color:var(--muted)
   <div class="wrap">
     <div class="step-head"><span class="step-num">05</span><h2>Packaging</h2></div>
     <p class="hint">Existing moulds avoid tooling cost.</p>
-    <div class="opts c3"><button class="opt" type="button" data-step="pack" data-value="Standard Compact" data-label="Standard Compact"><b>Standard Compact</b><small>12–15 g</small></button><button class="opt" type="button" data-step="pack" data-value="Refill Only" data-label="Refill Only"><b>Refill Only</b></button><button class="opt" type="button" data-step="pack" data-value="Luxury Case" data-label="Luxury Case"><b>Luxury Case</b><small>Custom mould</small></button></div>
+    <div class="opts c3"><button class="opt" type="button" data-step="pack" data-value="Standard Compact" data-label="Standard Compact"><b>Standard Compact</b><small>12–15 g</small></button><button class="opt" type="button" data-step="pack" data-value="Refill Only" data-label="Refill Only"><b>Refill Only</b></button><button class="opt" type="button" data-step="pack" data-value="Luxury Case" data-label="Luxury Case"><b>Luxury Case</b><small>Custom mould</small></button><button class="opt" type="button" data-step="pack" data-value="Refillable compact (fit check)" data-label="Refillable compact (fit check)"><b>Refillable compact (fit check)</b><small>Fit check required</small></button></div>
   </div>
 </section><section class="step">
   <div class="wrap">
@@ -291,6 +291,21 @@ footer{padding:46px 0 60px;text-align:center;font-size:12.5px;color:var(--muted)
   else document.getElementById('briefForm').onsubmit=function(e){
     e.preventDefault();document.getElementById('briefStatus').textContent='Please reload or email macq726@gmail.com';
   };
+  // Only the fixed product brief can initialise options. A buyer still reviews and sends it.
+  if (new URLSearchParams(window.location.search).get('brief') === 'pack-review') {
+    var preset={"pack": "Refillable compact (fit check)", "qty": "3,000 units", "notes": "Please price a filled compact and a spare insert separately. Confirm the case code, shade split and cost of a fit sample before tooling."};
+    var target=document.getElementById('f_notes');
+    ['pack','qty'].forEach(function(step){
+      var opt=Array.from(document.querySelectorAll('.opt[data-step="'+step+'"]')).find(function(el){return el.dataset.label===preset[step];});
+      if(opt) opt.click();
+    });
+    if (target && !target.value && picks.pack===preset.pack && picks.qty===preset.qty) {
+      target.value=preset.notes;
+      document.querySelectorAll('.opt[data-step="pack"]').forEach(function(el){el.addEventListener('click',function(){
+        if (picks.pack!==preset.pack && target.value===preset.notes) target.value='';
+      });});
+    }
+  }
   refresh();
 })();
 </script>

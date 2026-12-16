@@ -168,7 +168,7 @@ footer{padding:46px 0 60px;text-align:center;font-size:12.5px;color:var(--muted)
   <div class="wrap">
     <div class="step-head"><span class="step-num">03</span><h2>Packaging</h2></div>
     <p class="hint">Existing moulds avoid tooling cost.</p>
-    <div class="opts c4"><button class="opt" type="button" data-step="pack" data-value="30 g Jar" data-label="30 g Jar"><b>30 g Jar</b></button><button class="opt" type="button" data-step="pack" data-value="50 g Jar" data-label="50 g Jar"><b>50 g Jar</b></button><button class="opt" type="button" data-step="pack" data-value="50 ml Airless" data-label="50 ml Airless"><b>50 ml Airless</b></button><button class="opt" type="button" data-step="pack" data-value="100 ml Tube" data-label="100 ml Tube"><b>100 ml Tube</b></button></div>
+    <div class="opts c4"><button class="opt" type="button" data-step="pack" data-value="30 g Jar" data-label="30 g Jar"><b>30 g Jar</b></button><button class="opt" type="button" data-step="pack" data-value="50 g Jar" data-label="50 g Jar"><b>50 g Jar</b></button><button class="opt" type="button" data-step="pack" data-value="50 ml Airless" data-label="50 ml Airless"><b>50 ml Airless</b></button><button class="opt" type="button" data-step="pack" data-value="100 ml Tube" data-label="100 ml Tube"><b>100 ml Tube</b></button><button class="opt" type="button" data-step="pack" data-value="50 g Stock Jar (check stock)" data-label="50 g Stock Jar (check stock)"><b>50 g Stock Jar (check stock)</b><small>Check jar, lid and liner</small></button></div>
   </div>
 </section><section class="step">
   <div class="wrap">
@@ -279,6 +279,21 @@ footer{padding:46px 0 60px;text-align:center;font-size:12.5px;color:var(--muted)
   else document.getElementById('briefForm').onsubmit=function(e){
     e.preventDefault();document.getElementById('briefStatus').textContent='Please reload or email macq726@gmail.com';
   };
+  // Only the fixed product brief can initialise options. A buyer still reviews and sends it.
+  if (new URLSearchParams(window.location.search).get('brief') === 'pack-review') {
+    var preset={"pack": "50 g Stock Jar (check stock)", "qty": "3,000 units", "notes": "Please quote a complete stock jar, lid and liner with and without decoration. Confirm the component codes, quantity available and reservation expiry."};
+    var target=document.getElementById('f_notes');
+    ['pack','qty'].forEach(function(step){
+      var opt=Array.from(document.querySelectorAll('.opt[data-step="'+step+'"]')).find(function(el){return el.dataset.label===preset[step];});
+      if(opt) opt.click();
+    });
+    if (target && !target.value && picks.pack===preset.pack && picks.qty===preset.qty) {
+      target.value=preset.notes;
+      document.querySelectorAll('.opt[data-step="pack"]').forEach(function(el){el.addEventListener('click',function(){
+        if (picks.pack!==preset.pack && target.value===preset.notes) target.value='';
+      });});
+    }
+  }
   refresh();
 })();
 </script>
