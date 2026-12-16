@@ -27,7 +27,7 @@ const UI = {
     required: 'Please add your name and either email or WhatsApp.',
     copied: 'Brief copied to clipboard.', sent: 'Brief ready — send it in WhatsApp.',
     selectShade: 'No shade selected yet.',
-    pricing: 'Bulk pricing quoted per confirmed brief.',
+    pricing: 'Starting MOQ is for a standard format. Selected options can raise it. Confirm packaging and pricing separately.',
     footnote: 'All formulas are developed and filled by our partner GMPC / ISO 22716 facility. Certificates available on request.',
     langLabel: 'EN',
     msgTitle: 'CUSTOM FORMULA BRIEF',
@@ -58,7 +58,7 @@ const UI = {
     required: '请填写姓名，并至少填写邮箱或 WhatsApp。',
     copied: '需求单已复制。', sent: '需求单已生成，请在 WhatsApp 中发送。',
     selectShade: '尚未选择色号。',
-    pricing: '大货价格按确认后的配方单独报价。',
+    pricing: '标准款按基础数量起订，特殊选项可能提高起订量。包材和价格另行确认。',
     footnote: '配方开发与灌装由合作的 GMPC / ISO 22716 生产基地完成，资质证书可应要求提供。',
     langLabel: '中文',
     msgTitle: '定制配方需求单',
@@ -331,7 +331,7 @@ const CATS = [
   {
     id: 'primer', group: 'base', mono: 'PR',
     name: S('Primer & Base', '妆前 / 隔离'), blurb: S('Blur, hydrate, colour-correct', '柔焦 / 保湿 / 校色'),
-    sample: 20, moq: 3000, leadBulk: 25,
+    sample: 20, moq: 2000, leadBulk: 25,
     steps: [
       {
         id: 'type', type: 'single', name: S('Primer Type', '类型'),
@@ -726,7 +726,7 @@ const CATS = [
   {
     id: 'serum', group: 'skin', mono: 'SR',
     name: S('Serum', '精华'), blurb: S('Actives-led, 30 ml', '活性物主导，30ml'),
-    sample: 30, moq: 3000, leadBulk: 30,
+    sample: 30, moq: 2000, leadBulk: 30,
     steps: [
       {
         id: 'concern', type: 'single', name: S('Primary Concern', '核心功效'),
@@ -1052,7 +1052,7 @@ function renderStage() {
         <p class="stage-sub">${esc(L(c.blurb))}</p>
       </div>
       <div class="stage-meta">
-        <span class="chip">${esc(UI[lang].moq)} ${c.moq.toLocaleString()} ${esc(UI[lang].unit)}</span>
+        <span class="chip">${esc(UI[lang].moq)} ${lang === 'zh' ? '起 ' : 'from '}${c.moq.toLocaleString()} ${esc(moqUnit(c))}</span>
         <span class="chip">${esc(UI[lang].sampleFee)} $${c.sample}</span>
         <span class="chip">${c.leadBulk} ${esc(UI[lang].days)}</span>
       </div>
@@ -1183,8 +1183,14 @@ function selectedOptions(c) {
   return rows;
 }
 
+function moqUnit(c) {
+  if (['foundation','lipstick'].includes(c.id)) return lang === 'zh' ? '件/色' : 'pcs per shade';
+  if (c.id === 'eyeshadow') return lang === 'zh' ? '盘' : 'palettes';
+  return UI[lang].unit;
+}
 function totals(c) {
   let moq = c.moq, fee = c.sample, lead = c.leadBulk;
+  if (c.id === 'brow' && ['micro', 'pencil'].includes(state.picks[pickKey('type')])) moq = 5000;
   c.steps.forEach(step => {
     const picked = state.picks[pickKey(step.id)];
     if (!picked || step.type === 'shade') return;
@@ -1258,8 +1264,8 @@ function renderBrief() {
 
     <div class="figures">
       <div class="fig">
-        <span class="fig-k">${esc(UI[lang].moq)}</span>
-        <span class="fig-v">${t.moq.toLocaleString()}<small>${esc(UI[lang].unit)}</small></span>
+        <span class="fig-k">${esc(UI[lang].moq)}${t.moq > c.moq ? (lang === 'zh' ? '（已选配置）' : ' · selected options') : ''}</span>
+        <span class="fig-v">${t.moq.toLocaleString()}<small>${esc(moqUnit(c))}</small></span>
       </div>
       <div class="fig">
         <span class="fig-k">${esc(UI[lang].sampleFee)}</span>
@@ -1332,7 +1338,7 @@ function buildText() {
   lines.push(`${L1(UI.en.msgCategory, UI.zh.msgCategory)}: ${L(c.name)}`);
   rows.forEach(r => lines.push(`${r.label}: ${r.values.join(', ')}`));
   lines.push('');
-  lines.push(`${UI[lang].moq}: ${t.moq} ${UI[lang].unit}`);
+  lines.push(`${UI[lang].moq}: ${t.moq} ${moqUnit(c)}`);
   lines.push(`${UI[lang].sampleFee}: $${t.fee} (${UI[lang].deductible})`);
   lines.push(`${UI[lang].leadTime}: ${t.lead} ${UI[lang].days}`);
   if (notes.length) {
