@@ -1,0 +1,156 @@
+// Private label studio. URLs include only option numbers, never customer input.
+(()=>{
+  'use strict';
+  const root=document.getElementById('pack-studio');if(!root?.classList.contains('ser'))return;
+  const {product,slug,main}=root.dataset;
+  const q=s=>root.querySelector(s),all=s=>[...root.querySelectorAll(s)];
+  const dialog=q('dialog'),form=q('#briefForm'),name=q('.ser-name input'),box=q('.ser-carton'),photo=q('.ser-focus img');
+  const options=all('[data-pick]'),groups=all('[data-set]').map(e=>e.dataset.set),picks={};
+  const get=(key,num)=>options.find(b=>b.dataset.pick===key&&b.dataset.num===String(num));
+  const value=k=>picks[k]?.dataset.value||'';
+  const action=k=>q(`[data-action="${k}"]`);
+  const status=q('.ser-status'),message=q('.ser-message'),output=q('.ser-url');
+  let preset=null,share='',summary='',note='',sending=false,receipt='',lastSignature='',orderId='';
+  const start=new URL(location.href),state=start.searchParams;
+  const routeLinks=[...document.links].filter(a=>a.origin===location.origin && [`/design/${slug}/`,`/products/${slug}/`].includes(a.pathname)&&!a.search&&!a.href.includes(location.pathname+'#'));
+  const selfLinks=routeLinks.filter(a=>a.pathname!==location.pathname);
+  const defaults={serum:2000,cream:3000,cleanser:3000,cushion:3000,mascara:5000,sunscreen:3000,powder:3000};
+  function guidance(){
+    const count=parseInt(value('qty').replace(/,/g,''),10),pack=value('pack');
+    let min=defaults[slug]||2000,extra='';
+    if(slug==='brow')min=pack==='Powder compact'?2000:pack?5000:0;
+    if(slug==='mask')min=pack==='Sheet Sachet'?5000:pack?3000:0;
+    if(slug==='eyeshadow'){
+      const per=parseInt(value('shade'),10);
+      if(!per)min=0;
+      else if(count)extra=`${value('qty').includes('+')?'At least ':''}${(per*count).toLocaleString('en-US')} filled pans before spares. `;
+    }
+    if((slug==='eyeliner'&&pack==='Pencil')||(slug==='blush'&&pack==='Stick case')||(slug==='concealer'&&pack==='Pot'))min=0;
+    if(slug==='sunscreen')extra='SPF is a target only. Include the destination market for testing review. ';
+    if(slug==='cushion'&&pack==='Refill Only'){min=0;extra='Quote filled inserts without cases. ';}
+    if(slug==='serum')extra='Quantities apply to finished bottles of one formula in one pack. ';
+    if(!count)return extra;
+    if(!min)return extra+'Confirm the minimum for this format separately.';
+    if(count<min)return extra+`Below the usual ${min.toLocaleString('en-US')}-unit starting quantity. Request a feasibility check, not a confirmed run.`;
+    return extra+`Planning minimum: ${min.toLocaleString('en-US')}${slug==='lipstick'?' per shade':''}. Confirm printed components separately.`;
+  }
+  function impression(){
+    const badge=box.querySelector('span');badge.textContent=name.value.trim()||'YOUR BRAND';
+    badge.style.fontSize=Math.min(7.5,59/badge.textContent.length)+'cqw';
+    action('reset').disabled=!name.value&&!Object.keys(picks).length;
+  }
+  function display(){
+    const choice=picks[main]||get(main,1),{photo:file,box:shape}=choice.dataset;
+    const tint=Number(picks.carton?.dataset.num||1),color=['gold','ivory','black'][tint-1];
+    const bare=value('print')==='Unbranded';
+    photo.hidden=!file;q('.ser-focus p').hidden=!!file;
+    if(file){photo.src=`/assets/series/${file}.webp`;photo.alt=`${product} · ${choice.dataset.value} — AI concept`;}
+    box.hidden=!color;q('.ser-name').hidden=!color||bare;box.querySelector('span').hidden=bare;
+    if(color){box.dataset.shape=shape;box.dataset.tint=color;box.querySelector('img').src=`/assets/series/${shape}-${color}.webp`;box.querySelector('img').alt=`${color} carton concept`;}
+    q('.ser-cap').textContent=`AI concept · ${file?choice.dataset.value:'Your own component'}${color?' / '+get('carton',tint).dataset.value+' carton':''}. Only selected options enter the brief. Shades and finishes are illustrative.`;
+    impression();
+  }
+  function refresh(){
+    for(const b of options)b.setAttribute('aria-pressed',String(picks[b.dataset.pick]===b));
+    const rows=[];const clean=new URL(`/products/${slug}/`,location.origin);clean.hash='pack-studio';
+    const sync=url=>{for(const key of groups){const v=picks[key]?.dataset.num;v?url.searchParams.set('sel_'+key,v):url.searchParams.delete('sel_'+key);}return url.href;};
+    for(const k of groups)if(picks[k])rows.push(`${q(`[data-set="${k}"] legend`).textContent}: ${value(k)}`);
+    if(picks.pack&&['brow','blush'].includes(slug))rows.push('Format: '+(slug==='brow'?['Wood pencil','Retractable','Brow powder']:['Pressed powder','Cream','Liquid','Stick'])[Number(picks.pack.dataset.num)-1]);
+    note=guidance();q('.ser-note').textContent=note;q('.ser-note').hidden=!note;
+    q('.ser-list').textContent=rows.join(' · ')||'Select a format or option to get started. No account required.';
+    for(const k of ['save','review','copy'])action(k).disabled=!rows.length;
+    output.hidden=true;message.textContent='';summary=rows.join('\n')+(note?'\n'+note:'');share=sync(clean);
+    for(const a of selfLinks)a.href=sync(new URL(a.href));
+    try{const here=new URL(location.href);if(!preset)here.searchParams.delete('brief');const next=sync(here);if(location.href!==next)history.replaceState(history.state,'',next);}catch{}
+    display();
+  }
+  function normalize(k){
+    if(k==='pack'&&slug==='eyeliner'&&value('pack')==='Pencil')picks.format=get('format',4);
+    if(k==='pack'&&slug==='eyeliner'&&value('pack')!=='Pencil'&&value('format')==='Pencil point')delete picks.format;
+    if(k==='format'&&slug==='eyeliner'){
+      if(value('format')==='Pencil point')picks.pack=get('pack',3);
+      else if(value('format')&&value('pack')==='Pencil')delete picks.pack;
+    }
+    if(slug==='eyeshadow'){
+      const id=Number(picks.shade?.dataset.num);
+      if(k==='shade'){
+        if(!id&&value('pack')==='Single Pan')delete picks.pack;
+        if(id===7){picks.pack=get('pack',4);picks.texture=get('texture',3);}
+        else{if(id===6)picks.pack=get('pack',3);else if(Number(picks.pack?.dataset.num)>2)delete picks.pack;if(value('texture')==='Loose Pigment')delete picks.texture;}
+      }
+      if(k==='texture'&&value('texture')==='Loose Pigment'){picks.pack=get('pack',4);picks.shade=get('shade',7);}
+      if(k==='texture'&&value('texture')!=='Loose Pigment'&&id===7){delete picks.shade;delete picks.pack;}
+      if(k==='pack'&&!picks.pack&&id>=6){delete picks.shade;delete picks.texture;}
+      if(k==='pack'&&picks.pack){
+        if(value('pack')==='Pigment jar'){picks.shade=get('shade',7);picks.texture=get('texture',3);}
+        else{if(value('pack')==='Single Pan')picks.shade=get('shade',6);else if(id>=6)delete picks.shade;if(value('texture')==='Loose Pigment')delete picks.texture;}
+      }
+    }
+    if(slug==='cleanser'&&k==='pack'&&value('pack')==='Cleansing Balm Jar')picks.texture=get('texture',4);
+    if(slug==='cleanser'&&k==='pack'&&value('pack')!=='Cleansing Balm Jar'&&value('texture')==='Balm')delete picks.texture;
+    if(slug==='cleanser'&&k==='texture'&&value('texture')==='Balm')picks.pack=get('pack',3);
+    if(slug==='cleanser'&&k==='texture'&&value('texture')!=='Balm'&&value('pack')==='Cleansing Balm Jar')delete picks.pack;
+  }
+  const field=k=>form.elements.namedItem(k);
+  function clearPreset(){if(preset&&field('notes').value===preset.notes)field('notes').value='';preset=null;}
+  if(state.get('brief')==='pack-review'&&root.dataset.preset){
+    preset=JSON.parse(root.dataset.preset);
+    for(const key of ['pack','qty']){const b=options.find(b=>b.dataset.pick===key&&b.dataset.value===preset[key]);if(b)picks[key]=b;}
+    if(!field('notes').value)field('notes').value=preset.notes;
+  }
+  for(const key of groups){const b=get(key,state.get('sel_'+key));if(b)picks[key]=b;}
+  if(preset&&(preset.pack!==value('pack')||preset.qty!==value('qty')))clearPreset();
+  if(picks[main])normalize(main);
+  else if(slug==='eyeshadow'&&picks.pack)normalize('pack');
+  else if(slug==='eyeliner'&&picks.format)normalize('format');
+  else if(picks.texture)normalize('texture');
+  if(all('.ser-more [data-pick]').some(b=>picks[b.dataset.pick]))q('.ser-more').open=true;
+  for(const b of options)b.addEventListener('click',()=>{
+    const k=b.dataset.pick;
+    if(picks[k]===b)delete picks[k];else picks[k]=b;
+    if(k==='qty'||k==='pack')clearPreset();normalize(k);refresh();
+    if((k===main||k==='carton')&&matchMedia('(max-width:850px)').matches){
+      const stage=q('.ser-stage');if(stage.getBoundingClientRect().bottom<40)stage.scrollIntoView({block:'start'});
+    }
+  });
+  name.addEventListener('input',impression);
+  action('reset').onclick=()=>{for(const k of groups)delete picks[k];clearPreset();name.value='';refresh();options[0].focus();};
+  action('copy').onclick=async()=>{
+    try{await navigator.clipboard.writeText(share);message.textContent='Selection link copied. No personal details are included.';}
+    catch{output.value=share;output.hidden=false;output.focus();output.select();message.textContent='Copy this selection link.';}
+  };
+  action('save').onclick=()=>{
+    const text=['VANYA HEART / '+product,summary,q('.ser-min').innerText,'Concept only. Verify shade, fit and print minimums on a physical sample.',share].join('\r\n\r\n');
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=UTF-8'}));a.download=`vanya-heart-${slug}-brief.txt`;root.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),12000);
+  };
+  const send=q('[type=submit]');
+  action('review').onclick=()=>{
+    receipt='';status.textContent='';form.hidden=false;send.disabled=false;
+    q('#ser-title').textContent='Review your inquiry';action('close').textContent='Back to options';
+    q('.ser-review').textContent=product+'\n'+summary;dialog.showModal();dialog.scrollTop=0;
+  };
+  action('close').onclick=()=>dialog.close();dialog.addEventListener('cancel',e=>{if(sending)e.preventDefault();});
+  form.addEventListener('submit',async ev=>{
+    ev.preventDefault();if(sending||receipt||!summary)return;
+    const val=k=>field(k).value.trim();const email=val('email');
+    if(!val('name')||!/^\S+@[^\s@]+\.[^\s@]+$/.test(email)){status.textContent='Please enter a name and valid email address.';return;}
+    const details={name:val('name'),email,brand:val('brand'),country:val('country'),notes:val('notes'),product,quantity:value('qty'),brief:product+'\n'+summary};
+    const signature=JSON.stringify(details);
+    if(signature!==lastSignature){orderId=Array.from(crypto.getRandomValues(new Uint8Array(16)),v=>v.toString(16).padStart(2,'0')).join('');lastSignature=signature;}
+    sending=true;action('close').disabled=true;for(const el of form.elements)el.disabled=true;
+    status.textContent='Sending…';const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),15000);
+    try{
+      const res=await fetch('https://vanyaheart-leads.vanyaheart.workers.dev/',{method:'POST',credentials:'omit',referrerPolicy:'origin',keepalive:true,signal:ctrl.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({...details,partial:false,inquiry_id:orderId,source:'vanyaheart.com / design / '+product,attribution:window.vhMeasure?.data()})});
+      if(res.status===429)throw Error('Rate limited');
+      const ack=await res.json();if(!res.ok||!ack.success||ack.receipt!==orderId.slice(-10))throw Error('Receipt missing');
+      receipt=ack.receipt;form.hidden=true;q('#ser-title').textContent='Request received';
+      q('.ser-review').textContent='Reference: '+receipt+'\n'+details.brief+'\n\nWe will reply by email.';action('close').textContent='Close';
+      message.textContent='Request received · '+receipt;dialog.scrollTop=0;form.reset();clearPreset();
+      try{if(ack.confirmed)window.vhMeasure?.confirmed(orderId);}catch{}
+    }catch(e){
+      status.textContent=e.message==='Rate limited'?'Too many recent requests. Your entries are still here. Try later or ':'Delivery not confirmed. Your entries are still here. Retry or ';
+      const a=document.createElement('a');a.href='mailto:chao@vanyaheart.com?subject='+encodeURIComponent(product+' inquiry')+'&body='+encodeURIComponent(details.brief);a.textContent='send by email';status.append(a);
+    }finally{clearTimeout(timer);sending=false;action('close').disabled=false;for(const el of form.elements)el.disabled=false;}
+  });
+  refresh();
+})();
