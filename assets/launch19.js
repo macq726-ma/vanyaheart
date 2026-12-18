@@ -1,8 +1,8 @@
 (() => {
   'use strict';
   const $=id=>document.getElementById(id), fmt=n=>n.toLocaleString('en-US');
-  const total=rows=>rows.reduce((a,b)=>a+b,0), minimum=n=>Math.max(n,2000);
-  const variants={foundation:{title:'Liquid foundation',demo:[3000,2000,1000],sample:[7,10],bulk:[20,30]},lipgloss:{title:'Lip gloss',demo:[1200,800],sample:[5,7],bulk:[20,25]}};
+  const total=rows=>rows.reduce((a,b)=>a+b,0), minimum=n=>Math.max(n,1000);
+  const variants={foundation:{title:'Liquid foundation',demo:[1500,1000,500],sample:[7,10],bulk:[20,30]},lipgloss:{title:'Lip gloss',demo:[600,400],sample:[5,7],bulk:[20,25]}};
   const form=$('brief'), submit=form.querySelector('button');
   let record=null,pending=false,done=false,key='',last='';
   function dateMinus(d,n){const date=new Date(d);date.setUTCDate(date.getUTCDate()-n);return date;}
@@ -73,7 +73,7 @@
     const memo=['VANYA HEART / LAUNCH REVIEW — '+v.title,rows.map(r=>r.name+': '+fmt(r.units)+(r.on?' [first]':' [later]')).join('; '),`${shared?'Shared design':'Print per colour'} · Pack minimum per run: ${fmt(floor)}`];
     const lines=[['Product',v.title],['Colour','Demand','Wave'],...rows.map(r=>[r.name,r.units,r.on?'First':'Later']),['Pack minimum',floor,shared?'Shared':'Per colour']];
     for(const pool of (gloss?[true,false]:[false])){
-      const name=pool?'If tints can share 2,000':gloss?'If each tint needs 2,000':'2,000 per shade';
+      const name=pool?'If tints can share 1,000':gloss?'If each tint needs 1,000':'1,000 per shade';
       const a=calc(rows,pool),b=calc(first,pool);
       table.insertAdjacentHTML('beforeend',`<table><caption>${name}</caption><thead><tr><th>First run</th><th>All colours</th><th>Wave 1</th></tr></thead><tbody>${fields.map((text,i)=>`<tr><th scope="row">${text}</th><td>${fmt(a[i])}</td><td>${fmt(b[i])}</td></tr>`).join('')}</tbody></table>`);
       memo.push(name+' — All / Wave 1',...fields.map((field,i)=>field+': '+fmt(a[i])+' / '+fmt(b[i])));
@@ -92,8 +92,8 @@
   function example(){
     const key=$('kind').value;
     $('mix').replaceChildren();variants[key].demo.forEach((n,i,a)=>add(n,i<a.length-1));
-    $('rule').textContent=key==='foundation'?'Example: 6,000 bottles across three shades. Change the quantities to your forecast.':'Example: 2,000 tubes across two tints. A shared run is not guaranteed.';
-    $('floor').value=key==='foundation'?5000:2000;$('mode').value='shared';render();
+    $('rule').textContent=key==='foundation'?'Example: 3,000 bottles across three shades. Change the quantities to your forecast.':'Example: 1,000 tubes across two tints. A shared run is not guaranteed.';
+    $('floor').value=2000;$('mode').value='shared';render();
   }
   $('kind').value=location.hash==='#lipgloss'?'lipgloss':'foundation';
   const drafts=new Map();

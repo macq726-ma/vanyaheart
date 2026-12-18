@@ -70,7 +70,7 @@ function mount(root,onChange,params=new URLSearchParams(location.search),languag
   root.dataset.lang=cn?'zh':'en';q('[data-language]').textContent=cn?'EN':'中文';
   for(const b of all('[data-tint]'))b.setAttribute('aria-pressed',String(data[b.closest('[data-group]').dataset.group].some(x=>x.id===b.dataset.tint)));
   const selections=Object.values(data).flat();const n=data.shade?.length||0;
-  const msg=n?`${n} ${cn?'色':'shade'+(n===1?'':'s')}`+(slug==='foundation'?` · ${(2000*n).toLocaleString('en-US')} ${cn?'瓶起（若全部量产）':'bottles if all launch at MOQ'}`:''):'';
+  const msg=n?`${n} ${cn?'色':'shade'+(n===1?'':'s')}`+(slug==='foundation'?` · ${(1000*n).toLocaleString('en-US')} ${cn?'瓶起（若全部量产）':'bottles if all launch at MOQ'}`:''):'';
   const line=q('.t-line');line.replaceChildren();
   if(n){const dots=document.createElement('div');dots.className='t-dots';for(const c of data.shade){const dot=document.createElement('i');dot.style.setProperty('--pigment','#'+c.hex);dots.append(dot)}line.append(dots);}
   line.append(msg|| (selections.length?`${selections.length} ${cn?'项已选':'selected'}`:cn?'选择打样偏好':'Build your sample brief'));

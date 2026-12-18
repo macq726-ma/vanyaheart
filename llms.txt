@@ -1,6 +1,6 @@
 # Vanya Heart
 
-> Vanya Heart (Guangdong) International Trading Co., Ltd. Trading company coordinating OEM/ODM projects for colour cosmetics and skincare, Guangdong, China. MOQ from 2,000 units. Markets: US, EU, UK, GCC, SEA.
+> Vanya Heart (Guangdong) International Trading Co., Ltd. Trading company coordinating OEM/ODM projects for colour cosmetics and skincare, Guangdong, China. MOQ from 1,000 units. Markets: US, EU, UK, GCC, SEA.
 
 ## Core pages
 - [Cosmetics buyer tools](https://vanyaheart.com/buyer-tools/): private margin and launch budget calculators, packaging run comparisons and market checklists. Examples are not quotes.
@@ -16,29 +16,29 @@
 
 ## Product specifications
 Use the category page for its own MOQ, working-day sample timing and acceptance checks. These are typical ranges, not order approvals.
-- [Refillable Cushion Foundation](https://vanyaheart.com/products/cushion/): 3,000–5,000 complete compacts; case and insert revisions, refill count and quantity per shade.
-- [Liquid Foundation](https://vanyaheart.com/products/foundation/): 2,000 bottles per shade; shade codes, bottle size and pump reference.
-- [Lipstick](https://vanyaheart.com/products/lipstick/): 2,000 bullets per shade; bullet size, cup code and quantities per shade.
-- [Lip Gloss](https://vanyaheart.com/products/lipgloss/): 2,000 tubes; tint, wand shape and wiper opening.
-- [Eyeshadow Palette](https://vanyaheart.com/products/eyeshadow/): 2,000 palettes; pan map, finish by shade and palette dimensions.
-- [Liquid Eyeliner](https://vanyaheart.com/products/eyeliner/): 2,000 pens; tip shape, line width and reservoir code.
-- [Mascara](https://vanyaheart.com/products/mascara/): 5,000–10,000 units; brush profile, wiper code and desired finish.
-- [Blush](https://vanyaheart.com/products/blush/): 2,000 units per format; format, shade target and pan or bottle size.
-- [Brow Pencil and Powder](https://vanyaheart.com/products/brow/): 5,000–10,000 pencils or 2,000 powder units; core profile or pan dimensions and shade count.
-- [Setting Powder](https://vanyaheart.com/products/powder/): 3,000–5,000 units; sifter aperture, net weight and seal type.
-- [Concealer](https://vanyaheart.com/products/concealer/): 2,000 units per format; applicator, target coverage and shade split.
-- [Makeup Primer](https://vanyaheart.com/products/primer/): 2,000 units; base texture, dispenser and intended foundation.
-- [BB and CC Cream](https://vanyaheart.com/products/bb-cream/): 2,000 units; tint, finish and tube or pump reference.
-- [Face Serum](https://vanyaheart.com/products/serum/): 2,000 finished bottles; formula revision, fill volume and pump or dropper code.
-- [Face Cream](https://vanyaheart.com/products/cream/): 3,000–5,000 units; target texture, fill unit and jar or dispenser code.
-- [Face Mask](https://vanyaheart.com/products/mask/): 5,000–10,000 sheet masks or 3,000–5,000 jar units; sheet material or jar type, fill amount and retail pack count.
-- [Sunscreen](https://vanyaheart.com/products/sunscreen/): 3,000–5,000 units; destination, pack reference and proposed claims.
-- [Facial Cleanser](https://vanyaheart.com/products/cleanser/): 3,000–5,000 units; cleanser texture, dose and dispensing mechanism.
+- [Refillable Cushion Foundation](https://vanyaheart.com/products/cushion/): 1,000 complete compacts; case and insert revisions, refill count and quantity per shade.
+- [Liquid Foundation](https://vanyaheart.com/products/foundation/): 1,000 bottles per shade; shade codes, bottle size and pump reference.
+- [Lipstick](https://vanyaheart.com/products/lipstick/): 1,000 bullets per shade; bullet size, cup code and quantities per shade.
+- [Lip Gloss](https://vanyaheart.com/products/lipgloss/): 1,000 tubes; tint, wand shape and wiper opening.
+- [Eyeshadow Palette](https://vanyaheart.com/products/eyeshadow/): 1,000 palettes; pan map, finish by shade and palette dimensions.
+- [Liquid Eyeliner](https://vanyaheart.com/products/eyeliner/): 1,000 pens; tip shape, line width and reservoir code.
+- [Mascara](https://vanyaheart.com/products/mascara/): 1,000 units; brush profile, wiper code and desired finish.
+- [Blush](https://vanyaheart.com/products/blush/): 1,000 units per format; format, shade target and pan or bottle size.
+- [Brow Pencil and Powder](https://vanyaheart.com/products/brow/): 1,000 per brow format; core profile or pan dimensions and shade count.
+- [Setting Powder](https://vanyaheart.com/products/powder/): 1,000 units; sifter aperture, net weight and seal type.
+- [Concealer](https://vanyaheart.com/products/concealer/): 1,000 units per format; applicator, target coverage and shade split.
+- [Makeup Primer](https://vanyaheart.com/products/primer/): 1,000 units; base texture, dispenser and intended foundation.
+- [BB and CC Cream](https://vanyaheart.com/products/bb-cream/): 1,000 units; tint, finish and tube or pump reference.
+- [Face Serum](https://vanyaheart.com/products/serum/): 1,000 finished bottles; formula revision, fill volume and pump or dropper code.
+- [Face Cream](https://vanyaheart.com/products/cream/): 1,000 units; target texture, fill unit and jar or dispenser code.
+- [Face Mask](https://vanyaheart.com/products/mask/): 1,000 sachets or 1,000 jars; sheet material or jar type, fill amount and retail pack count.
+- [Sunscreen](https://vanyaheart.com/products/sunscreen/): 1,000 units; destination, pack reference and proposed claims.
+- [Facial Cleanser](https://vanyaheart.com/products/cleanser/): 1,000 units; cleanser texture, dose and dispensing mechanism.
 
 ## Buyer worksheets
 - [Cushion refill and line trial](https://vanyaheart.com/products/cushion/#refill-run): worked order calculation and blank worksheet, not an actual run.
-- [Makeup launch planner](https://vanyaheart.com/launch-planner/): free, no login. Compare full and phased foundation or lip gloss launches, extra fills, unused packs and reference timing. Illustrative assumptions, not quotes. Foundation starts at 2,000 per shade; any lip gloss tint split needs separate confirmation.
-- [First order check](https://vanyaheart.com/products/#first-order): compare 2,000-unit runs, tints and shade minimums
+- [Makeup launch planner](https://vanyaheart.com/launch-planner/): free, no login. Compare full and phased foundation or lip gloss launches, extra fills, unused packs and reference timing. Illustrative assumptions, not quotes. Foundation starts at 1,000 per shade; any lip gloss tint split needs separate confirmation.
+- [First order check](https://vanyaheart.com/products/#first-order): compare 1,000-unit runs, tints and shade minimums
 - [Lip gloss](https://vanyaheart.com/products/lipgloss/#first-run): tint splits and packaging minimums
 - [Lip gloss quote comparison](https://vanyaheart.com/blog/private-label-lip-gloss-cost/): first-run and reorder costs
 - [Foundation order example](https://vanyaheart.com/products/foundation/#shade-plan): order quantities by shade and a blank shade planner

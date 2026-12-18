@@ -39,11 +39,11 @@
     if(split){
       if(!original)original=[qty.value,count.value];
       const amounts=inputs.map(i=>i.validity.valid?Number(i.value):0),active=amounts.filter(n=>n>0),total=active.reduce((a,n)=>a+n,0);
-      const band=n=>n<2000?'Under 2,000':n===2000?'2,000':n<10000?'2,001–9,999':'10,000+';
+      const band=n=>n<1000?'Under 1,000':n===1000?'1,000':n<10000?'1,001–9,999':'10,000+';
       qty.value=!total?'Need guidance':lip?band(total):active.every(n=>band(n)===band(active[0]))?band(active[0]):'Need guidance';
       count.value=active.length||'';qty.disabled=true;count.disabled=true;
       const label=`${format(total)} ${unit} · ${active.length} production ${active.length===1?'shade':'shades'}`;
-      const warn=lip?'Confirm tint split and packaging minimums.':active.some(n=>n<2000)?'Below 2,000 on at least one shade. Feasibility review needed.':'Check printed component minimums separately.';
+      const warn=lip?'Confirm tint split and packaging minimums.':active.some(n=>n<1000)?'Below 1,000 on at least one shade. Feasibility review needed.':'Check printed component minimums separately.';
       sum.textContent=total?label+'. '+warn:'Enter units for at least one shade or turn off Add split.';
       if(!total)inputs[0]?.setCustomValidity(sum.textContent);
       allocation={quantity:`${format(total)} ${unit} total (${active.length} ${active.length===1?'shade':'shades'})`,lines:'Planned allocation (not an order):\n'+codes.map((s,i)=>s+': '+(amounts[i]?format(amounts[i])+' '+unit:'sample only')).join('\n')+'\n'+warn};

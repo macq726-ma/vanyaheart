@@ -21,26 +21,26 @@
   const lab=Tint21.mount(q('.tint21'),refresh,state);
   const routeLinks=[...document.links].filter(a=>a.origin===location.origin && [`/design/${slug}/`,`/products/${slug}/`].includes(a.pathname)&&!a.search&&!a.href.includes(location.pathname+'#'));
   const selfLinks=routeLinks.filter(a=>a.pathname!==location.pathname);
-  const defaults={serum:2000,cream:3000,cleanser:3000,cushion:3000,mascara:5000,sunscreen:3000,powder:3000};
+  const startingUnits=1000;
   function scope23(){const parts=[...document.querySelectorAll('.q23 input:checked')].map(i=>i.dataset.part23).join(', ');return parts?'Price separately: '+parts:'';}
   const reviewed23=()=>[summary,scope23()].filter(Boolean).join('\n');
   form.addEventListener('change',e=>{if(e.target.matches('[data-part23]'))q('.ser-review').textContent=product+'\n'+reviewed23()});
   function guidance(){
     const count=parseInt(value('qty').replace(/,/g,''),10),pack=value('pack');
-    let min=defaults[slug]||2000,extra='';
-    if(slug==='brow')min=pack==='Powder compact'?2000:pack?5000:0;
-    if(slug==='mask')min=pack==='Sheet Sachet'?5000:pack?3000:0;
+    const min=startingUnits; let extra='';
+
+
     if(slug==='eyeshadow'){
       const per=parseInt(value('shade'),10);
-      if(!per)min=0;
+      if(!per)extra='Confirm the pan count separately. ';
       else if(count)extra=`${value('qty').includes('+')?'At least ':''}${(per*count).toLocaleString('en-US')} filled pans before spares. `;
     }
-    if((slug==='eyeliner'&&pack==='Pencil')||(slug==='blush'&&pack==='Stick case')||(slug==='concealer'&&pack==='Pot'))min=0;
+    if((slug==='eyeliner'&&pack==='Pencil')||(slug==='blush'&&pack==='Stick case')||(slug==='concealer'&&pack==='Pot'))extra='Confirm component fit separately. ';
     if(slug==='sunscreen')extra='SPF is a target only. Include the destination market for testing review. ';
-    if(slug==='cushion'&&pack==='Refill Only'){min=0;extra='Quote filled inserts without cases. ';}
+    if(slug==='cushion'&&pack==='Refill Only'){extra='Quote filled inserts without cases. ';}
     if(slug==='serum')extra='Quantities apply to finished bottles of one formula in one pack. ';
     if(!count)return extra;
-    if(!min)return extra+'Confirm the minimum for this format separately.';
+
     if(count<min)return extra+`Below the usual ${min.toLocaleString('en-US')}-unit starting quantity. Request a feasibility check, not a confirmed run.`;
     return extra+`Planning minimum: ${min.toLocaleString('en-US')}${slug==='lipstick'?' per shade':''}. Confirm printed components separately.`;
   }

@@ -120,7 +120,7 @@
     if(intent==='brief'||intent==='pack-review'){
       form.querySelector('details').open=true;
       if(intent==='pack-review'&&!field('quantity').value){
-        field('quantity').value='2,000';
+        field('quantity').value='1,000';
         if(!pack.value){pack.value='1';toForm();}
         if(!field('notes').value)field('notes').value='Please quote each shade separately and price pump decoration apart from filling. Can you provide a retained shade standard and filled pump sample?';
       }

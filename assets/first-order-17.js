@@ -23,20 +23,20 @@
       result.textContent = 'Use whole numbers: 1–24 colours and at least one unit per colour, up to 9,999,999 units.';
       return;
     }
-    const minimum = 2000 * count;
+    const minimum = 1000 * count;
     if (key === 'lipgloss' && count > 1) {
-      const status = total < 2000
-        ? 'This total is ' + fmt(2000 - total) + ' below the starting quantity, even for one tint.'
-        : 'The total reaches 2,000, but the tint split needs confirmation.';
-      result.textContent = status + ' If each tint requires 2,000 fills, ' + count + ' tints need ' +
+      const status = total < 1000
+        ? 'This total is ' + fmt(1000 - total) + ' below the starting quantity, even for one tint.'
+        : 'The total reaches 1,000, but the tint split needs confirmation.';
+      result.textContent = status + ' If each tint requires 1,000 fills, ' + count + ' tints need ' +
         fmt(minimum) + ' units. Check printed tubes separately.';
       return;
     }
     const unit = key === 'lipgloss' ? 'tint' : 'shade';
     const note = total < minimum
       ? 'Add ' + fmt(minimum - total) + ' units to meet the starting quantity.'
-      : 'This total works if every ' + unit + ' has at least 2,000 units.';
-    result.textContent = count + ' ' + unit + (count > 1 ? 's' : '') + ' × 2,000 = ' +
+      : 'This total works if every ' + unit + ' has at least 1,000 units.';
+    result.textContent = count + ' ' + unit + (count > 1 ? 's' : '') + ' × 1,000 = ' +
       fmt(minimum) + ' finished units minimum. ' + note + ' Confirm packaging separately.';
   }
   box.addEventListener('input', check);

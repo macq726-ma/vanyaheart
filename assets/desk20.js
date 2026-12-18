@@ -23,7 +23,7 @@
     const fixed=cents('other')+cents('reserve'), funds=cents('funds');
     const plans=[['1 gloss',1,0],['1 foundation',0,1],['1 gloss + 1 foundation',1,1],
       ['2 foundation shades',0,2],['1 gloss + 2 foundations',1,2],['3 foundation shades',0,3]]
-      .map(([label,g,f])=>({label,n:g+f,total:fixed+(g+f)*cents('setup')+2000*(g*cents('lg')+f*cents('fd'))}));
+      .map(([label,g,f])=>({label,n:g+f,total:fixed+(g+f)*cents('setup')+1000*(g*cents('lg')+f*cents('fd'))}));
     const best=plans.filter(x=>x.total<=funds).sort((a,b)=>b.n-a.n||a.total-b.total)[0];
     const least=Math.min(...plans.map(x=>x.total));
     return (best?top('Widest fit of six options',best.label)+`<p>${usd(funds-best.total)} left beyond your reserve.</p>`:

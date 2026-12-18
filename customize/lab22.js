@@ -12,7 +12,7 @@ const UI = {
     heroKicker: 'OEM · ODM · PRIVATE LABEL',
     heroTitle: 'The atelier for<br><em>every cosmetic.</em>',
     heroSub: 'Eighteen categories. Choose texture, finish, efficacy, shade and packaging — we confirm sample costs, shipping and timing in writing.',
-    heroMeta1: '18 categories', heroMeta2: 'MOQ from 2,000', heroMeta3: 'Timing by product',
+    heroMeta1: '18 categories', heroMeta2: 'MOQ from 1,000', heroMeta3: 'Timing by product',
     railTitle: 'Categories', groupBase: 'Base', groupColor: 'Colour', groupSkin: 'Skincare',
     steps: 'steps', step: 'Step',
     single: 'Choose one', multi: 'Choose any', shade: 'Choose several · screen preview only',
@@ -43,7 +43,7 @@ const UI = {
     heroKicker: 'OEM · ODM · 贴牌定制',
     heroTitle: '每一件化妆品，<br><em>都在这里调配。</em>',
     heroSub: '十八大品类，质地、妆效、功效、色号与包装逐项可选——打样费、运费和周期按需求书面确认。',
-    heroMeta1: '18 个品类', heroMeta2: '2000 支起订', heroMeta3: '按品类确认样期',
+    heroMeta1: '18 个品类', heroMeta2: '1000 支起订', heroMeta3: '按品类确认样期',
     railTitle: '品类', groupBase: '底妆', groupColor: '色彩', groupSkin: '护肤',
     steps: '步', step: '第',
     single: '单选', multi: '多选', shade: '可多选 · 以实样为准',
@@ -148,7 +148,7 @@ const CATS = [
   {
     id: 'foundation', group: 'base', mono: 'FD',
     name: S('Liquid Foundation', '粉底液'), blurb: S('24 shade references · O/W & W/O', '24 个参考色 · 水包油/油包水'),
-    sample: 20, moq: 2000, leadBulk: 25,
+    sample: 20, moq: 1000, leadBulk: 25,
     steps: [
       {
         id: 'base', type: 'single', name: S('Formula Base', '剂型体系'),
@@ -204,7 +204,7 @@ const CATS = [
   {
     id: 'cushion', group: 'base', mono: 'CS',
     name: S('Cushion Compact', '气垫'), blurb: S('Refillable · optional SPF target', '可替换芯 · 可选防晒目标'),
-    sample: 25, moq: 3000, leadBulk: 28,
+    sample: 25, moq: 1000, leadBulk: 28,
     steps: [
       {
         id: 'base', type: 'single', name: S('Formula Base', '剂型体系'),
@@ -239,7 +239,7 @@ const CATS = [
         { id: 'std', mono: '15g', name: S('Standard compact 15 g', '标准气垫壳 15g'), desc: S('Round case, mirror', '圆形带镜'), moq: 0 },
         { id: 'refill', mono: 'REF', name: S('Refill + case', '替换芯 + 壳'), desc: S('Refillable system', '可替换结构'), moq: 1000, fee: 3 },
         { id: 'magnet', mono: 'MAG', name: S('Magnetic case', '磁吸气垫壳'), desc: S('Premium metal look', '金属质感'), moq: 1000, fee: 5 },
-        { id: 'custom', mono: 'PRT', name: S('Custom-printed case', '定制印刷壳'), desc: S('Logo, colour, finish', 'Logo、颜色、工艺'), moq: 2000, fee: 6, lead: 7 }
+        { id: 'custom', mono: 'PRT', name: S('Custom-printed case', '定制印刷壳'), desc: S('Logo, colour, finish', 'Logo、颜色、工艺'), moq: 1000, fee: 6, lead: 7 }
       ]),
       marketStep()
     ]
@@ -247,7 +247,7 @@ const CATS = [
   {
     id: 'concealer', group: 'base', mono: 'CC',
     name: S('Concealer', '遮瑕'), blurb: S('Liquid, cream, pen', '液体 / 膏状 / 笔'),
-    sample: 20, moq: 2000, leadBulk: 25,
+    sample: 20, moq: 1000, leadBulk: 25,
     steps: [
       {
         id: 'form', type: 'single', name: S('Format', '质地'),
@@ -282,7 +282,7 @@ const CATS = [
         { id: 'wand', mono: 'WND', name: S('Tube + doe-foot', '管 + 绒头刷'), desc: S('6 ml standard', '6ml 标准'), moq: 0 },
         { id: 'pen', mono: 'PEN', name: S('Twist pen', '旋转笔'), desc: S('2 ml, brush tip', '2ml 刷头'), moq: 1000 },
         { id: 'pot', mono: 'POT', name: S('Pot / jar', '小罐'), desc: S('3 g cream', '3g 膏体'), moq: 0 },
-        { id: 'palette', mono: 'PAL', name: S('Multi-shade palette', '多色盘'), desc: S('3–5 correcting shades', '3–5 色校色'), moq: 2000, fee: 3 }
+        { id: 'palette', mono: 'PAL', name: S('Multi-shade palette', '多色盘'), desc: S('3–5 correcting shades', '3–5 色校色'), moq: 1000, fee: 3 }
       ]),
       marketStep()
     ]
@@ -290,7 +290,7 @@ const CATS = [
   {
     id: 'powder', group: 'base', mono: 'PW',
     name: S('Setting Powder', '散粉 / 蜜粉'), blurb: S('Loose, pressed, baked', '散粉 / 压粉 / 烘焙'),
-    sample: 20, moq: 3000, leadBulk: 28,
+    sample: 20, moq: 1000, leadBulk: 28,
     steps: [
       {
         id: 'form', type: 'single', name: S('Format', '形态'),
@@ -331,7 +331,7 @@ const CATS = [
   {
     id: 'primer', group: 'base', mono: 'PR',
     name: S('Primer & Base', '妆前 / 隔离'), blurb: S('Blur, hydrate, colour-correct', '柔焦 / 保湿 / 校色'),
-    sample: 20, moq: 2000, leadBulk: 25,
+    sample: 20, moq: 1000, leadBulk: 25,
     steps: [
       {
         id: 'type', type: 'single', name: S('Primer Type', '类型'),
@@ -373,7 +373,7 @@ const CATS = [
   {
     id: 'sunscreen', group: 'base', mono: 'SPF',
     name: S('Sunscreen', '防晒'), blurb: S('Mineral, chemical, hybrid', '物理 / 化学 / 物化结合'),
-    sample: 30, moq: 3000, leadBulk: 28,
+    sample: 30, moq: 1000, leadBulk: 28,
     steps: [
       {
         id: 'system', type: 'single', name: S('UV System', '防晒体系'),
@@ -414,7 +414,7 @@ const CATS = [
       packStep([
         { id: 'tube', mono: '50', name: S('Tube 50 ml', '软管 50ml'), desc: S('Standard', '标准'), moq: 0 },
         { id: 'pump', mono: 'PMP', name: S('Pump 50 ml', '泵瓶 50ml'), desc: S('Fluid formulas', '流动质地'), moq: 0 },
-        { id: 'stick', mono: 'STK', name: S('Stick', '防晒棒'), desc: S('15 g, on-the-go', '15g 便携'), moq: 2000, fee: 4 }
+        { id: 'stick', mono: 'STK', name: S('Stick', '防晒棒'), desc: S('15 g, on-the-go', '15g 便携'), moq: 1000, fee: 4 }
       ]),
       marketStep()
     ]
@@ -424,7 +424,7 @@ const CATS = [
   {
     id: 'lipstick', group: 'color', mono: 'LS',
     name: S('Lipstick', '口红'), blurb: S('Matte, satin, glossy, refillable', '哑光 / 缎面 / 水光'),
-    sample: 20, moq: 2000, leadBulk: 25,
+    sample: 20, moq: 1000, leadBulk: 25,
     steps: [
       {
         id: 'texture', type: 'single', name: S('Texture', '质地'),
@@ -462,7 +462,7 @@ const CATS = [
         { id: 'metal', mono: 'MTL', name: S('Metal case', '金属壳'), desc: S('Weighted, magnetic', '高克重磁吸'), moq: 1000, fee: 4 },
         { id: 'plastic', mono: 'PLS', name: S('Frosted plastic', '磨砂塑料壳'), desc: S('Light, cost-efficient', '轻便经济'), moq: 0 },
         { id: 'slim', mono: 'SLM', name: S('Slim 2.5 g', '细管 2.5g'), desc: S('Precision bullet', '精细膏体'), moq: 0 },
-        { id: 'refill', mono: 'REF', name: S('Refillable core', '可替换芯'), desc: S('Sustainability story', '可持续概念'), moq: 2000, fee: 3 }
+        { id: 'refill', mono: 'REF', name: S('Refillable core', '可替换芯'), desc: S('Sustainability story', '可持续概念'), moq: 1000, fee: 3 }
       ]),
       marketStep()
     ]
@@ -470,7 +470,7 @@ const CATS = [
   {
     id: 'lipgloss', group: 'color', mono: 'LG',
     name: S('Lip Gloss & Oil', '唇蜜 / 唇油'), blurb: S('20 tint references · mirror or jelly', '20 个参考色 · 镜面 / 果冻'),
-    sample: 20, moq: 2000, leadBulk: 25,
+    sample: 20, moq: 1000, leadBulk: 25,
     steps: [
       {
         id: 'type', type: 'single', name: S('Type', '类型'),
@@ -512,7 +512,7 @@ const CATS = [
   {
     id: 'blush', group: 'color', mono: 'BL',
     name: S('Blush', '腮红'), blurb: S('Powder, cream, liquid', '粉 / 膏 / 液'),
-    sample: 20, moq: 2000, leadBulk: 25,
+    sample: 20, moq: 1000, leadBulk: 25,
     steps: [
       {
         id: 'form', type: 'single', name: S('Format', '形态'),
@@ -553,7 +553,7 @@ const CATS = [
   {
     id: 'eyeshadow', group: 'color', mono: 'ES',
     name: S('Eyeshadow', '眼影'), blurb: S('Single shadows & palettes', '单色与多色眼影盘'),
-    sample: 30, moq: 2000, leadBulk: 30,
+    sample: 30, moq: 1000, leadBulk: 30,
     steps: [
       {
         id: 'format', type: 'single', name: S('Palette Format', '盘型'),
@@ -603,7 +603,7 @@ const CATS = [
   {
     id: 'eyeliner', group: 'color', mono: 'EL',
     name: S('Eyeliner', '眼线'), blurb: S('Liquid, gel, pencil', '液笔 / 胶笔 / 铅笔'),
-    sample: 20, moq: 2000, leadBulk: 25,
+    sample: 20, moq: 1000, leadBulk: 25,
     steps: [
       {
         id: 'type', type: 'single', name: S('Type', '类型'),
@@ -643,7 +643,7 @@ const CATS = [
   {
     id: 'mascara', group: 'color', mono: 'MS',
     name: S('Mascara', '睫毛膏'), blurb: S('Length, volume, curl', '纤长 / 浓密 / 卷翘'),
-    sample: 20, moq: 3000, leadBulk: 28,
+    sample: 20, moq: 1000, leadBulk: 28,
     steps: [
       {
         id: 'effect', type: 'single', name: S('Effect', '效果'),
@@ -676,7 +676,7 @@ const CATS = [
       packStep([
         { id: 'tube', mono: '8ml', name: S('Tube 8 ml', '管 8ml'), desc: S('Standard', '标准'), moq: 0 },
         { id: 'mini', mono: '5ml', name: S('Mini 5 ml', '迷你 5ml'), desc: S('Sampling and travel', '试用与便携'), moq: 0 },
-        { id: 'metal', mono: 'MTL', name: S('Metal-look tube', '金属感管'), desc: S('Premium shelf appeal', '高端陈列'), moq: 2000, fee: 3 }
+        { id: 'metal', mono: 'MTL', name: S('Metal-look tube', '金属感管'), desc: S('Premium shelf appeal', '高端陈列'), moq: 1000, fee: 3 }
       ]),
       marketStep()
     ]
@@ -684,7 +684,7 @@ const CATS = [
   {
     id: 'brow', group: 'color', mono: 'BR',
     name: S('Brow', '眉笔 / 眉膏'), blurb: S('Pencil, pomade, powder', '眉笔 / 眉膏 / 眉粉'),
-    sample: 20, moq: 2000, leadBulk: 25,
+    sample: 20, moq: 1000, leadBulk: 25,
     steps: [
       {
         id: 'type', type: 'single', name: S('Type', '类型'),
@@ -726,7 +726,7 @@ const CATS = [
   {
     id: 'serum', group: 'skin', mono: 'SR',
     name: S('Serum', '精华'), blurb: S('Actives-led, 30 ml', '活性物主导，30ml'),
-    sample: 30, moq: 2000, leadBulk: 30,
+    sample: 30, moq: 1000, leadBulk: 30,
     steps: [
       {
         id: 'concern', type: 'single', name: S('Primary Concern', '核心功效'),
@@ -782,7 +782,7 @@ const CATS = [
   {
     id: 'cream', group: 'skin', mono: 'CR',
     name: S('Cream & Lotion', '面霜 / 乳液'), blurb: S('Light to rich textures', '从轻薄到丰润'),
-    sample: 25, moq: 3000, leadBulk: 30,
+    sample: 25, moq: 1000, leadBulk: 30,
     steps: [
       {
         id: 'texture', type: 'single', name: S('Texture', '质地'),
@@ -826,7 +826,7 @@ const CATS = [
   {
     id: 'mask', group: 'skin', mono: 'MK',
     name: S('Mask', '面膜'), blurb: S('Sheet, wash-off, clay', '贴片 / 涂抹 / 泥膜'),
-    sample: 25, moq: 5000, leadBulk: 30,
+    sample: 25, moq: 1000, leadBulk: 30,
     steps: [
       {
         id: 'form', type: 'single', name: S('Format', '形态'),
@@ -863,7 +863,7 @@ const CATS = [
         { id: 'sachet', mono: '25g', name: S('Single sachet 25 g', '单片 25g'), desc: S('Sheet mask', '贴片'), moq: 0 },
         { id: 'jar', mono: 'JAR', name: S('Jar 100 g', '罐装 100g'), desc: S('Wash-off / clay', '水洗/泥膜'), moq: 0 },
         { id: 'tube', mono: 'TBE', name: S('Tube 75 ml', '软管 75ml'), desc: S('Gel mask', '凝胶膜') },
-        { id: 'multipack', mono: 'SET', name: S('5-sheet box', '5 片礼盒'), desc: S('Retail set', '零售套装'), moq: 2000, fee: 3 }
+        { id: 'multipack', mono: 'SET', name: S('5-sheet box', '5 片礼盒'), desc: S('Retail set', '零售套装'), moq: 1000, fee: 3 }
       ]),
       marketStep()
     ]
@@ -871,7 +871,7 @@ const CATS = [
   {
     id: 'cleanser', group: 'skin', mono: 'CL',
     name: S('Cleanser', '洁面'), blurb: S('Amino acid, APG, soap', '氨基酸 / APG / 皂基'),
-    sample: 20, moq: 3000, leadBulk: 25,
+    sample: 20, moq: 1000, leadBulk: 25,
     steps: [
       {
         id: 'surfactant', type: 'single', name: S('Surfactant System', '表活体系'),
@@ -912,7 +912,7 @@ const CATS = [
   {
     id: 'cleansing', group: 'skin', mono: 'CG',
     name: S('Makeup Remover', '卸妆'), blurb: S('Oil, balm, water, milk', '油 / 膏 / 水 / 乳'),
-    sample: 20, moq: 3000, leadBulk: 25,
+    sample: 20, moq: 1000, leadBulk: 25,
     steps: [
       {
         id: 'form', type: 'single', name: S('Format', '形态'),
@@ -1200,7 +1200,7 @@ function moqUnit(c) {
 }
 function totals(c) {
   let moq = c.moq, fee = c.sample, lead = c.leadBulk;
-  if (c.id === 'brow' && ['micro', 'pencil'].includes(state.picks[pickKey('type')])) moq = 5000;
+  if (c.id === 'brow' && ['micro', 'pencil'].includes(state.picks[pickKey('type')])) moq = 1000;
   c.steps.forEach(step => {
     const picked = state.picks[pickKey(step.id)];
     if (!picked || step.type === 'shade') return;
@@ -1208,7 +1208,7 @@ function totals(c) {
     ids.forEach(id => {
       const o = step.options.find(x => x.id === id);
       if (!o) return;
-      moq += o.moq || 0;
+      moq = c.moq;
       fee += o.fee || 0;
       lead += o.lead || 0;
     });

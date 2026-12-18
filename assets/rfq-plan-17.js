@@ -7,7 +7,7 @@
   const item = form?.dataset.product === 'Lip Gloss' ? 'gloss' : 'shade';
   const cache = 'vh-rfq-counts-17';
   const number = n => n.toLocaleString('en-US');
-  const band = n => n<2000?'Under 2,000':n===2000?'2,000':n<10000?'2,001–9,999':'10,000+';
+  const band = n => n<1000?'Under 1,000':n===1000?'1,000':n<10000?'1,001–9,999':'10,000+';
   const valid = (arr,kind) => Array.isArray(arr) && arr.length>0 && arr.length<=(kind==='gloss'?1:24) && arr.every(v=>Number.isInteger(v)&&v>0&&v<=9999999);
   function clear(){
     delete form.dataset.plan;
