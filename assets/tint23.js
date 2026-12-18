@@ -38,7 +38,7 @@ function groups(slug,mode){
  if(colors)add('custom','Match my physical sample/按实物调色|Match my shade reference/按指定色号打样');return out;
 }
 const multi=k=>['shade','goals','skin','test'].includes(k);
-const label=(s)=>{const [en,zh]=s.split('/');return `<span lang="en">${en}</span><span lang="zh-CN">${zh}</span>`};
+const label=s=>`<span lang="en">${s.split('/')[0]}</span>`;
 const choices=(slug,mode)=>Object.entries(groups(slug,mode));
 function panel(slug,mode){
  const shades=palette[slug],tags=[...new Set(shades?.map(c=>c[3]).filter(Boolean))];
@@ -46,7 +46,7 @@ function panel(slug,mode){
   const filters=key==='shade' && tags.length?`<div class="t-filters"><button type="button" data-filter="" aria-pressed="true">${label('All/全部')} ${items.length}</button>${tags.map(t=>`<button type="button" data-filter="${t}" aria-pressed="false">${label(family[t])}</button>`).join('')}</div>`:'';
   return `<div data-group="${key}" role="group" aria-labelledby="t-${key}"><div class="t-title"><b id="t-${key}">${label(names[key])}</b><small>${label(multi(key)?'Select several/可多选':'Choose one/单选')}</small></div>${filters}<div class="t-options">${items.map(o=>`<button type="button" data-tint="${o.id}" aria-pressed="false" data-family="${o.group||''}">${o.hex?`<i style="--pigment:#${o.hex}"></i><small>${o.code}${o.group && o.group.length===1?' · '+o.group:''}</small>`:''}${label(o.en+'/'+o.zh)}</button>`).join('')}</div></div>`;
  }).join('');
- return `<div class="tint21 notranslate" translate="no" data-palette="${slug}" data-mode="${mode}" data-lang="en" id="formula-studio"><div class="t-top"><b>VANYA HEART <em> / </em> ${shades?'COLOUR':'FORMULA'} LAB</b><button data-language type="button">中文</button></div><div class="t-summary"><div class="t-line" aria-live="polite"></div><button data-tint-reset type="button">${label('Clear/清空')}</button></div><div class="t-jumps">${Object.keys(groups(slug,mode)).filter(k=>["shade","look","goals","sample"].includes(k)).map(k=>`<a href="#t-${k}">${label(names[k])} ↓</a>`).join("")}</div>${block}<div class="t-foot">${label(shades?'Illustrated swatches are screen references. Approve each physical shade and verify performance before production./色卡为质地与色彩示意，量产前请逐色确认实物样板并验证功效。':'Development targets only. Confirm formula, compatibility and claims through testing./选项为开发目标，配方、相容性和功效宣称需经测试确认。')}</div></div>`;
+ return `<div class="tint21 notranslate" translate="no" data-palette="${slug}" data-mode="${mode}" data-lang="en" id="formula-studio"><div class="t-top"><b>VANYA HEART <em> / </em> ${shades?'COLOUR':'FORMULA'} LAB</b></div><div class="t-summary"><div class="t-line" aria-live="polite"></div><button data-tint-reset type="button">${label('Clear/清空')}</button></div><div class="t-jumps">${Object.keys(groups(slug,mode)).filter(k=>["shade","look","goals","sample"].includes(k)).map(k=>`<a href="#t-${k}">${label(names[k])} ↓</a>`).join("")}</div>${block}<div class="t-foot">${label(shades?'Illustrated swatches are screen references. Approve each physical shade and verify performance before production./色卡为质地与色彩示意，量产前请逐色确认实物样板并验证功效。':'Development targets only. Confirm formula, compatibility and claims through testing./选项为开发目标，配方、相容性和功效宣称需经测试确认。')}</div></div>`;
 }
 function read(slug,mode,params){
  const values={};
@@ -60,30 +60,21 @@ function describe(values,zh=false){
  const rows={};for(const [k,arr] of Object.entries(values))if(arr.length)rows[names[k].split('/')[+zh]]=arr.map(o=>(o.code?o.code+' ':'')+o[zh?'zh':'en']+(o.group?.length===1?' ('+family[o.group].split('/')[+zh]+')':'')).join(', ');return rows;
 }
 function sync(url,values){for(const [k,arr] of Object.entries(values)){const key='vh_'+k;arr.length?url.searchParams.set(key,arr.map(o=>o.id).join('.')):url.searchParams.delete(key);}return url;}
-function mount(root,onChange,params=new URLSearchParams(location.search),language){
+function mount(root,onChange,params=new URLSearchParams(location.search)){
  const {palette:slug,mode}=root.dataset;let data=read(slug,mode,params);const opts=groups(slug,mode);
- let cn=(!language&&/^zh/i.test(navigator.language))||language==='zh'||(!language&&/^zh/i.test(document.documentElement.lang));
- if(!language)try{const pref=localStorage.getItem('vh-tint-lang');if(pref)cn=pref==='zh';}catch{}
+ // Keep the export storefront in English, independent of browser and old locale settings.
+ root.dataset.lang='en';
+ root.querySelector('[data-language]')?.remove();
  const q=s=>root.querySelector(s),all=s=>[...root.querySelectorAll(s)];
  function filter(key){for(const b of all('[data-filter]'))b.setAttribute('aria-pressed',String(b.dataset.filter===key));for(const b of all('[data-group=shade] [data-tint]'))b.hidden=!!key && b.dataset.family!==key;}
  function paint(){
-  root.dataset.lang=cn?'zh':'en';q('[data-language]').textContent=cn?'EN':'中文';
   for(const b of all('[data-tint]'))b.setAttribute('aria-pressed',String(data[b.closest('[data-group]').dataset.group].some(x=>x.id===b.dataset.tint)));
   const selections=Object.values(data).flat();const n=data.shade?.length||0;
-  const msg=n?`${n} ${cn?'色':'shade'+(n===1?'':'s')}`+(slug==='foundation'?` · ${(2000*n).toLocaleString('en-US')} ${cn?'瓶起（若全部量产）':'bottles if all launch at MOQ'}`:''):'';
+  const msg=n?`${n} shade${n===1?'':'s'}`+(slug==='foundation'?` · ${(2000*n).toLocaleString('en-US')} bottles if all launch at MOQ`:''):'';
   const line=q('.t-line');line.replaceChildren();
   if(n){const dots=document.createElement('div');dots.className='t-dots';for(const c of data.shade){const dot=document.createElement('i');dot.style.setProperty('--pigment','#'+c.hex);dots.append(dot)}line.append(dots);}
-  line.append(msg|| (selections.length?`${selections.length} ${cn?'项已选':'selected'}`:cn?'选择打样偏好':'Choose your references'));
-  if(selections.length){const list=document.createElement('small');list.textContent=selections.map(c=>(c.code?c.code+' ':'')+c[cn?'zh':'en']).join(' · ');line.append(list);}
-  const scope=root.closest('.ser-steps,.vh-picker')||document.querySelector('.old-lab')?.parentNode;
-  if(scope){
-   const glossary={'Formula details':'配方细节','Skin type':'适用肤质','Finish':'妆效','Wear profile':'持妆诉求','Lip finish':'唇妆妆效','Texture':'质地','Coverage':'遮瑕力','Packaging':'包材','Order quantity':'订购数量','Undertone adjustment':'底调调整','Fill volume':'灌装容量','Application feel':'涂抹肤感','Decoration':'印刷工艺','Please advise':'请推荐','Neutral':'中性调','Warm':'暖黄调','Cool':'冷粉调','Olive':'橄榄调','Match my sample':'按实样匹配','Matte':'哑光','Satin':'缎光','Dewy':'水光','Soft-focus blur':'柔焦','Shimmer':'微闪','Glow':'光泽','Velvet Matte':'丝绒哑光','Glossy':'亮泽','Sheer Balm':'透色润唇膏','Metallic':'金属光泽','All Matte':'全哑光','All Shimmer':'全珠光','Mixed Matte + Shimmer':'哑光与珠光拼配','Sheer':'轻薄透肤','Medium':'中等遮瑕','Full':'高遮瑕','Buildable':'可叠加遮瑕','Combination':'混合肌','Dry':'干性肌','Oily':'油性肌','Sensitive':'敏感肌','Mature':'熟龄肌','Waterproof':'防水','Standard':'常规','Long-wear':'长效持妆','Smudge-proof':'防晕染','Retinol':'视黄醇','Ceramides':'神经酰胺','Hyaluronic Acid':'透明质酸','Niacinamide':'烟酰胺','Peptides':'多肽','Vitamin C':'维生素C','Lightweight':'轻盈','Cushiony':'弹润','Milky':'乳液','Gel':'凝胶','Balm':'膏体','Cream':'乳霜','Watery':'水感','Foam':'泡沫','Pressed Powder':'压粉','Loose Pigment':'散粉状色粉','Rich':'丰润','Oil':'油状','Essence':'精华','Use my reference':'按我的参考样品'};
-   for(const el of scope.querySelectorAll('.ser-more summary,.ser-more legend,.ser-more button,.vh-config label,.vh-config option,.step-head h2,.step .opt b')){
-    if(el.firstChild?.nodeType!==3)continue;
-    const src=el.dataset.label21||el.firstChild.nodeValue.trim();if(!Object.hasOwn(glossary,src))continue;
-    el.dataset.label21=src;el.firstChild.nodeValue=cn?glossary[src]:src;
-   }
-  }
+  line.append(msg|| (selections.length?`${selections.length} selected`:'Choose your references'));
+  if(selections.length){const list=document.createElement('small');list.textContent=selections.map(c=>(c.code?c.code+' ':'')+c.en).join(' · ');line.append(list);}
   q('[data-tint-reset]').disabled=!selections.length;
  }
  function squeeze(active){
@@ -98,13 +89,10 @@ function mount(root,onChange,params=new URLSearchParams(location.search),languag
   const had=data[k].some(x=>x.id===id);data[k]=had?data[k].filter(x=>x.id!==id):multi(k)?[...data[k],o]:[o];
   data[k].sort((a,b)=>opts[k].indexOf(a)-opts[k].indexOf(b));paint();onChange();}
  root.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
-  if(b.hasAttribute('data-language')){cn=!cn;try{localStorage.setItem('vh-tint-lang',cn?'zh':'en')}catch{}paint();return;}
   if(b.hasAttribute('data-filter')){filter(b.dataset.filter);return;}
   if(b.hasAttribute('data-tint-reset')){reset();onChange();return;}
   if(b.dataset.tint)pick(b.closest('[data-group]').dataset.group,b.dataset.tint);
  });
- if(mode==='lab')q('[data-language]').hidden=true;
- if(mode!=='lab')new MutationObserver(()=>{if(/^zh/i.test(document.documentElement.lang)){cn=true;paint()}}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
  const pane=root.closest('.ser-steps,.vh-picker,.old-lab');
  if(pane && matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches){
   let frame=0;

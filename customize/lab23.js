@@ -976,7 +976,7 @@ try {
     if (parsed && typeof parsed === 'object') state = Object.assign(state, parsed);
   }
 } catch (e) { /* storage unavailable — continue */ }
-let lang = state.lang==='zh'?'zh':'en';
+const lang = 'en';
 if (!CATS.some(c => c.id === state.cat)) state.cat = 'foundation';
 if (!state.picks) state.picks = {};
 // Migrate saved swatches by code, preserving existing projects.
@@ -1470,8 +1470,6 @@ function applyLang() {
     const k = el.dataset.i18n;
     if (UI[lang][k] != null) el.innerHTML = UI[lang][k];
   });
-  const toggleBtn = $('#langToggle');
-  if (toggleBtn) toggleBtn.textContent = lang === 'en' ? '中文' : 'EN';
   const jumpText = $('#jumpText');
   if (jumpText) jumpText.textContent = lang === 'zh' ? '配方需求单已就绪' : 'Your formula brief is ready';
   const jumpBtn = $('#btnJumpBrief');
@@ -1492,13 +1490,6 @@ function applyLang() {
 
 function init() {
   applyLang();
-
-  const langBtn = $('#langToggle');
-  if (langBtn) langBtn.addEventListener('click', () => {
-    lang = lang==='zh'?'en':'zh';
-    save();
-    applyLang();
-  });
 
   const send = $('#lab-wa22');
   if (send) send.addEventListener('click', sendWhatsApp);
