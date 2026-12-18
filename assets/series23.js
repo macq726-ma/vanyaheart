@@ -57,7 +57,7 @@
     if(file){photo.src=`/assets/series/${file}.webp`;photo.alt=`${product} · ${choice.dataset.value} — AI concept`;}
     box.hidden=!color;q('.ser-name').hidden=!color||bare;box.querySelector('span').hidden=bare;
     if(color){box.dataset.shape=shape;box.dataset.tint=color;box.querySelector('img').src=`/assets/series/${shape}-${color}.webp`;box.querySelector('img').alt=`${color} carton concept`;}
-    q('.ser-cap').textContent=`AI concept · ${file?choice.dataset.value:'Your own component'}${color?' / '+get('carton',tint).dataset.value+' carton':''}. Only selected options enter the brief. Shades and finishes are illustrative.`;
+    q('.ser-cap').textContent=`${file?choice.dataset.value:'Your own component'}${color?' / '+get('carton',tint).dataset.value+' carton':''}. Only selected options enter the brief. Shades and finishes are illustrative.`;
     impression();
   }
   function refresh(){
