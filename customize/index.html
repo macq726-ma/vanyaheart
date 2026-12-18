@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<script src="/assets/tint21.js"></script><meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="/assets/tint22.js"></script><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Formula Atelier — Custom Cosmetics OEM/ODM | Vanya Heart</title>
 <meta name="description" content="Build your own cosmetic formula online: 18 categories — foundation, cushion, lipstick, blush, eyeshadow, serum, cream, mask and more. Choose texture, finish, efficacy, shade and packaging; check MOQ and request sample terms. OEM/ODM private label by Vanya Heart.">
 <link rel="canonical" href="https://vanyaheart.com/customize/">
@@ -36,7 +36,7 @@
 </script>
 <script defer src="/assets/measure-v1.js?v=av17"></script>
 <style>#order-notes{box-sizing:border-box;width:min(1080px,92%);margin:40px auto;padding:clamp(18px,3vw,34px);border:1px solid #dfdbd5;border-radius:18px;background:#f8f6f1;color:#282923;position:relative;text-align:left}#order-notes h2{font:500 clamp(24px,3vw,33px)/1.2 Georgia,serif;color:#282923;margin:0 0 20px;letter-spacing:-.02em;text-transform:none}#order-notes .vh-grid{display:grid;gap:18px 24px;grid-template-columns:repeat(2,minmax(0,1fr))}#order-notes .vh-cell{border-top:1px solid #d9d4ca;padding-top:12px}#order-notes strong,#order-notes a{font:600 16px/1.45 Arial,sans-serif;color:#214d43;text-transform:none}#order-notes a{text-decoration:underline;text-underline-offset:3px}#order-notes p{font:400 15px/1.65 Arial,sans-serif;color:#434840;margin:8px 0 0;max-width:none}#order-notes a:focus-visible{outline:2px solid #214d43}@media(max-width:760px){#order-notes .vh-grid{grid-template-columns:1fr}}</style>
-<link rel="stylesheet" href="/assets/liquid21.css"></head>
+<link rel="stylesheet" href="/assets/liquid21.css"><link rel="stylesheet" href="/assets/brief22.css"></head>
 <body>
 
 <div class="ambient" aria-hidden="true">
@@ -94,30 +94,30 @@
         <p class="contact-title" data-i18n="contactTitle">Where should we send the quote?</p>
         <div class="field-row">
           <div class="field">
-            <label for="c_name" data-label-en="Name">Name</label>
-            <input id="c_name" name="name" type="text" data-ph-en="Your name" placeholder="Your name">
+            <label for="c_name" data-label-zh="姓名 *" data-label-en="Name *">Name</label>
+            <input id="c_name" maxlength="120" name="name" type="text" data-ph-en="Your name" placeholder="Your name">
           </div>
           <div class="field">
-            <label for="c_brand" data-label-en="Brand / Company">Brand / Company</label>
-            <input id="c_brand" name="brand" type="text" data-ph-en="Brand name" placeholder="Brand name">
+            <label for="c_brand" data-label-zh="品牌或公司" data-label-en="Brand / Company">Brand / Company</label>
+            <input id="c_brand" maxlength="160" name="brand" type="text" data-ph-en="Brand name" placeholder="Brand name">
           </div>
         </div>
         <div class="field-row">
           <div class="field">
-            <label for="c_email" data-label-en="Email">Email</label>
-            <input id="c_email" name="email" type="email" data-ph-en="you@brand.com" placeholder="you@brand.com">
+            <label for="c_email" data-label-zh="邮箱 *" data-label-en="Email *">Email</label>
+            <input id="c_email" maxlength="200" name="email" type="email" data-ph-en="you@brand.com" placeholder="you@brand.com">
           </div>
           <div class="field">
-            <label for="c_whatsapp" data-label-en="WhatsApp">WhatsApp</label>
-            <input id="c_whatsapp" name="whatsapp" type="tel" data-ph-en="+1 234 567 890" placeholder="+1 234 567 890">
+            <label for="c_whatsapp" data-label-zh="WhatsApp" data-label-en="WhatsApp">WhatsApp</label>
+            <input id="c_whatsapp" maxlength="60" name="whatsapp" type="tel" data-ph-en="+1 234 567 890" placeholder="+1 234 567 890">
           </div>
         </div>
         <div class="field">
-          <label for="c_notes" data-label-en="Notes">Notes</label>
-          <textarea id="c_notes" name="notes" data-ph-en="Target market, budget, timeline…" placeholder="Target market, budget, timeline…"></textarea>
+          <label for="c_notes" data-label-zh="备注" data-label-en="Notes">Notes</label>
+          <textarea id="c_notes" maxlength="4000" name="notes" data-ph-en="Target market, budget, timeline…" placeholder="Target market, budget, timeline…"></textarea>
         </div>
-        <div class="actions">
-          <button class="btn btn-primary" id="btnSend" type="submit" data-i18n="send">Send brief on WhatsApp</button>
+        <small class="policy22">Product choices and notes go to our private inbox and team email. Keep contact details in the contact fields. <a href="/contact-privacy.html">Privacy</a></small><p id="lab-status22" role="status" tabindex="-1"></p><div class="actions">
+          <button class="btn btn-primary" id="btnSend" type="submit" data-i18n="send">Submit my brief →</button><button class="btn btn-ghost" id="lab-wa22" type="button">Open WhatsApp ↗</button>
 
           <div class="btn-row">
             <button class="btn btn-ghost" id="btnCopy" type="button" data-i18n="copy">Copy</button>
@@ -148,6 +148,6 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="./lab21.js"></script>
+<script src="./lab22.js"></script>
 </body>
 </html>
