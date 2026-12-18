@@ -1,0 +1,93 @@
+/* Wide-screen homepage: full-bleed hero, bounded readable columns */
+@media screen and (min-width:1601px){
+ body.home24{--page:min(90%,calc(50% + 640px),2080px)}
+ .home24 .av-top,.home24 .av-band{max-width:none}
+ .home24 .av-bar{max-width:none}
+ .home24 .av-text{margin-left:calc((100% - var(--page))/2);width:min(44%,850px)}
+ .home24 .av-hero{max-width:none;min-height:clamp(880px,55vw,1050px)}
+ .home24 .av-hero .av-photo{left:auto;width:min(63%,calc(44% + 342px),1490px)}
+ .home24 .av-hero .av-photo img{object-position:38% 20%}
+ .home24 #collection .wrap,.home24 #facility,.home24 .av-route .wrap{max-width:min(90%,calc(56% + 344px),1820px)}
+}
+@media screen and (min-width:2600px){
+ .home24 .av-hero{background:linear-gradient(125deg,#efe3d4,#f9ebd8 16%,#c99d7b 42%,#c7a485 80%,#b79577)}
+ .home24 .av-hero .av-photo{right:calc((100% - 2600px)/2);mask-image:linear-gradient(to right,transparent,#000 23%,#000 87%,transparent);-webkit-mask-image:linear-gradient(to right,transparent,#000 23%,#000 87%,transparent)}
+}
+
+/* Vanya Heart | Responsive rails. Keep phone sizing and room for browser zoom.
+   Display photography, working panels and prose have different useful widths. */
+@media screen and (min-width:1280px){
+  :root{
+    --wide-rail:min(92%,calc(50% + 640px),2080px);
+    --wide-studio:min(92%,calc(46% + 638px),1910px);
+    --wide-cards:min(92%,calc(56% + 344px),1820px);
+    --wide-body:min(92%,calc(43% + 574px),1650px);
+    --wide-read:clamp(820px,calc(14vw + 650px),1050px);
+  }
+  html body:not(.home24)>header:not(.hero), html body.custom23 .hero,
+  html body.vh-catalog .av-hero{width:var(--wide-rail)!important;max-width:none}
+  html body:not(.home24)>header:not(.hero)>:is(.bar,.av-bar,nav.wrap){max-width:none!important;width:100%!important}
+  html body.custom23 .hero .wrap,html body.vh-catalog .av-hero .av-text{width:min(56%,930px)}
+  html body.custom23:not(.old23) .hero{min-height:clamp(420px,27vw,640px)}
+  html body.custom23 .hero .fact{font-size:clamp(14px,.74vw,17px)}
+  html body #pack-studio.ser .ser-inner,html body.vh-catalog .av-studio .wrap.av-split{width:var(--wide-studio);max-width:none}
+  html body #pack-studio.ser .ser-grid,html body.vh-catalog .av-studio .av-split{gap:clamp(36px,2.7vw,64px)}
+  html body.vh-catalog .av-studio .av-split .vh-picker,html body.atelier .wrap.hero .vh-picker{width:100%;max-width:none;min-width:0;box-sizing:border-box}
+  html body.vh-catalog .av-studio .av-split{grid-template-columns:minmax(0,.98fr) minmax(0,1.02fr)}
+  html body .av-studio .av-split .t-study{max-width:100%}
+  html body #vh-discovery{width:var(--wide-body);max-width:100%!important;margin-inline:auto}
+  html body.custom23 .wrap:not(.hero .wrap),html body.ser-hub main>section>.wrap,
+  html body.pl-page main>.wrap,html body.pl-page main>section>.wrap,
+  html body.atelier:not(.home24) main>.wrap,html body.atelier:not(.home24) main>section>.wrap,
+  html body.atelier:not(.home24) main>div>.wrap, html body #pack-studio .wrap.pl-inner,
+  html body #study-lipgloss,html body #study-foundation{width:var(--wide-body);max-width:none;box-sizing:border-box}
+  html body.custom23.old23 .wrap.old-lab{width:min(92%,calc(38% + 495px),1480px)}
+  html body.ser-hub main>section:first-child>.wrap,html body.ser-hub main>section>.wrap:has(.catlist),
+  html body.pl-page main>.wrap.pl-lead,html body.atelier:not(.home24) main>.wrap.hero{width:var(--wide-studio);max-width:none}
+  html body.formula23 .shell{width:var(--wide-studio);max-width:none;box-sizing:border-box}
+  html body.formula23 .nav:has(#langToggle){width:100%!important;max-width:none!important}
+  html body.atelier:is(.launch,.tools,.desk)>:is(main,footer),html body.atelier #sample-room,
+  html body:not([class]) main:not(.vh-guide)>.wrap,html body:not([class]) main:not(.vh-guide)>section>.wrap,
+  html body.home24 main>section:not(#collection,.av-route)>.wrap,
+  html body #sample-guides,html body .room-shortcut,html body #order-notes,
+  html body.ser-hub main>.wrap, html body>footer.site>.wrap{width:var(--wide-body);max-width:none;box-sizing:border-box}
+  html body.home24 main #collection>.wrap,html body.home24 main #facility,html body.home24 main .av-route>.wrap{width:var(--wide-cards);box-sizing:border-box}
+  html body .vh-guide,html body.guide26 main,html body:not([class]):not(:has(header.site))>main,
+  html body.privacy26{max-width:var(--wide-read);font-size:clamp(17px,calc(15px + .22vw),20px)}
+  html body .vh-guide article :is(p,li),html body.guide26 main p{font-size:clamp(17px,calc(15px + .22vw),20px);line-height:1.72}
+  html body main :is(article,.answer,.equipment) p:not([class]){max-width:80ch}
+  html body :is(.ser-inner,.pl-lead,.av-studio,.old-lab,.av-band,.steps3,.catlist,.av-split){min-width:0}
+  html body #formula-studio.tint21 [data-group=shade] .t-options{grid-template-columns:repeat(auto-fill,minmax(min(116px,100%),1fr))!important;gap:12px 8px}
+  html body #formula-studio.tint21 :is(.t-filters button,.t-jumps a,.t-options button:not([data-family=""])) {font-size:clamp(13px,.7vw,15px)}
+  html body #formula-studio.tint21 .t-jumps{gap:8px}
+  html body #pack-studio.ser :is(.ser-cap,.ser-min,.ser-skip,.ser-name small){font-size:clamp(13px,.69vw,15px)}
+}
+@media screen and (min-width:1800px){
+  html body.ser-hub .catlist{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:clamp(15px,1.05vw,24px)}
+  html body.ser-hub .catlist a.cat .cat-name{font-size:clamp(21px,1.12vw,26px)!important}
+  html body.ser-hub .catlist a.cat .cat-meta{font-size:clamp(14px,.74vw,16px)!important}
+  html body #formula-studio.tint21 :is(.t-title small,.t-options button,.t-filters button){font-size:15px}
+  html body #formula-studio.tint21 [data-group=shade] .t-options [data-tint] small{font-size:12px!important}
+  html body #pack-studio.ser .ser-steps button[data-pick]{font-size:15px!important}
+  html body .av-text p:not(.av-micro),html body .ser-intro p,html body .choose24 p{font-size:clamp(17px,.9vw,20px)}
+}
+@media screen and (min-width:2380px){html body.ser-hub .catlist{grid-template-columns:repeat(6,minmax(0,1fr))!important}}
+/* Leave touch targets generous; avoid a lone final shade filter on narrow phones. */
+@media screen and (max-width:540px){
+  html body #formula-studio.tint21 .t-filters:has(>button:nth-child(6)){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-radius:22px;gap:3px}
+  html body #formula-studio.tint21 .t-filters:has(>button:nth-child(6)) button{width:100%;min-width:0;min-height:40px;white-space:normal}
+  html body #formula-studio.tint21 .t-filters:has(>button:nth-child(7)){grid-template-columns:repeat(12,minmax(0,1fr))}
+  html body #formula-studio.tint21 .t-filters:has(>button:nth-child(7)) button{grid-column:span 3;padding-inline:3px}
+  html body #formula-studio.tint21 .t-filters:has(>button:nth-child(7)) button:nth-child(n+5){grid-column:span 4}
+  html body #pack-studio.ser :is(.ser-grid,.ser-proof,.ser-steps), html body .av-studio .vh-picker{min-width:0;max-width:100%;box-sizing:border-box}
+}
+
+/* Align descriptions under wrapped product names and preserve swatch proportions. */
+@media screen and (min-width:1800px){
+  html body.ser-hub .catlist a.cat .cat-name{min-height:2.5em;box-sizing:content-box}
+  html body #formula-studio.tint21[data-palette="lipgloss"] [data-group=shade] .t-options,
+  html body #formula-studio.tint21[data-palette="lipstick"] [data-group=shade] .t-options{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+}
+@media screen and (min-width:1280px) and (max-height:840px){
+  html body #pack-studio.ser .ser-proof{top:12px}
+}
