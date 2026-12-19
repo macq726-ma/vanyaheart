@@ -34,7 +34,7 @@
     for(const item of form.elements)item.disabled=true;
     status.textContent='Sending…';
     try{
-      const res=await fetch('https://vanyaheart-leads.vanyaheart.workers.dev/',{
+      const res=await fetch('https://vanyaheart.com/api/inquiry',{
         method:'POST',credentials:'omit',referrerPolicy:'origin',keepalive:true,
         signal:controller.signal,headers:{'Content-Type':'application/json'},
         body:JSON.stringify({...fields,inquiry_id:id,attribution:window.vhMeasure?.data()})

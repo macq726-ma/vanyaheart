@@ -147,7 +147,7 @@
     sending=true;action('close').disabled=true;for(const el of form.elements)el.disabled=true;
     status.textContent='Sending…';const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),15000);
     try{
-      const res=await fetch('https://vanyaheart-leads.vanyaheart.workers.dev/',{method:'POST',credentials:'omit',referrerPolicy:'origin',keepalive:true,signal:ctrl.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({...details,brief_email:1,partial:false,inquiry_id:orderId,source:'vanyaheart.com / design / '+product,attribution:window.vhMeasure?.data()})});
+      const res=await fetch('https://vanyaheart.com/api/inquiry',{method:'POST',credentials:'omit',referrerPolicy:'origin',keepalive:true,signal:ctrl.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({...details,brief_email:1,partial:false,inquiry_id:orderId,source:'vanyaheart.com / design / '+product,attribution:window.vhMeasure?.data()})});
       if(res.status===429)throw Error('Rate limited');
       const ack=await res.json();if(!res.ok||!ack.success||ack.receipt!==orderId.slice(-10))throw Error('Receipt missing');
       receipt=ack.receipt;form.hidden=true;q('#ser-title').textContent='Request received';

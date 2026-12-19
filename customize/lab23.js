@@ -1384,7 +1384,7 @@ async function submit22(e){
  const stop=new AbortController(),timer=setTimeout(()=>stop.abort(),15000);
  sending22=true;button.disabled=true;info.textContent=zh?'正在提交…':'Sending…';
  try{
-  const res=await fetch('https://vanyaheart-leads.vanyaheart.workers.dev/',{method:'POST',credentials:'omit',referrerPolicy:'origin',signal:stop.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({...data,inquiry_id:id22,attribution:window.vhMeasure?.data()})});
+  const res=await fetch('https://vanyaheart.com/api/inquiry',{method:'POST',credentials:'omit',referrerPolicy:'origin',signal:stop.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({...data,inquiry_id:id22,attribution:window.vhMeasure?.data()})});
   const ack=await res.json();if(!res.ok||!ack.success||ack.receipt!==id22.slice(-10))throw Error('not confirmed');
   received22=ack.receipt;say('Request received · '+received22+' · '+data.product,'需求已收到 · '+received22+' · '+c.name.zh);
   try{if(ack.confirmed)window.vhMeasure?.confirmed(id22)}catch{}

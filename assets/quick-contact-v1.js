@@ -1,6 +1,6 @@
 (() => {
   'use strict';
-  const endpoint = 'https://vanyaheart-leads.vanyaheart.workers.dev/';
+  const endpoint = 'https://vanyaheart.com/api/inquiry';
   const keyName = 'vh-inquiry-v3';
   let id;
   function inquiryId() {

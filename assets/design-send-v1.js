@@ -21,7 +21,7 @@ window.vhBriefForm = function(CAT,EMAIL,picks){
     const controller=new AbortController(), timer=setTimeout(()=>controller.abort(),15000);
     info.textContent='Sending…';sending=true;button.disabled=true;
     try{
-      const response=await fetch('https://vanyaheart-leads.vanyaheart.workers.dev/',{
+      const response=await fetch('https://vanyaheart.com/api/inquiry',{
         method:'POST',credentials:'omit',keepalive:true,referrerPolicy:'origin',signal:controller.signal,headers:{'Content-Type':'application/json'},
         body:JSON.stringify({inquiry_id:id,partial:false,name,email,brand,notes,product:CAT,brief,quantity:picks.qty||'',
           source:'vanyaheart.com / design / '+CAT, attribution:window.vhMeasure?.data()})

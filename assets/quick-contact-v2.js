@@ -1,6 +1,6 @@
 (() => {
   'use strict';
-  const endpoint = 'https://vanyaheart-leads.vanyaheart.workers.dev/';
+  const endpoint = 'https://vanyaheart.com/api/inquiry';
   let id,signature;
   function inquiryId(data){
     const next=JSON.stringify(data);

@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   if (!['vanyaheart.com','www.vanyaheart.com'].includes(location.hostname)) return;
-  const base='https://vanyaheart-leads.vanyaheart.workers.dev/vh/';
+  const base='https://inquiries.vanyaheart.com/vh/';
   const pref='vh-measure-v1', key='vh-entry-v1';
   const read=(k)=>{try{return JSON.parse(sessionStorage.getItem(k))}catch{return null}};
   const write=(k,v)=>{try{sessionStorage.setItem(k,JSON.stringify(v))}catch{}};

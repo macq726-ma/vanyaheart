@@ -131,7 +131,7 @@
     const state=$('status');pending=true;editors.forEach(x=>x.disabled=true);state.textContent='Sending…';
     const control=new AbortController(),timer=setTimeout(()=>control.abort(),15000);
     try{
-      const res=await fetch('https://vanyaheart-leads.vanyaheart.workers.dev/',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'omit',referrerPolicy:'origin',signal:control.signal,keepalive:true,body:JSON.stringify({...data,inquiry_id:key,attribution:window.vhMeasure?.data()})});
+      const res=await fetch('https://vanyaheart.com/api/inquiry',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'omit',referrerPolicy:'origin',signal:control.signal,keepalive:true,body:JSON.stringify({...data,inquiry_id:key,attribution:window.vhMeasure?.data()})});
       const reply=await res.json();if(!res.ok||!reply.success||reply.receipt!==key.slice(-10))throw Error('No receipt');
       done=true;form.hidden=true;state.textContent='Plan received. Reference: '+reply.receipt+'. We’ll reply by email within one business day. This is not an order.';
       $('answer').querySelector('.wide').textContent='View receipt ↓';
