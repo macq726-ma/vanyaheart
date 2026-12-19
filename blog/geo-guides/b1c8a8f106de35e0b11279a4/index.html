@@ -48,8 +48,12 @@ const data=Object.fromEntries(new FormData(form));if(Object.values(data).some(v=
 if(data.reply==='on')data.brief='Requested email acknowledgement and quotation for this inquiry (VH-v1).';delete data.reply;
 const snapshot=JSON.stringify(data);if(prior!==snapshot){id=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');prior=snapshot}
 const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),15000);btn.disabled=true;status.textContent='Sending…';
-try{const r=await fetch('https://vanyaheart.com/api/inquiry',{method:'POST',credentials:'omit',redirect:'error',headers:{'Content-Type':'application/json'},body:JSON.stringify({...data,partial:false,source:'vanyaheart.com/a-'+box.dataset.key+'/'+channel,inquiry_id:id}),signal:controller.signal});
-if(r.status===409){status.textContent='An inquiry with this reference is already closed. Please contact us before resubmitting. Reference: '+id.slice(-10);return}if(!r.ok||!(await r.json()).success)throw Error();sent=true;form.reset();status.textContent='Inquiry received. Thank you. Reference: '+id.slice(-10);
+let attribution;
+try{const a=window.vhMeasure?.data?.();if(a?.consent===true&&a.submit_page===location.pathname)attribution=a;}catch{}
+try{const r=await fetch('https://vanyaheart.com/api/inquiry',{method:'POST',credentials:'omit',referrerPolicy:'origin',redirect:'error',headers:{'Content-Type':'application/json'},body:JSON.stringify({...data,partial:false,attribution,source:'vanyaheart.com/a-'+box.dataset.key+'/'+channel,inquiry_id:id}),signal:controller.signal});
+if(r.status===409){status.textContent='An inquiry with this reference is already closed. Please contact us before resubmitting. Reference: '+id.slice(-10);return}const ack=await r.json();if(!r.ok||ack.success!==true||ack.confirmed!==true||(ack.receipt!==undefined&&ack.receipt!==id.slice(-10)))throw Error();sent=true;
+try{if(attribution&&ack.confirmed===true)window.vhMeasure?.confirmed?.(id);}catch{}
+form.reset();status.textContent='Inquiry received. Thank you. Reference: '+id.slice(-10);
 }catch{status.textContent='Delivery not confirmed. Check with our team if you have already submitted.';btn.disabled=false}finally{clearTimeout(timeout)}});
 })();
 </script>
