@@ -3,6 +3,11 @@
 > Private label makeup and skincare in Guangzhou, China. Orders start at 1,000 units. Liquid foundation starts at 1,000 bottles per shade.
 
 ## Technical notes
+- [How do you brief a custom lip gloss formula?](https://vanyaheart.com/blog/private-label-lip-gloss-samples/)
+- [What should you check before printing lip gloss tubes?](https://vanyaheart.com/blog/lip-gloss-packaging-compatibility/)
+- [How do you test coverage before matching every foundation shade?](https://vanyaheart.com/blog/custom-liquid-foundation-samples/)
+- [How much does each foundation shade add to the order?](https://vanyaheart.com/blog/liquid-foundation-production-cost/)
+- [Does a small Delta E mean the shade is approved?](https://vanyaheart.com/blog/color-difference-control/)
 - [Formulation library](https://vanyaheart.com/blog/geo-guides/)
 - [Foundation dry-down](https://vanyaheart.com/blog/foundation-oxidation-formulation-fix/)
 - [Wiper and tip comparison](https://vanyaheart.com/blog/geo-guides/9c7f3b634deeb052b4b04f00/#wiper-record)
