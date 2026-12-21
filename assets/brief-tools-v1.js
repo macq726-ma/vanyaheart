@@ -1,48 +1,87 @@
-(function(){
-'use strict';
-var form=document.querySelector('form[data-brief-tool]');
-if(!form||form.dataset.briefToolReady)return;
-form.dataset.briefToolReady='1';
-var product=form.dataset.product||document.body.dataset.product||'Cosmetic product';
-var note=form.querySelector('textarea[name="notes"]'), submit=form.querySelector('[type="submit"]');
-var box=document.createElement('section');
-box.className='vh-brief-tools';
-box.setAttribute('aria-labelledby','vh-brief-tools-title');
-box.innerHTML='<div><b id="vh-brief-tools-title">Build your product brief</b><small>Download a copy or add one reference image before requesting a quote.</small></div><div class="vh-brief-actions"><label class="vh-file"><span>Upload reference image</span><input type="file" accept="image/jpeg,image/png,image/webp"></label><button type="button" class="vh-brief-download">Download brief .txt</button></div><div class="vh-file-meta" aria-live="polite">No reference image selected.</div><img class="vh-file-preview" alt="Reference product preview" hidden>';
-(submit&&submit.parentElement||form).insertBefore(box,submit||null);
-var input=box.querySelector('input[type=file]'),meta=box.querySelector('.vh-file-meta'),preview=box.querySelector('.vh-file-preview'),download=box.querySelector('.vh-brief-download'),file=null;
-function clean(s){return String(s||'').replace(/\s+/g,' ').trim();}
-function rows(){
- var out=['VANYA HEART PRODUCT BRIEF','Product: '+product,'Page: '+location.href,'Created: '+new Date().toISOString()];
- form.querySelectorAll('input,select,textarea').forEach(function(el){
-  if(!el.name||el.type==='hidden'||el.type==='submit'||el.type==='button'||el.type==='file'||el.name==='honeypot')return;
-  if(el.type==='checkbox'&&!el.checked)return;
-  var label=(el.closest('label')&&el.closest('label').innerText||el.name).replace(/\s+/g,' ').trim();
-  var value=el.type==='checkbox'?(el.dataset.part23||label):el.value;
-  if(clean(value))out.push(label.replace(/[*:]/g,'').trim()+': '+clean(value));
- });
- var review=form.querySelector('#review22,#summary,.vh-review span');
- if(review&&clean(review.textContent))out.push('Selected brief:\n'+review.textContent.trim());
- if(file)out.push('Reference image: '+file.name+' ('+(file.type||'image')+', '+Math.ceil(file.size/1024)+' KB)');
- return out.join('\n');
-}
-function addFileNote(){
- if(!file||!note)return;
- var line='Reference image selected: '+file.name+' ('+(file.type||'image')+', '+Math.ceil(file.size/1024)+' KB).';
- if(note.value.indexOf('Reference image selected:')<0)note.value=(note.value?note.value.trim()+'\n':'')+line;
-}
-input.addEventListener('change',function(){
- file=input.files&&input.files[0]||null;
- if(!file){meta.textContent='No reference image selected.';preview.hidden=true;return;}
- if(!file.type.startsWith('image/')){input.value='';file=null;meta.textContent='Please choose a JPG, PNG or WebP image.';preview.hidden=true;return;}
- if(file.size>8*1024*1024){input.value='';file=null;meta.textContent='Please use an image under 8 MB.';preview.hidden=true;return;}
- meta.textContent=file.name+' · '+Math.ceil(file.size/1024)+' KB';
- preview.src=URL.createObjectURL(file);preview.hidden=false;addFileNote();
-});
-download.addEventListener('click',function(){
- var blob=new Blob([rows()+'\n'],{type:'text/plain;charset=utf-8'}),a=document.createElement('a');
- a.href=URL.createObjectURL(blob);a.download='vanya-heart-'+product.toLowerCase().replace(/[^a-z0-9]+/g,'-')+'-brief.txt';a.click();
- setTimeout(function(){URL.revokeObjectURL(a.href);},1000);
-});
-form.addEventListener('submit',addFileNote,true);
+(() => {
+  'use strict';
+  const form = document.querySelector('form[data-brief-tool]');
+  if (!form || form.dataset.briefToolReady) return;
+  form.dataset.briefToolReady = '1';
+  const product = form.dataset.product;
+  const box = document.createElement('section');
+  box.className = 'vh-brief-tools wide';
+  box.setAttribute('aria-labelledby', 'vh-brief-tools-title');
+  box.innerHTML =
+    '<b id="vh-brief-tools-title">Your product brief</b>' +
+    '<div class="vh-brief-actions"><button class="vh-brief-download" type="button">Download brief</button>' +
+    '<button class="vh-preview-btn" type="button">Preview a photo</button>' +
+    '<input type="file" hidden accept="image/jpeg,image/png,image/webp" aria-label="Preview a reference photo"></div>' +
+    '<small>Photos stay on this device. After submitting, use your inquiry number to email a photo as an attachment.</small>' +
+    '<div class="vh-file-meta" role="status"></div><img hidden class="vh-file-preview" alt="Your reference preview">' +
+    '<button hidden class="vh-remove" type="button">Remove preview</button>';
+  const button=form.querySelector('[type="submit"]');
+  const anchor=form.querySelector('#briefStatus') || button.closest('.actions') || button;
+  anchor.before(box);
+  const input=box.querySelector('input'), meta=box.querySelector('.vh-file-meta');
+  const preview=box.querySelector('img'), remove=box.querySelector('.vh-remove');
+  let file=null;
+  function reset(message=''){
+    if(preview.hasAttribute('src')) URL.revokeObjectURL(preview.src);
+    preview.removeAttribute('src');
+    preview.hidden=remove.hidden=true;
+    input.value='';
+    file=null;
+    meta.textContent=message;
+  }
+  remove.onclick=()=>reset();
+  box.querySelector('.vh-preview-btn').onclick=()=>input.click();
+  preview.onerror=()=>reset('The photo could not be displayed. Choose a different image.');
+  input.addEventListener('change',()=>{
+    const next=input.files[0];
+    reset();
+    if(!next)return;
+    if(!['image/jpeg','image/png','image/webp'].includes(next.type) || next.size>8*1024*1024)
+      return reset('Choose a JPG, PNG or WebP up to 8 MB.');
+    file=next;
+    meta.textContent=file.name+' · preview only';
+    preview.src=URL.createObjectURL(file);
+    preview.hidden=remove.hidden=false;
+  });
+  function rows(){
+    const out=['VANYA HEART / '+product,'Created: '+new Date().toISOString(),location.origin+location.pathname,''];
+    const field=k=>form.elements.namedItem(k)?.value.trim();
+    for(const [key,title] of [['name','Name'],['email','Email'],['country','Market']])
+      if(field(key))out.push(title+': '+field(key));
+    const review=form.querySelector('#review22');
+    if(review){
+      form.dispatchEvent(new Event('input'));
+      out.push('',review.textContent.trim());
+    }else{
+      const summary=document.getElementById('summary');
+      const copy=summary.cloneNode(true);
+      copy.querySelectorAll('br').forEach(br=>br.replaceWith('\n'));
+      out.push('',copy.textContent.trim());
+      const parts=[...form.querySelectorAll('[data-part23]:checked')].map(el=>el.dataset.part23);
+      if(parts.length)out.push('Price separately: '+parts.join(', '));
+      if(field('brand'))out.push('Brand: '+field('brand'));
+      if(field('notes'))out.push('Notes: '+field('notes'));
+    }
+    if(file)out.push('Photo (local preview only, send separately): '+file.name);
+    return out.join('\n')+'\n';
+  }
+  box.querySelector('.vh-brief-download').onclick=()=>{
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(new Blob([rows()],{type:'text/plain;charset=utf-8'}));
+    a.download='vanya-heart-'+product.toLowerCase().replace(/[^a-z0-9]+/g,'-')+'-brief.txt';
+    document.body.append(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href),12000);
+  };
+  form.addEventListener('vh-received',e=>{
+    const target=document.getElementById('doneSummary') || document.getElementById('status');
+    if(!target || !/^[a-f0-9]{10}$/.test(e.detail))return;
+    const tip=document.createElement('span'), link=document.createElement('a');
+    tip.className='vh-photo-followup';
+    link.href='mailto:chao@vanyaheart.com?subject='+encodeURIComponent(product+' reference | Inquiry '+e.detail);
+    link.textContent='Email a reference photo';
+    tip.append(link,document.createTextNode(file?' — attach '+file.name+' in your email app. The form did not send the photo.':' — attach your file in the email app. Your inquiry number is in the subject.'));
+    target.append(tip);
+    const oldMail=document.getElementById('mailLink');
+    if(oldMail)oldMail.style.display='none';
+  });
 })();

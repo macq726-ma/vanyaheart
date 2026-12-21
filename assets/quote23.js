@@ -96,6 +96,7 @@
       form.hidden=true;
       status.textContent='Request received. Reference: '+ack.receipt+'. We’ll reply by email within one business day. No payment has been taken.';
       const copy=document.createElement('pre');copy.className='proof-copy';copy.textContent=summary;status.append(copy);
+      form.dispatchEvent(new CustomEvent('vh-received',{detail:ack.receipt}));
       status.focus();
       try{if(ack.confirmed===true)window.vhMeasure?.confirmed(id);}catch{}
     }catch(error){

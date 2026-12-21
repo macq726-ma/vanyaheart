@@ -9,7 +9,7 @@ window.vhBriefForm = function(CAT,EMAIL,picks){
     const name=form.elements.namedItem('name').value.trim(), email=form.elements.namedItem('email').value.trim();
     const brand=form.elements.namedItem('brand').value.trim(), notes=form.elements.namedItem('notes').value.trim();
     if(!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){info.textContent='Enter your name and a valid email.';return;}
-    const brief=[CAT,...Object.entries(picks).map(([k,v])=>k+': '+v),scope23()].filter(Boolean).join('\n');
+    const brief=[CAT,...Object.entries(picks).map(([k,v])=>(k==='qty'?(CAT==='Liquid Foundation'?'Quantity per shade':'Quantity'):k==='pack'?'Packaging':k)+': '+v),scope23()].filter(Boolean).join('\n');
     const sum=brief+(brand?'\nBrand: '+brand:'')+(notes?'\nNotes: '+notes:'');
     const signature=JSON.stringify([sum,name,email,form.elements.namedItem('country').value]);
     if(submitted && signature!==submitted)orderId='';
@@ -24,7 +24,7 @@ window.vhBriefForm = function(CAT,EMAIL,picks){
     try{
       const response=await fetch('https://vanyaheart.com/api/inquiry',{
         method:'POST',credentials:'omit',keepalive:true,referrerPolicy:'origin',signal:controller.signal,headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({inquiry_id:id,brief_email:1,partial:false,name,email,brand,country:form.elements.namedItem('country').value.trim(),notes,product:CAT,brief,quantity:picks.qty||'',
+        body:JSON.stringify({inquiry_id:id,brief_email:1,partial:false,name,email,brand,country:form.elements.namedItem('country').value.trim(),notes,product:CAT,brief,quantity:picks.qty && CAT==='Liquid Foundation'?picks.qty+' per shade':picks.qty||'',
           source:'vanyaheart.com / design / '+CAT, attribution:window.vhMeasure?.data()})
       });
       const ack=await response.json();
@@ -35,6 +35,7 @@ window.vhBriefForm = function(CAT,EMAIL,picks){
       document.getElementById('mailLink').href=link;
       document.getElementById('formView').style.display='none';
       document.getElementById('doneView').style.display='';
+      form.dispatchEvent(new CustomEvent('vh-received',{detail:ack.receipt}));
     }catch{
       info.textContent='Delivery not confirmed. Retry or ';
       const a=document.createElement('a');a.href=link;a.textContent='send by email';info.appendChild(a);

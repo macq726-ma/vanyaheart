@@ -42,7 +42,7 @@
     if(!count)return extra;
 
     if(count<min)return extra+`Below the usual ${min.toLocaleString('en-US')}-unit starting quantity. Request a feasibility check, not a confirmed run.`;
-    return extra+`Planning minimum: ${min.toLocaleString('en-US')}${slug==='lipstick'?' per shade':''}. Confirm printed components separately.`;
+    return extra+`Planning minimum: ${min.toLocaleString('en-US')}${['lipstick','cushion'].includes(slug)?' per shade':''}. Confirm printed components separately.`;
   }
   function impression(){
     const badge=box.querySelector('span');badge.textContent=name.value.trim()||'YOUR BRAND';
