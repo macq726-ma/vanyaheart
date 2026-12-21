@@ -73,28 +73,28 @@
     const fields={brief_email:1,partial:false,product,quantity,brief,email:val('email'),country:val('country'),
       company:val('company'),notes:val('notes'),honeypot:val('honeypot'),
       source:'vanyaheart.com / design / '+product+' RFQ'};
-    const current=JSON.stringify(fields);
+    const refFile=form.vhPhoto,current=JSON.stringify([fields,refFile?.sha]);
     if(signature!==current){
       id=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');
       signature=current;
     }
-    const controller=new AbortController(), timer=setTimeout(()=>controller.abort(),15000);
+    const controller=new AbortController(), timer=setTimeout(()=>controller.abort(),refFile?45000:15000);
     pending=true;
     form.dispatchEvent?.(new Event('vh-sending'));
     for(const item of form.elements)item.disabled=true;
     status.textContent='Sending…';
     try{
       const res=await fetch('https://vanyaheart.com/api/inquiry',{
-        method:'POST',credentials:'omit',referrerPolicy:'origin',keepalive:true,
+        method:'POST',credentials:'omit',referrerPolicy:'origin',keepalive:!refFile,
         signal:controller.signal,headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({...fields,inquiry_id:id,attribution:window.vhMeasure?.data()})
+        body:JSON.stringify({...fields,inquiry_id:(refFile?'ref:':'')+id,...(refFile?{reference_sha:refFile.sha,reference_jpeg:refFile.data}:{}),attribution:window.vhMeasure?.data()})
       });
       if(res.status===429)throw Error('Rate limited');
       const ack=await res.json();
-      if(!res.ok||!ack.success||ack.receipt!==id.slice(-10))throw Error('Unconfirmed');
+      if(!res.ok||!ack.success||ack.receipt!==id.slice(-10)||(refFile&&ack.reference_sha!==refFile.sha))throw Error('Unconfirmed');
       complete=true;
       form.hidden=true;
-      status.textContent='Request received. Reference: '+ack.receipt+'. We’ll reply by email within one business day. No payment has been taken.';
+      status.textContent='Request received. Reference: '+ack.receipt+(refFile?'. Reference photo received':'')+'. We’ll reply by email within one business day. No payment has been taken.';
       const copy=document.createElement('pre');copy.className='proof-copy';copy.textContent=summary;status.append(copy);
       form.dispatchEvent(new CustomEvent('vh-received',{detail:ack.receipt}));
       status.focus();

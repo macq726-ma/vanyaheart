@@ -124,7 +124,7 @@
     }
   });
   name.addEventListener('input',impression);
-  action('reset').onclick=()=>{form.querySelectorAll('[data-part23]').forEach(i=>i.checked=false);lab.reset();for(const k of groups)delete picks[k];clearPreset();name.value='';refresh();options[0].focus();};
+  action('reset').onclick=()=>{form.vhClearPhoto?.();form.querySelectorAll('[data-part23]').forEach(i=>i.checked=false);lab.reset();for(const k of groups)delete picks[k];clearPreset();name.value='';refresh();options[0].focus();};
   action('copy').onclick=async()=>{
     try{await navigator.clipboard.writeText(share);message.textContent='Selection link copied. No personal details are included.';}
     catch{output.value=share;output.hidden=false;output.focus();output.select();message.textContent='Copy this selection link.';}
@@ -145,21 +145,21 @@
     const val=k=>field(k).value.trim();const email=val('email');
     if(!val('name')||!/^\S+@[^\s@]+\.[^\s@]+$/.test(email)){status.textContent='Please enter a name and valid email address.';return;}
     const details={name:val('name'),email,brand:val('brand'),country:val('country'),notes:val('notes'),product,quantity:value('qty'),brief:product+'\n'+reviewed23()};
-    const signature=JSON.stringify(details);
+    const refFile=form.vhPhoto,signature=JSON.stringify([details,refFile?.sha]);
     if(signature!==lastSignature){orderId=Array.from(crypto.getRandomValues(new Uint8Array(16)),v=>v.toString(16).padStart(2,'0')).join('');lastSignature=signature;}
     sending=true;action('close').disabled=true;for(const el of form.elements)el.disabled=true;
-    status.textContent='Sending…';const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),15000);
+    status.textContent='Sending…';const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),refFile?45000:15000);
     try{
-      const res=await fetch('https://vanyaheart.com/api/inquiry',{method:'POST',credentials:'omit',referrerPolicy:'origin',keepalive:true,signal:ctrl.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({...details,brief_email:1,partial:false,inquiry_id:orderId,source:'vanyaheart.com / design / '+product,attribution:window.vhMeasure?.data()})});
+      const res=await fetch('https://vanyaheart.com/api/inquiry',{method:'POST',credentials:'omit',referrerPolicy:'origin',keepalive:!refFile,signal:ctrl.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({...details,brief_email:1,partial:false,inquiry_id:(refFile?'ref:':'')+orderId,...(refFile?{reference_sha:refFile.sha,reference_jpeg:refFile.data}:{}),source:'vanyaheart.com / design / '+product,attribution:window.vhMeasure?.data()})});
       if(res.status===429)throw Error('Rate limited');
-      const ack=await res.json();if(!res.ok||!ack.success||ack.receipt!==orderId.slice(-10))throw Error('Receipt missing');
+      const ack=await res.json();if(!res.ok||!ack.success||ack.receipt!==orderId.slice(-10)||(refFile&&ack.reference_sha!==refFile.sha))throw Error('Receipt missing');
       receipt=ack.receipt;form.hidden=true;q('#ser-title').textContent='Request received';
-      q('.ser-review').textContent='Reference: '+receipt+'\n'+details.brief+'\n\nWe will reply by email.';action('close').textContent='Close';
+      q('.ser-review').textContent='Reference: '+receipt+(refFile?'\nReference photo received.':'')+'\n'+details.brief+'\n\nWe will reply by email.';action('close').textContent='Close';
       message.textContent='Request received · '+receipt;dialog.scrollTop=0;form.reset();clearPreset();
       try{if(ack.confirmed)window.vhMeasure?.confirmed(orderId);}catch{}
     }catch(e){
       status.textContent=e.message==='Rate limited'?'Too many recent requests. Your entries are still here. Try later or ':'Delivery not confirmed. Your entries are still here. Retry or ';
-      const a=document.createElement('a');a.href='mailto:chao@vanyaheart.com?subject='+encodeURIComponent(product+' inquiry')+'&body='+encodeURIComponent(details.brief);a.textContent='send by email';status.append(a);
+      const a=document.createElement('a');a.href='mailto:chao@vanyaheart.com?subject='+encodeURIComponent(product+' inquiry')+'&body='+encodeURIComponent(details.brief);a.textContent=refFile?'send by email (attach photo manually)':'send by email';status.append(a);
     }finally{clearTimeout(timer);sending=false;action('close').disabled=false;for(const el of form.elements)el.disabled=false;}
   });
   refresh();
