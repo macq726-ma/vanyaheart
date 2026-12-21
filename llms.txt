@@ -1,6 +1,12 @@
 # Vanya Heart
 
-> Vanya Heart (Guangdong) International Trading Co., Ltd. Project management for OEM/ODM orders for colour cosmetics and skincare, Guangdong, China. MOQ from 1,000 units. Markets: US, EU, UK, GCC, SEA.
+> Private label makeup and skincare in Guangzhou, China. Orders start at 1,000 units. Liquid foundation starts at 1,000 bottles per shade.
+
+## Technical notes
+- [Formulation library](https://vanyaheart.com/blog/geo-guides/)
+- [Foundation dry-down](https://vanyaheart.com/blog/foundation-oxidation-formulation-fix/)
+- [Wiper and tip comparison](https://vanyaheart.com/blog/geo-guides/9c7f3b634deeb052b4b04f00/#wiper-record)
+- [Preservation report review](https://vanyaheart.com/blog/preservation-system-selection/)
 
 ## Core pages
 - [Cosmetics buyer tools](https://vanyaheart.com/buyer-tools/): private margin and launch budget calculators, packaging run comparisons and market checklists. Examples are not quotes.
