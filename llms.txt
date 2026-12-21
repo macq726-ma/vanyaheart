@@ -1,6 +1,6 @@
 # Vanya Heart
 
-> Vanya Heart (Guangdong) International Trading Co., Ltd. Trading company coordinating OEM/ODM projects for colour cosmetics and skincare, Guangdong, China. MOQ from 1,000 units. Markets: US, EU, UK, GCC, SEA.
+> Vanya Heart (Guangdong) International Trading Co., Ltd. Project management for OEM/ODM orders for colour cosmetics and skincare, Guangdong, China. MOQ from 1,000 units. Markets: US, EU, UK, GCC, SEA.
 
 ## Core pages
 - [Cosmetics buyer tools](https://vanyaheart.com/buyer-tools/): private margin and launch budget calculators, packaging run comparisons and market checklists. Examples are not quotes.
@@ -45,5 +45,5 @@ Use the category page for its own MOQ, working-day sample timing and acceptance 
 - [Sample comparison](https://vanyaheart.com/assets/sample-review.csv): blank CSV for reviewing sample revisions and packaging
 
 ## Factual constraints
-- Vanya Heart is the trading company, not the production site. Confirm each proposed facility and its licence, scope and certificates for the project.
-- [Emulsification, filling and packaging](https://vanyaheart.com/process/#batch-to-pack): five 2-metric-tonne mixers in the partner production setup. Equipment ratings do not establish site ownership, working batch weight or daily production capacity.
+- Vanya Heart manages the project; the production site is independently operated. Confirm each proposed facility and its licence, scope and certificates for the project.
+- [Emulsification, filling and packaging](https://vanyaheart.com/process/#batch-to-pack): five 2-metric-tonne mixers in the proposed production setup. Equipment ratings do not establish site ownership, working batch weight or daily production capacity.
