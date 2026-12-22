@@ -358,33 +358,106 @@ body:has(.studio dialog[open]){overflow:hidden}
 <style>#order-notes{box-sizing:border-box;width:min(1080px,92%);margin:40px auto;padding:clamp(18px,3vw,34px);border:1px solid #dfdbd5;border-radius:18px;background:#f8f6f1;color:#282923;position:relative;text-align:left}#order-notes h2{font:500 clamp(24px,3vw,33px)/1.2 Georgia,serif;color:#282923;margin:0 0 20px;letter-spacing:-.02em;text-transform:none}#order-notes .vh-grid{display:grid;gap:18px 24px;grid-template-columns:repeat(2,minmax(0,1fr))}#order-notes .vh-cell{border-top:1px solid #d9d4ca;padding-top:12px}#order-notes strong,#order-notes a{font:600 16px/1.45 Arial,sans-serif;color:#214d43;text-transform:none}#order-notes a{text-decoration:underline;text-underline-offset:3px}#order-notes p{font:400 15px/1.65 Arial,sans-serif;color:#434840;margin:8px 0 0;max-width:none}#order-notes a:focus-visible{outline:2px solid #214d43}@media(max-width:760px){#order-notes .vh-grid{grid-template-columns:1fr}}</style>
 <link rel="stylesheet" href="/assets/atelier-17.css"><meta property="og:image" content="https://vanyaheart.com/assets/atelier-cover-1536.webp"><meta property="og:image:alt" content="Lip gloss and liquid foundation packaging collection • AI concept"><link rel="stylesheet" href="/assets/palette-17.css"><link rel="stylesheet" href="/assets/proof-links-17.css?v=0993e22"><link rel="stylesheet" href="/assets/buyer-desk-18.css"><link rel="stylesheet" href="/assets/home24.css"><link rel="stylesheet" href="/assets/global-markets-v1.css?v=atlas23"><script defer src="/assets/global-markets-v1.js"></script>
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts29/dm-sans-normal.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts29/bodoni-moda-normal.woff2"><link rel="stylesheet" href="/assets/type29.css"><link rel="stylesheet" href="/assets/wide32.css"><style id="vh-top-contact-visibility">.vh-top-contact{padding:10px 5% 0;max-width:1570px;margin:auto;font:600 16px/1.4 'Segoe UI',Arial,sans-serif;color:#4f382d}.vh-top-contact__inner{display:flex;justify-content:flex-end;align-items:center;gap:16px;flex-wrap:wrap;min-height:36px}.vh-top-contact__label{letter-spacing:.08em;text-transform:uppercase;font-size:12px;color:#795945}.vh-top-contact__cta{padding:7px 14px;border:1px solid #7b513b55;border-radius:999px;background:#fffaf5c7;font-weight:700}@media(max-width:720px){.vh-top-contact{padding:7px 4% 0;font-size:14px}.vh-top-contact__inner{justify-content:center;gap:9px}.vh-top-contact__label,.vh-top-contact__sep{display:none}.vh-top-contact__cta{padding:5px 9px}}.vh-route-labels text{fill:#fff3df;font:600 11px/1 Arial,sans-serif;letter-spacing:.045em;paint-order:stroke;stroke:#3b2922;stroke-width:3px;stroke-opacity:.35}</style><style id="vh-home-band-stats">
-/* Six equal proof points in the homepage band: the three existing routes plus the three capability claims. */
-.home24 .vh-home-band{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:stretch;gap:0}
-.home24 .vh-home-band>a,.home24 .vh-home-band__stat{width:auto;max-width:none;min-width:0;padding:4px 2.2%;border-right:0;border-left:1px solid #82593b35}
-.home24 .vh-home-band>a:first-child,.home24 .vh-home-band__stat:first-of-type{border-left:0}
-.home24 .vh-home-band__stat{display:flex;flex-direction:column;justify-content:center;font-family:Georgia,serif}
-.home24 .vh-home-band__stat b{display:block;color:var(--ink);font:500 clamp(21px,1.75vw,28px)/1.12 Georgia,serif;letter-spacing:-.035em;white-space:nowrap}
-.home24 .vh-home-band__stat span{display:block;margin-top:7px;color:#694838;font:14px/1.45 Arial,sans-serif}
-@media(max-width:1120px){
-  .home24 .vh-home-band{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:0}
-  .home24 .vh-home-band>a:nth-child(4),.home24 .vh-home-band__stat:nth-child(4){border-left:0}
-  .home24 .vh-home-band>a,.home24 .vh-home-band__stat{padding-block:10px}
+.home24 .vh-home-band {
+  --divider: 1px solid #82593b33;
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
 }
-@media(max-width:600px){
-  .home24 .vh-home-band{display:grid;grid-template-columns:1fr 1fr;width:92%;margin:-2px auto 0;flex-direction:initial;gap:0;padding:4px 16px;border-radius:23px}
-  .home24 .vh-home-band>a,.home24 .vh-home-band__stat{display:flex;align-items:flex-start;justify-content:center;gap:4px;width:auto;padding:13px 10px;border-left:1px solid #b488673d;border-right:0;border-bottom:1px solid #b488673d}
-  .home24 .vh-home-band>a:nth-child(odd),.home24 .vh-home-band__stat:nth-child(odd){border-left:0}
-  .home24 .vh-home-band>a:nth-last-child(-n+2),.home24 .vh-home-band__stat:nth-last-child(-n+2){border-bottom:0}
-  .home24 .vh-home-band>a{font-size:16px}
-  .home24 .vh-home-band>a span,.home24 .vh-home-band__stat span{margin:0;text-align:left;font-size:12px}
-  .home24 .vh-home-band__stat b{font-size:20px}
+.vh-home-band__links,
+.vh-home-band__stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  position: relative;
+  text-align: center;
+}
+.home24 .vh-home-band a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: auto;
+  padding: 6px 10px;
+  border: 0;
+  font-size: clamp(18px, 1.55vw, 25px);
+}
+.home24 .vh-home-band a + a,
+.vh-home-band__stat + .vh-home-band__stat {
+  border-left: var(--divider);
+}
+.home24 .vh-home-band a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+  border-radius: 10px;
+}
+.home24 .vh-home-band a span,
+.vh-home-band__stat dt {
+  margin: 0;
+  color: #694838;
+  font: 450 clamp(13px, .95vw, 15px)/1.4 var(--p-sans);
+  letter-spacing: normal;
+}
+.vh-home-band__stats {
+  margin: 0;
+  padding: 18px 0;
+  background: #b27a5014;
+  border-radius: 21px;
+}
+.vh-home-band__stat {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 5px;
+  padding: 0 6px;
+}
+.vh-home-band__stat dd {
+  margin: 0;
+  color: var(--accent);
+  font: 540 clamp(26px, 2vw, 34px)/1.1 var(--display27);
+  font-variant-numeric: lining-nums;
+}
+@media (max-width: 1120px) {
+  .home24 .vh-home-band { grid-template-columns: 1fr; padding-top: 16px; }
+  .vh-home-band__stats { padding: 14px 0; }
+}
+@media (max-width: 640px) {
+  .home24 .vh-home-band { gap: 6px; padding: 6px 10px 10px; }
+  .vh-home-band__links { grid-template-columns: 1fr; text-align: left; }
+  .home24 .vh-home-band a {
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 15px 8px;
+    font-size: clamp(15px, 4.4vw, 19px);
+  }
+  .home24 .vh-home-band a + a { border-left: 0; border-top: var(--divider); }
+  .home24 .vh-home-band a span { text-align: right; font-size: 12px; }
+  .vh-home-band__stats { border-radius: 15px; }
+  .vh-home-band__stat dt { font-size: 12px; text-wrap: balance; }
+  .vh-home-band__stat dd { font-size: clamp(22px, 6vw, 26px); }
+}
+@media (max-width: 359px) {
+  .home24 .vh-home-band a { padding-inline: 4px; font-size: 14px; }
 }
 </style></head>
 <body class="atelier home24">
 <header class="av-top"><div class="vh-top-contact" aria-label="Business contact"><div class="vh-top-contact__inner"><span class="vh-top-contact__label">Custom cosmetics sourcing desk</span><span class="vh-top-contact__sep" aria-hidden="true">·</span><a href="mailto:chao@vanyaheart.com">chao@vanyaheart.com</a><a href="tel:+8613149392728">+86 131 4939 2728</a><a href="https://wa.me/8613149392728" target="_blank" rel="noopener">WhatsApp</a><a class="vh-top-contact__cta" href="#quick-contact">Request a quote ↗</a></div></div><div class="av-bar"><a class="av-logo" href="/">Vanya Heart</a><nav aria-label="Main"><a href="/design/">Customize</a><a href="/products/">Product guide</a><a href="/blog/geo-guides/">Formulation guides</a><a href="#facility">Workshop</a><a href="/about/">About</a><a href="/blog/">Buyer guides</a></nav><a class="av-action" href="#quick-contact">Get in touch ↗</a><details><summary aria-label="Navigation">Menu</summary><nav aria-label="Mobile"><a href="/design/">Customize</a><a href="/products/">Product guide</a><a href="/blog/geo-guides/">Formulation guides</a><a href="#facility">Workshop</a><a href="/about/">About</a><a href="/process/">Process</a><a href="/blog/">Buyer guides</a><a href="/contact/">Contact</a></nav></details></div></header><main>
 
 <div class="av-hero"><div class="av-text"><div class="av-eyebrow">For brands　 /　 Custom cosmetics development</div><h1>Custom Makeup &amp; Skincare <em>Manufacturing</em></h1><p>Create your own cosmetics brand with custom formulas, shades and packaging. Starting from 1,000 units.</p><div class="av-actions"><a class="av-action" href="/design/">Customize Your Products <i aria-hidden="true">→</i></a><a class="av-action light" href="#facility">View workshop ↓</a></div></div><figure class="av-photo"><img src="/assets/atelier-cover-768.webp" srcset="/assets/atelier-cover-768.webp 768w, /assets/atelier-cover-1536.webp 1536w" sizes="(max-width:800px) 100vw, 65vw" width="1536" height="1024" alt="Lip gloss and liquid foundation packaging collection • AI concept" fetchpriority="high" decoding="async"></figure></div>
-<div class="av-band vh-home-band"><a href="/products/">From 1,000 units <span>Compare minimums →</span></a><a href="#sample-guides">Sample room <span>Compare samples →</span></a><a href="/about/#buyer-check">Guangzhou team <span>Check company details →</span></a><div class="vh-home-band__stat"><b>5,000+</b><span>Formulas</span></div><div class="vh-home-band__stat"><b>20+</b><span>Beauty engineers</span></div><div class="vh-home-band__stat"><b>100+</b><span>Export countries</span></div></div>
+<div class="av-band vh-home-band">
+  <nav class="vh-home-band__links" aria-label="Buyer resources">
+    <a href="/products/">From 1,000 units <span>Compare minimums →</span></a>
+    <a href="#sample-guides">Sample room <span>Compare samples →</span></a>
+    <a href="/about/#buyer-check">Guangzhou team <span>Check company details →</span></a>
+  </nav>
+  <dl class="vh-home-band__stats">
+    <div class="vh-home-band__stat"><dt>Formulas</dt><dd>5,000+</dd></div>
+    <div class="vh-home-band__stat"><dt>Beauty engineers</dt><dd>20+</dd></div>
+    <div class="vh-home-band__stat"><dt>Export countries</dt><dd>100+</dd></div>
+  </dl>
+</div>
 <section id="collection"><div class="wrap"><div class="av-eyebrow">Featured products</div><h2>Lip gloss &amp; foundation.</h2><div class="av-pair"><a class="av-pick" href="/products/lipgloss/"><figure class="av-photo"><img src="/assets/atelier-wand-768.webp" srcset="/assets/atelier-wand-768.webp 768w, /assets/atelier-wand-1536.webp 1536w" sizes="(max-width:800px) 100vw, 54vw" width="1536" height="1024" alt="Rose gloss with doe-foot applicator and wiper • AI concept" loading="lazy" decoding="async"></figure><div class="av-caption"><span>01 / LIPS</span><strong>Lip gloss <i>↗</i></strong><small>20 tint references · From 1,000 tubes · First sample 5–7 working days</small></div></a><a class="av-pick" href="/products/foundation/"><figure class="av-photo"><img src="/assets/atelier-pump-768.webp" srcset="/assets/atelier-pump-768.webp 768w, /assets/atelier-pump-1536.webp 1536w" sizes="(max-width:800px) 100vw, 54vw" width="1536" height="1024" alt="Pump and liquid foundation textures • AI concept" loading="lazy" decoding="async"></figure><div class="av-caption"><span>02 / COMPLEXION</span><strong>Liquid foundation <i>↗</i></strong><small>24 shade references · From 1,000 bottles per shade · First sample 7–10 working days</small></div></a></div><div class="pl-start"><div><b>What would you like to create?</b><span>Explore makeup and skincare. Save your selections or request a sample quote.</span></div><a href="/design/">Customize · All 18 products ↗</a></div><p class="av-micro">First lab samples start after reference confirmation. Transit is extra. Confirm color splits and printed packaging separately.</p></div></section>
  <section class="av-route"><div class="wrap"><h2>Plan the first order.</h2><p style="max-width:68ch;margin:0 0 22px"><a href="/buyer-tools/shade-moq/" style="text-decoration:underline;font-weight:600">Calculate units by shade →</a> <a style="text-decoration:underline;font-weight:600" href="/launch-planner/">Compare a full launch with a smaller first wave →</a> <a style="text-decoration:underline;font-weight:600" href="/buyer-tools/">Check margins, launch budget and packaging costs →</a> No sign-up.</p><div class="steps3"><a class="card" href="/products/lipgloss/#first-run"><b>Two tints, one tube →</b><small>Check whether 1,000 tubes can be split across tints before printing.</small></a><a class="card" href="/products/foundation/#shade-plan"><b>Three shades, one launch →</b><small>See why demand for 3,000 bottles can mean filling 3,500.</small></a><a class="card" href="/blog/private-label-lip-gloss-cost/#quote-check"><b>Compare two quotes →</b><small>Calculate the cost of unused tubes and a repeat run.</small></a></div></div></section>
 
