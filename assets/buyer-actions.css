@@ -1,0 +1,64 @@
+.vh-guide .vh-by {
+  font-size: 14px;
+  color: var(--p-muted, #654e41);
+  line-height: 1.5;
+  margin: 0 0 20px;
+  text-wrap: balance;
+}
+
+.vh-guide .vh-by time {
+  white-space: nowrap;
+}
+
+.vh-guide article .answer {
+  margin-bottom: 14px;
+}
+
+.vh-guide .guide-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+}
+
+.vh-guide .guide-actions a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  line-height: 1.4;
+  font-size: 16px;
+}
+
+.vh-guide .guide-actions a:first-child {
+  background: #623c2c;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 28px;
+  padding: 10px 20px;
+  box-sizing: border-box;
+}
+
+.vh-guide .guide-actions a:first-child:hover {
+  background: #40271d;
+}
+
+.vh-guide .guide-actions a:focus-visible {
+  outline: 2px solid #623c2c;
+  outline-offset: 4px;
+}
+
+@media (max-width: 600px) {
+  html:root body main.vh-guide article > h1 {
+    font-size: clamp(27px, 8vw, 36px) !important;
+    margin: 18px 0 14px;
+  }
+
+  main.vh-guide .vh-by {
+    margin-bottom: 14px;
+  }
+
+  main.vh-guide article .answer {
+    font-size: 16px;
+    line-height: 1.55;
+  }
+}

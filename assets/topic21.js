@@ -15,6 +15,7 @@
     "blush": "Blush",
     "bb-cream": "BB Cream & CC Cream",
     "cleanser": "Facial Cleanser",
+    "micellar-water": "Private Label Micellar Water",
     "concealer": "Concealer",
     "cream": "Face Cream",
     "mask": "Face Mask",
