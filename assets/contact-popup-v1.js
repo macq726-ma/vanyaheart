@@ -1,44 +1,46 @@
 (() => {
   'use strict';
   const dialog = document.getElementById('vh-contact-popup');
-  if (!dialog) return;
-  const close = dialog.querySelector('.vh-contact-popup__close');
-  let shown = false;
-  const dismissPrompt = () => {
-    shown = true;
+  if (!dialog?.showModal) return;
+  const contact = document.getElementById('quick-contact');
+  let prompted = false;
+  function stopPrompt() {
+    prompted = true;
     window.removeEventListener('scroll', showOnScroll);
-    try { sessionStorage.setItem('vh_contact_popup_seen','1'); } catch {}
-  };
-  document.querySelectorAll('[href="#quick-contact"]').forEach(link => {
+  }
+  function openInquiry() {
+    if (!dialog.open) dialog.showModal();
+    stopPrompt();
+  }
+  document.querySelectorAll('a[href="#quick-contact"]').forEach(link => {
+    link.setAttribute('aria-haspopup','dialog');
+    link.setAttribute('aria-controls',dialog.id);
     link.addEventListener('click', event => {
-      if (!document.getElementById('quick-contact')) return;
-      dismissPrompt();
-      if (window.innerWidth < 700) return;
+      if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
       event.preventDefault();
-      document.getElementById('quick-contact').scrollIntoView({behavior:'smooth',block:'center'});
-      setTimeout(() => document.querySelector('#quick-contact input[type="email"],#quick-contact input[type="tel"]')?.focus(), 550);
+      openInquiry();
     });
   });
-  close?.addEventListener('click', () => dialog.close());
+  dialog.querySelector('.vh-contact-popup__close')?.addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', event => {
     if (event.target !== dialog) return;
     const r = dialog.getBoundingClientRect();
     if (event.clientX < r.left || event.clientX > r.right ||
         event.clientY < r.top || event.clientY > r.bottom) dialog.close();
   });
-  const showOnScroll = () => {
-    if (shown || !dialog.showModal || document.querySelector('dialog[open]')) return;
+  // One automatic prompt per page load. A manual request can always reopen it.
+  function showOnScroll() {
+    if (prompted || document.querySelector('dialog[open]')) return;
     const max = document.documentElement.scrollHeight - window.innerHeight;
-    if (max <= 0 || window.scrollY / max < .42) return;
-    const contact = document.getElementById('quick-contact');
-    if (location.hash === '#quick-contact' || contact?.getBoundingClientRect().top < window.innerHeight) {
-      dismissPrompt();
+    if (max <= 0 || window.scrollY < .42 * max) return;
+    if (contact && (contact.contains(document.activeElement) ||
+        contact.getBoundingClientRect().top < window.innerHeight)) {
+      stopPrompt();
       return;
     }
-    dialog.showModal();
-    dismissPrompt();
-  };
-  try { if (sessionStorage.getItem('vh_contact_popup_seen') === '1') return; } catch {}
+    openInquiry();
+  }
+  contact?.addEventListener('focusin', stopPrompt, {once:true});
   window.addEventListener('scroll', showOnScroll, {passive:true});
-  setTimeout(showOnScroll, 900);
+  window.addEventListener('pageshow', showOnScroll, {once:true});
 })();
