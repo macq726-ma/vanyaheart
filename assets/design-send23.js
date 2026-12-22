@@ -31,7 +31,7 @@ window.vhBriefForm = function(CAT,EMAIL,picks){
       const ack=await response.json();
       if(!response.ok || !ack.success || ack.receipt!==id.slice(-10)||(refFile&&ack.reference_sha!==refFile.sha))throw Error('Unconfirmed');
       submitted=signature;info.textContent='';
-      try{sessionStorage.removeItem('vh-inquiry-v3');if(ack.confirmed)window.vhMeasure?.confirmed(id);}catch{}
+      try{sessionStorage.removeItem('vh-inquiry-v3');if(ack.confirmed===true)window.vhMeasure?.confirmed(id);}catch{}
       document.getElementById('doneSummary').textContent='Reference: '+ack.receipt+(refFile?'\nReference photo received.':'')+'\n'+sum;
       document.getElementById('mailLink').href=link;form.vhClearPhoto?.();
       document.getElementById('formView').style.display='none';

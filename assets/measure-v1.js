@@ -1,12 +1,13 @@
 (() => {
   'use strict';
-  if (!['vanyaheart.com','www.vanyaheart.com'].includes(location.hostname)) return;
+  if (!['vanyaheart.com','www.vanyaheart.com'].includes(location.hostname) || window.vhMeasure) return;
   const base='https://inquiries.vanyaheart.com/vh/';
   const pref='vh-measure-v1', key='vh-entry-v1';
   const read=(k)=>{try{return JSON.parse(sessionStorage.getItem(k))}catch{return null}};
   const write=(k,v)=>{try{sessionStorage.setItem(k,JSON.stringify(v))}catch{}};
   const gpc=navigator.globalPrivacyControl===true;
-  let active=false, record=null, tags=null, queue=[], lastClick=0;
+  let active=false, record=null, tags=null, queue=[];
+  const lastClick=new Map();
   const strip=(s)=>/^\/[a-z0-9.\/_-]{0,130}$/i.test(s)?s:'/';
   const page=strip(location.pathname);
   function entry(){
@@ -37,15 +38,41 @@
     if(tags.ga)gtag('event',name,{send_to:tags.ga});
     if(tags.ads&&name==='generate_lead')gtag('event','conversion',{send_to:tags.ads,transaction_id:tid});
   }
-  async function startGoogle(){
-    const r=await fetch(base+'tags',{credentials:'omit',referrerPolicy:'origin',cache:'no-store'});if(!r.ok||!active)return;
-    const c=await r.json();if(!active)return;
+  function grantConsent(mode){
+    const ads=tags.ads.split('/')[0];
+    if(mode==='update'){
+      for(const id of [tags.ga,ads])if(id)window['ga-disable-'+id]=false;
+    }
+    gtag('consent',mode,{
+      analytics_storage:tags.ga?'granted':'denied',
+      ad_storage:ads?'granted':'denied',
+      ad_user_data:ads?'granted':'denied',
+      ad_personalization:'denied'
+    });
+  }
+  async function startGoogle(session){
+    if(tags){
+      if(tags.ga||tags.ads)grantConsent('update');
+      return;
+    }
+    // Keep early clicks and receipts queued during a transient configuration failure.
+    let c;
+    for(let attempt=0;attempt<2 && record===session;attempt++){
+      try{
+        const r=await fetch(base+'tags',{
+          credentials:'omit',referrerPolicy:'origin',cache:'no-store',
+          signal:AbortSignal.timeout?.(5000)
+        });
+        if(r.ok){c=await r.json();break;}
+      }catch{}
+    }
+    if(!active||record!==session||!c)return;
     tags={ga:/^G-[A-Z0-9]{6,20}$/.test(c.ga)?c.ga:'',ads:/^AW-\d{6,16}\/[a-zA-Z0-9_-]{4,100}$/.test(c.ads)?c.ads:''};
     const aw=tags.ads.split('/')[0],id=tags.ga||aw;
     if(!id){queue=[];return;}
     window.dataLayer=window.dataLayer||[];window.gtag=gtag;
     // Only called after opt-in. Initialize once with the allowed destinations.
-    gtag('consent','default',{analytics_storage:tags.ga?'granted':'denied',ad_storage:aw?'granted':'denied',ad_user_data:aw?'granted':'denied',ad_personalization:'denied'});
+    grantConsent('default');
     gtag('js',new Date());
     const settings={allow_ad_personalization_signals:false,allow_enhanced_conversions:false,page_location:location.origin+page,page_referrer:record.referrer?'https://'+record.referrer+'/':''};
     if(tags.ga){
@@ -57,12 +84,25 @@
     queue.splice(0).forEach(args=>event(...args));
     const tag=document.createElement('script');tag.async=true;tag.referrerPolicy='origin';tag.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(id);document.head.appendChild(tag);
   }
+  const leadKey='vh-counted-leads-v1';
   const seen=new Set();
   function confirmed(id){
-    if(!active||seen.has(id))return;
-    seen.add(id);event('generate_lead','vh-'+crypto.randomUUID());
+    if(!active||!id||seen.has(id))return;
+    // Only opaque request IDs are kept in this tab. No receipt or form fields go to GA4.
+    const recent=read(leadKey);
+    const ids=Array.isArray(recent)?recent:[];
+    if(ids.includes(id))return;
+    seen.add(id);
+    write(leadKey,[...ids.slice(-49),id]);
+    event('generate_lead','vh-'+crypto.randomUUID());
   }
-  function click(type){if(!active||Date.now()-lastClick<600)return;lastClick=Date.now();counter(type);event(type+'_click');}
+  function click(type){
+    const now=Date.now();
+    if(!active||now-(lastClick.get(type)||0)<600)return;
+    lastClick.set(type,now);
+    counter(type);
+    event(type+'_click');
+  }
   window.vhMeasure={data,confirmed,chat:()=>click('whatsapp')};
   document.addEventListener('click',e=>{
     const link=e.target.closest?.('a[href]');if(!link||!e.isTrusted)return;
@@ -90,7 +130,7 @@
   selector?.addEventListener('click',e=>{
     if(active && e.isTrusted && e.target.closest('button[data-id][aria-pressed=true]'))event('sample_select_'+selector.dataset.kind);
   });
-  function start(){if(active||gpc)return;const [a,first]=entry();record=a;active=true;counter(first?'arrival':'view');startGoogle().catch(()=>{});}
+  function start(){if(active||gpc)return;const [a,first]=entry();record=a;active=true;counter(first?'arrival':'view');startGoogle(a).catch(()=>{});}
   const host=document.createElement('div');host.id='vh-privacy-controls';document.body.prepend(host);
   const ui=host.attachShadow({mode:'open'});
   ui.innerHTML=`<style>
@@ -115,6 +155,7 @@
   ui.querySelector('#yes').onclick=()=>{close();write(pref,'yes');start();};
   ui.querySelector('#no').onclick=()=>{
     close();write(pref,'no');write(key,null);record=null;queue=[];active=false;
+    write(leadKey,[]);lastClick.clear();
     if(tags?.ga||tags?.ads){
       for(const id of [tags.ga,tags.ads.split('/')[0]])if(id)window['ga-disable-'+id]=true;
       gtag('consent','update',{ad_storage:'denied',analytics_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});

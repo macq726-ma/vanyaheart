@@ -156,7 +156,7 @@
       receipt=ack.receipt;form.hidden=true;q('#ser-title').textContent='Request received';
       q('.ser-review').textContent='Reference: '+receipt+(refFile?'\nReference photo received.':'')+'\n'+details.brief+'\n\nWe will reply by email.';action('close').textContent='Close';
       message.textContent='Request received · '+receipt;dialog.scrollTop=0;form.reset();clearPreset();
-      try{if(ack.confirmed)window.vhMeasure?.confirmed(orderId);}catch{}
+      try{if(ack.confirmed===true)window.vhMeasure?.confirmed(orderId);}catch{}
     }catch(e){
       status.textContent=e.message==='Rate limited'?'Too many recent requests. Your entries are still here. Try later or ':'Delivery not confirmed. Your entries are still here. Retry or ';
       const a=document.createElement('a');a.href='mailto:chao@vanyaheart.com?subject='+encodeURIComponent(product+' inquiry')+'&body='+encodeURIComponent(details.brief);a.textContent=refFile?'send by email (attach photo manually)':'send by email';status.append(a);
