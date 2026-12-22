@@ -23,12 +23,12 @@
   const params = new URLSearchParams(location.search);
   const slug = params.get('category');
   const review = params.get('review');
-  const pairs = {lipgloss:'LG02 4 ml wand vs squeeze', foundation:'FD02 30 ml airless vs glass pump', serum:'30 ml dropper vs pump'};
+  const pairs = {lipgloss:'LG02 4 ml applicator tube vs squeeze tube', foundation:'FD02 30 ml airless pump vs glass pump bottle', serum:'30 ml dropper vs pump'};
   const has=(obj,k)=>Object.prototype.hasOwnProperty.call(obj,k);
   const site=review==='site';
   if (!site && !has(topics,slug))return;
   const pair=review==='pair' && has(pairs,slug);
-  const study=review==='shade' && slug==='foundation' ? 'Shade matching · reference and dry-down samples' : review==='wand' && slug==='lipgloss' ? 'Wand samples · narrow vs paddle tip' : '';
+  const study=review==='shade' && slug==='foundation' ? 'Shade matching · reference and dry-down samples' : review==='wand' && slug==='lipgloss' ? 'Lip applicator samples · narrow vs paddle tip' : '';
   const terms=review==='terms' && (slug==='foundation'||slug==='lipgloss');
   const topic=terms ? topics[slug]+' · Written sample terms' : site ? 'Supplier check: proposed site and documents' : topics[slug]+(pair?' · '+pairs[slug]+' · A/B sample costs and freight':study?' · '+study:'');
   const card=document.querySelector('[data-quick]'),line=document.getElementById('sample-topic');
@@ -41,8 +41,8 @@
       "3": "Full", "4": "Buildable"
     },
     "pack": {
-      "1": "30 ml airless",
-      "2": "30 ml glass pump",
+      "1": "30 ml airless pump bottle",
+      "2": "30 ml glass pump bottle",
       "3": "My own packaging"
     },
     "base": {
@@ -78,7 +78,7 @@
       "4": "6 ml"
     },
     "pack": {
-      "1": "Wand tube, 3–6 ml",
+      "1": "Tube with applicator, 3–6 ml",
       "2": "Squeeze tube",
       "3": "My own packaging"
     },
@@ -110,7 +110,7 @@
   if(!site && !pair && !study && has(menu,slug)){
     const options=menu[slug], refs=(params.get('refs')||'').split('.');
     for(const [code,name] of Object.entries(options.refs))if(refs.includes(code))picks.push(code+' '+name);
-    const names={spec:slug==='foundation'?'Coverage':'Fill',pack:'Pack',base:slug==='foundation'?'Undertone':'Texture',tone:'Carton',print:'Decoration'};
+    const names={spec:slug==='foundation'?'Makeup coverage':'Fill volume',pack:'Packaging',base:slug==='foundation'?'Undertone':'Texture',tone:'Carton',print:'Decoration'};
     for(const k of ['spec','pack','base','tone','print']){
       const val=params.get(k);
       if(k==='tone' && params.get('pack')==='3')continue;

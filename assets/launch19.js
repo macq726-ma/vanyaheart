@@ -15,7 +15,7 @@
   }
   const pretty=d=>d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
   function calendar(v,arrival,review,ship){
-    const assumptions=`Lab: ${v.sample.join('–')} weekdays. Review: ${review} days. Bulk: ${v.bulk.join('–')} calendar days. Transit: ${ship} days.`;
+    const assumptions=`Lab: ${v.sample.join('–')} weekdays. Review: ${review} days. Production: ${v.bulk.join('–')} calendar days. Transit: ${ship} days.`;
     if(!arrival)return [assumptions,'Add your warehouse date to see when to confirm your reference.'];
     const due=new Date(arrival+'T00:00:00Z');
     const dispatch=dateMinus(due,ship),approval=v.bulk.map(n=>dateMinus(dispatch,n));
@@ -23,7 +23,7 @@
     const today=new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Shanghai'});
     const early=dates[1].toISOString().slice(0,10),late=dates[0].toISOString().slice(0,10);
     const note=late<today?'Both start dates have passed. Recheck arrival before ordering.':early<today?'Only the faster schedule may still fit. Check availability now.':'Use the earlier date to allow for the longer run.';
-    return [`${pretty(dates[1])} – ${pretty(dates[0])}`,note,`Approval & packs ready: ${pretty(approval[1])} – ${pretty(approval[0])}. Dispatch by ${pretty(dispatch)} for arrival ${pretty(due)}.`,assumptions,'Same timing model for both routes. No holidays or extra tooling. Not guaranteed.'];
+    return [`${pretty(dates[1])} – ${pretty(dates[0])}`,note,`Approval and packaging availability: ${pretty(approval[1])} – ${pretty(approval[0])}. Dispatch by ${pretty(dispatch)} for arrival ${pretty(due)}.`,assumptions,'Same timing model for both routes. No holidays or extra tooling. Not guaranteed.'];
   }
   function scenario(rows,pool,floor,shared){
     const demand=rows.map(r=>r.units),want=total(demand);

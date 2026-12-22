@@ -32,17 +32,17 @@
 
     if(slug==='eyeshadow'){
       const per=parseInt(value('shade'),10);
-      if(!per)extra='Confirm the pan count separately. ';
-      else if(count)extra=`${value('qty').includes('+')?'At least ':''}${(per*count).toLocaleString('en-US')} filled pans before spares. `;
+      if(!per)extra='Confirm the number of eyeshadow pans separately. ';
+      else if(count)extra=`${value('qty').includes('+')?'At least ':''}${(per*count).toLocaleString('en-US')} filled eyeshadow pans excluding spares. `;
     }
-    if((slug==='eyeliner'&&pack==='Pencil')||(slug==='blush'&&pack==='Stick case')||(slug==='concealer'&&pack==='Pot'))extra='Confirm component fit separately. ';
+    if((slug==='eyeliner'&&pack==='Eyeliner pencil')||(slug==='blush'&&pack==='Blush stick tube')||(slug==='concealer'&&pack==='Concealer pot'))extra='Confirm packaging compatibility separately. ';
     if(slug==='sunscreen')extra='SPF is a target only. Include the destination market for testing review. ';
-    if(slug==='cushion'&&pack==='Refill Only'){extra='Quote filled inserts without cases. ';}
-    if(slug==='serum')extra='Quantities apply to finished bottles of one formula in one pack. ';
+    if(slug==='cushion'&&pack==='Cushion refill only'){extra='Quote filled cushion refills without outer compacts. ';}
+    if(slug==='serum')extra='Quantities apply to finished bottles of one formula in one packaging format. ';
     if(!count)return extra;
 
     if(count<min)return extra+`Below the usual ${min.toLocaleString('en-US')}-unit starting quantity. Request a feasibility check, not a confirmed run.`;
-    return extra+`Planning minimum: ${min.toLocaleString('en-US')}${['lipstick','cushion'].includes(slug)?' per shade':''}. Confirm printed components separately.`;
+    return extra+`Minimum order for planning: ${min.toLocaleString('en-US')}${['lipstick','cushion'].includes(slug)?' per shade':''}. Confirm minimums for printed packaging separately.`;
   }
   function impression(){
     const badge=box.querySelector('span');badge.textContent=name.value.trim()||'YOUR BRAND';
@@ -56,8 +56,8 @@
     photo.hidden=!file;q('.ser-focus p').hidden=!!file;
     if(file){photo.src=`/assets/series/${file}.webp`;photo.alt=`${product} · ${choice.dataset.value} — AI concept`;}
     box.hidden=!color;q('.ser-name').hidden=!color||bare;box.querySelector('span').hidden=bare;
-    if(color){box.dataset.shape=shape;box.dataset.tint=color;box.querySelector('img').src=`/assets/series/${shape}-${color}.webp`;box.querySelector('img').alt=`${color} carton concept`;}
-    q('.ser-cap').textContent=`${file?choice.dataset.value:'Your own component'}${color?' / '+get('carton',tint).dataset.value+' carton':''}. Only selected options enter the brief. Shades and finishes are illustrative.`;
+    if(color){box.dataset.shape=shape;box.dataset.tint=color;box.querySelector('img').src=`/assets/series/${shape}-${color}.webp`;box.querySelector('img').alt=`${color} box design concept`;}
+    q('.ser-cap').textContent=`${file?choice.dataset.value:'Your packaging reference'}${color?' / '+get('carton',tint).dataset.value+' outer box':''}. Only selected options appear in your quote request. Colours and finishes are illustrative.`;
     impression();
   }
   function refresh(){
@@ -65,9 +65,9 @@
     const rows=lab.lines();const clean=new URL(`/products/${slug}/`,location.origin);clean.hash='pack-studio';
     const sync=url=>{for(const key of groups){const v=picks[key]?.dataset.num;v?url.searchParams.set('sel_'+key,v):url.searchParams.delete('sel_'+key);}if(slug!=='eyeshadow')url.searchParams.delete('sel_shade');return lab.sync(url).href;};
     for(const k of groups)if(picks[k])rows.push(`${q(`[data-set="${k}"] legend`).dataset.original}: ${value(k)}`);
-    if(picks.pack&&['brow','blush'].includes(slug))rows.push('Format: '+(slug==='brow'?['Wood pencil','Retractable','Brow powder']:['Pressed powder','Cream','Liquid','Stick'])[Number(picks.pack.dataset.num)-1]);
+    if(picks.pack&&['brow','blush'].includes(slug))rows.push('Product type: '+(slug==='brow'?['Wooden brow pencil','Retractable brow pencil','Brow powder']:['Pressed powder','Cream','Liquid','Stick'])[Number(picks.pack.dataset.num)-1]);
     note=guidance();q('.ser-note').textContent=note;q('.ser-note').hidden=!note;
-    q('.ser-list').textContent=rows.join(' · ')||'Select a format or option to get started. No account required.';
+    q('.ser-list').textContent=rows.join(' · ')||'Choose your product specifications. No account required.';
     for(const k of ['save','review','copy'])action(k).disabled=!rows.length;
     output.hidden=true;message.textContent='';summary=rows.join('\n')+(note?'\n'+note:'');share=sync(clean);
     for(const a of selfLinks)a.href=sync(new URL(a.href));
@@ -75,31 +75,31 @@
     display();
   }
   function normalize(k){
-    if(k==='pack'&&slug==='eyeliner'&&value('pack')==='Pencil')picks.format=get('format',4);
-    if(k==='pack'&&slug==='eyeliner'&&value('pack')!=='Pencil'&&value('format')==='Pencil point')delete picks.format;
+    if(k==='pack'&&slug==='eyeliner'&&value('pack')==='Eyeliner pencil')picks.format=get('format',4);
+    if(k==='pack'&&slug==='eyeliner'&&value('pack')!=='Eyeliner pencil'&&value('format')==='Eyeliner pencil tip')delete picks.format;
     if(k==='format'&&slug==='eyeliner'){
-      if(value('format')==='Pencil point')picks.pack=get('pack',3);
-      else if(value('format')&&value('pack')==='Pencil')delete picks.pack;
+      if(value('format')==='Eyeliner pencil tip')picks.pack=get('pack',3);
+      else if(value('format')&&value('pack')==='Eyeliner pencil')delete picks.pack;
     }
     if(slug==='eyeshadow'){
       const id=Number(picks.shade?.dataset.num);
       if(k==='shade'){
-        if(!id&&value('pack')==='Single Pan')delete picks.pack;
+        if(!id&&value('pack')==='Single eyeshadow pan')delete picks.pack;
         if(id===7){picks.pack=get('pack',4);picks.texture=get('texture',3);}
-        else{if(id===6)picks.pack=get('pack',3);else if(Number(picks.pack?.dataset.num)>2)delete picks.pack;if(value('texture')==='Loose Pigment')delete picks.texture;}
+        else{if(id===6)picks.pack=get('pack',3);else if(Number(picks.pack?.dataset.num)>2)delete picks.pack;if(value('texture')==='Loose eyeshadow powder')delete picks.texture;}
       }
-      if(k==='texture'&&value('texture')==='Loose Pigment'){picks.pack=get('pack',4);picks.shade=get('shade',7);}
-      if(k==='texture'&&value('texture')!=='Loose Pigment'&&id===7){delete picks.shade;delete picks.pack;}
+      if(k==='texture'&&value('texture')==='Loose eyeshadow powder'){picks.pack=get('pack',4);picks.shade=get('shade',7);}
+      if(k==='texture'&&value('texture')!=='Loose eyeshadow powder'&&id===7){delete picks.shade;delete picks.pack;}
       if(k==='pack'&&!picks.pack&&id>=6){delete picks.shade;delete picks.texture;}
       if(k==='pack'&&picks.pack){
-        if(value('pack')==='Pigment jar'){picks.shade=get('shade',7);picks.texture=get('texture',3);}
-        else{if(value('pack')==='Single Pan')picks.shade=get('shade',6);else if(id>=6)delete picks.shade;if(value('texture')==='Loose Pigment')delete picks.texture;}
+        if(value('pack')==='Loose eyeshadow jar'){picks.shade=get('shade',7);picks.texture=get('texture',3);}
+        else{if(value('pack')==='Single eyeshadow pan')picks.shade=get('shade',6);else if(id>=6)delete picks.shade;if(value('texture')==='Loose eyeshadow powder')delete picks.texture;}
       }
     }
-    if(slug==='cleanser'&&k==='pack'&&value('pack')==='Cleansing Balm Jar')picks.texture=get('texture',4);
-    if(slug==='cleanser'&&k==='pack'&&value('pack')!=='Cleansing Balm Jar'&&value('texture')==='Balm')delete picks.texture;
+    if(slug==='cleanser'&&k==='pack'&&value('pack')==='Cleansing balm jar')picks.texture=get('texture',4);
+    if(slug==='cleanser'&&k==='pack'&&value('pack')!=='Cleansing balm jar'&&value('texture')==='Balm')delete picks.texture;
     if(slug==='cleanser'&&k==='texture'&&value('texture')==='Balm')picks.pack=get('pack',3);
-    if(slug==='cleanser'&&k==='texture'&&value('texture')!=='Balm'&&value('pack')==='Cleansing Balm Jar')delete picks.pack;
+    if(slug==='cleanser'&&k==='texture'&&value('texture')!=='Balm'&&value('pack')==='Cleansing balm jar')delete picks.pack;
   }
   const field=k=>form.elements.namedItem(k);
   function clearPreset(){if(preset&&field('notes').value===preset.notes)field('notes').value='';preset=null;}

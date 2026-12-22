@@ -9,7 +9,7 @@ window.vhBriefForm = function(CAT,EMAIL,picks){
     const name=form.elements.namedItem('name').value.trim(), email=form.elements.namedItem('email').value.trim();
     const brand=form.elements.namedItem('brand').value.trim(), notes=form.elements.namedItem('notes').value.trim();
     if(!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){info.textContent='Enter your name and a valid email.';return;}
-    const brief=[CAT,...Object.entries(picks).map(([k,v])=>(k==='qty'?(CAT==='Liquid Foundation'?'Quantity per shade':'Quantity'):k==='pack'?'Packaging':k)+': '+v),scope23()].filter(Boolean).join('\n');
+    const brief=[CAT,...Object.entries(picks).map(([k,v])=>(k==='qty'?(CAT==='Liquid Foundation'?'Quantity per shade':'Quantity'):k==='pack'?'Packaging':k==='coverage'?'Makeup coverage':k)+': '+v),scope23()].filter(Boolean).join('\n');
     const sum=brief+(brand?'\nBrand: '+brand:'')+(notes?'\nNotes: '+notes:'');
     const refFile=form.vhPhoto,signature=JSON.stringify([refFile?.sha,sum,name,email,form.elements.namedItem('country').value]);
     if(submitted && signature!==submitted)orderId='';
@@ -17,7 +17,7 @@ window.vhBriefForm = function(CAT,EMAIL,picks){
       try{const d=JSON.parse(sessionStorage.getItem('vh-inquiry-v3'));if(!refFile && !submitted && d && Date.now()-d.time<7200000 && /^[0-9a-f]{32}$/.test(d.id))orderId=d.id;}catch{}
       if(!orderId) orderId=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');
     }
-    const link='mailto:'+EMAIL+'?subject='+encodeURIComponent(CAT+' brief')+'&body='+encodeURIComponent(sum);
+    const link='mailto:'+EMAIL+'?subject='+encodeURIComponent(CAT+' customization request')+'&body='+encodeURIComponent(sum);
     const id=orderId;
     const controller=new AbortController(), timer=setTimeout(()=>controller.abort(),refFile?45000:15000);
     info.textContent='Sending…';sending=true;button.disabled=true;submitted=signature;

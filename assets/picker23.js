@@ -154,11 +154,11 @@
       }
     }
     const hints=root.querySelector('.kit22');
-    if(hints)hints.textContent=lip&&pack.value==='2'?'Squeeze tube selected: wand and wiper preferences do not apply.':'Sample formats and checks are requests. Availability and fees are confirmed in writing.';
+    if(hints)hints.textContent=lip&&pack.value==='2'?'Squeeze tube selected: applicator and insert preferences do not apply.':'Sample formats and checks are requests. Availability and fees are confirmed in writing.';
     const picked=cards.filter(pressed);
     const ids=picked.map(b=>b.dataset.id);
     const labels=picked.map(b=>`${b.dataset.id} ${b.dataset.label}`);
-    const parts=[labels.join('; '),spec.value?`${lip?'Fill':'Coverage'}: ${choice(spec)}`:'',pack.value?`Pack: ${choice(pack)}`:''].filter(Boolean);
+    const parts=[labels.join('; '),spec.value?`${lip?'Fill volume':'Makeup coverage'}: ${choice(spec)}`:'',pack.value?`Packaging: ${choice(pack)}`:''].filter(Boolean);
     for(const el of extra)if(el.value)parts.push(el.dataset.title+': '+choice(el));
     parts.push(...lab.lines());
     line.textContent=lab.values.shade?.length?`Shades: ${lab.values.shade.length} · Goals: ${lab.values.goals.length}`:ids.length?`${ids.length} selected · ${ids.join(', ')}`:parts.length?'Preferences added':'No references selected';
@@ -184,7 +184,7 @@
     }
     const description=parts.join('\n');
     form.dataset.shadeCodes=JSON.stringify((lab.values.shade||[]).map(o=>o.code+' '+o.en));
-    form.dataset.samples=description?'Sample preferences (concepts only, not bulk quantities): '+description:'';
+    form.dataset.samples=description?'Sample preferences (concepts only, not production quantities): '+description:'';
     form.dispatchEvent(new Event('vh-palette'));
     review.hidden=!description;
     document.getElementById('vh-choose-link').hidden=!!description;

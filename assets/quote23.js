@@ -11,9 +11,9 @@
   function scope23(){const parts=[...document.querySelectorAll('.q23 input:checked')].map(i=>i.dataset.part23).join(', ');return parts?'Price separately: '+parts:'';}
   function details22(){
     const quantity=allocation?allocation.quantity:val('quantity')+(lip?' (total)':' (per shade)');
-    const brief=[product+' — '+val('request'),'Target: '+(val('country')||'TBC'),'Units: '+quantity,
+    const brief=[product+' — '+val('request'),'Destination market: '+(val('country')||'TBC'),'Units: '+quantity,
       'Production shade count: '+(val('shades')||'TBC'),allocation?allocation.lines:form.dataset.plan||'',form.dataset.samples||'',
-      form.dataset.samples?.includes('Finish: ')?'':'Finish: '+val('finish'),form.dataset.samples?.includes('Pack: ')?'':'Pack: '+val('packaging'),
+      form.dataset.samples?.includes('Finish: ')?'':'Finish: '+val('finish'),form.dataset.samples?.includes('Packaging: ')?'':'Packaging: '+val('packaging'),
       val('delivery')?'Sample destination: '+val('delivery'):'',val('launch')?'Target launch: '+val('launch'):'',
       val('reference')?'Buyer reference: '+val('reference'):'',scope23()].filter(Boolean).join('\n');
     return {brief,quantity,summary:[brief,val('company')?'Brand / company: '+val('company'):'',val('notes')?'Notes: '+val('notes'):''].filter(Boolean).join('\n')};

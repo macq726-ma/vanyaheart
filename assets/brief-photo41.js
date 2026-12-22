@@ -8,8 +8,8 @@
   box.className = 'vh-brief-tools wide';
   box.setAttribute('aria-labelledby', 'vh-brief-tools-title');
   box.innerHTML =
-    '<b id="vh-brief-tools-title">Your product brief</b>' +
-    '<div class="vh-brief-actions"><button class="vh-brief-download" type="button">Download brief</button>' +
+    '<b id="vh-brief-tools-title">Your product specifications</b>' +
+    '<div class="vh-brief-actions"><button class="vh-brief-download" type="button">Download specifications</button>' +
     '</div>';
   const button=form.querySelector('[type="submit"]');
   const anchor=form.querySelector('#briefStatus') || button.closest('.actions') || button;

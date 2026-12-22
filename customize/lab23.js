@@ -10,31 +10,31 @@ const UI = {
     brandSub: 'FORMULA ATELIER',
     navProducts: 'Products', navLab: 'Formula Lab', navProcess: 'Process', navContact: 'Contact',
     heroKicker: 'OEM · ODM · PRIVATE LABEL',
-    heroTitle: 'The atelier for<br><em>every cosmetic.</em>',
-    heroSub: 'Eighteen categories. Choose texture, finish, efficacy, shade and packaging — we confirm sample costs, shipping and timing in writing.',
+    heroTitle: 'Custom formulations for<br><em>your beauty brand.</em>',
+    heroSub: 'Choose from 18 makeup and skincare categories. Select the texture, finish, desired benefits, shades and packaging. We confirm sample costs, shipping and lead times in writing.',
     heroMeta1: '18 categories', heroMeta2: 'MOQ from 1,000', heroMeta3: 'Timing by product',
     railTitle: 'Categories', groupBase: 'Base', groupColor: 'Colour', groupSkin: 'Skincare',
     steps: 'steps', step: 'Step',
     single: 'Choose one', multi: 'Choose any', shade: 'Choose several · screen preview only',
-    briefTitle: 'Your Formula Brief', briefEmpty: 'Select options to build the brief.',
+    briefTitle: 'Your formula specifications', briefEmpty: 'Choose your formula and packaging options.',
     completion: 'completed',
-    sampleFee: 'Sample fee', moq: 'MOQ', leadTime: 'Bulk lead time', unit: 'pcs', days: 'days',
+    sampleFee: 'Sample fee', moq: 'MOQ', leadTime: 'Production lead time', unit: 'pcs', days: 'days',
     deductible: 'On request',
     notesTitle: 'Formulation notes',
     contactTitle: 'Where should we send the quote?',
     name: 'Name', email: 'Email', whatsapp: 'WhatsApp', brand: 'Brand / Company', notes: 'Notes',
     send: 'Request a written quote →', copy: 'Copy', download: 'Download JSON', print: 'Print', reset: 'Reset',
     required: 'Please add your name and either email or WhatsApp.',
-    copied: 'Brief copied to clipboard.', sent: 'Brief ready — send it in WhatsApp.',
+    copied: 'Specifications copied.', sent: 'Specifications ready to share on WhatsApp.',
     selectShade: 'No shade selected yet.',
     pricing: 'Starting MOQ is for a standard format. Selected options can raise it. Confirm packaging and pricing separately.',
     footnote: 'Request the production site and applicable quality documents for your specific order before approval.',
     langLabel: 'EN',
-    msgTitle: 'CUSTOM FORMULA BRIEF',
+    msgTitle: 'CUSTOM FORMULA SPECIFICATIONS',
     msgCategory: 'Category',
     msgContact: 'Contact',
     msgNote: 'Sent from the Vanya Heart Formula Atelier.',
-    printTitle: 'Formula Brief',
+    printTitle: 'Formula specifications',
     pay: 'Request terms'
   },
   zh: {
@@ -179,7 +179,7 @@ const CATS = [
         ]
       },
       {
-        id: 'benefit', type: 'multi', name: S('Efficacy', '功效诉求'),
+        id: 'benefit', type: 'multi', name: S('Desired benefits', '功效诉求'),
         options: [
           { id: 'oil', mono: 'OIL', name: S('Oil Control', '控油'), desc: S('Regulates sebum through the day', '全天调节皮脂') },
           { id: 'hydra', mono: 'HA', name: S('Hydration', '保湿'), desc: S('Hyaluronic acid + glycerin', '玻尿酸 + 甘油') },
@@ -224,7 +224,7 @@ const CATS = [
         ]
       },
       {
-        id: 'benefit', type: 'multi', name: S('Efficacy', '功效诉求'),
+        id: 'benefit', type: 'multi', name: S('Desired benefits', '功效诉求'),
         options: [
           { id: 'spf', mono: 'SPF', name: S('SPF 50+ / PA++++', 'SPF50+ / PA++++'), desc: S('Broad-spectrum in formula', '配方内广谱防晒') },
           { id: 'hydra', mono: 'HA', name: S('Hydration', '保湿'), desc: S('HA + trehalose', '玻尿酸 + 海藻糖') },
@@ -236,10 +236,10 @@ const CATS = [
       },
       { id: 'shade', type: 'shade', palette: 'skin', name: S('Shade', '色号') },
       packStep([
-        { id: 'std', mono: '15g', name: S('Standard compact 15 g', '标准气垫壳 15g'), desc: S('Round case, mirror', '圆形带镜'), moq: 0 },
-        { id: 'refill', mono: 'REF', name: S('Refill + case', '替换芯 + 壳'), desc: S('Refillable system', '可替换结构'), moq: 1000, fee: 3 },
-        { id: 'magnet', mono: 'MAG', name: S('Magnetic case', '磁吸气垫壳'), desc: S('Premium metal look', '金属质感'), moq: 1000, fee: 5 },
-        { id: 'custom', mono: 'PRT', name: S('Custom-printed case', '定制印刷壳'), desc: S('Logo, colour, finish', 'Logo、颜色、工艺'), moq: 1000, fee: 6, lead: 7 }
+        { id: 'std', mono: '15g', name: S('Standard compact 15 g', '标准气垫壳 15g'), desc: S('Round cushion compact with mirror', '圆形带镜'), moq: 0 },
+        { id: 'refill', mono: 'REF', name: S('Cushion refill and compact', '替换芯 + 壳'), desc: S('Refillable system', '可替换结构'), moq: 1000, fee: 3 },
+        { id: 'magnet', mono: 'MAG', name: S('Magnetic cushion compact', '磁吸气垫壳'), desc: S('Premium metal look', '金属质感'), moq: 1000, fee: 5 },
+        { id: 'custom', mono: 'PRT', name: S('Custom-printed cushion compact', '定制印刷壳'), desc: S('Logo, colour, finish', 'Logo、颜色、工艺'), moq: 1000, fee: 6, lead: 7 }
       ]),
       marketStep()
     ]
@@ -268,7 +268,7 @@ const CATS = [
         ]
       },
       {
-        id: 'benefit', type: 'multi', name: S('Efficacy', '功效诉求'),
+        id: 'benefit', type: 'multi', name: S('Desired benefits', '功效诉求'),
         options: [
           { id: 'hydra', mono: 'HA', name: S('Hydrating', '保湿'), desc: S('No creasing under eyes', '眼周不卡纹') },
           { id: 'soothe', mono: 'CICA', name: S('Soothing', '舒缓'), desc: S('For sensitive skin', '敏感肌适用') },
@@ -280,7 +280,7 @@ const CATS = [
       { id: 'shade', type: 'shade', palette: 'skin', name: S('Shade', '色号') },
       packStep([
         { id: 'wand', mono: 'WND', name: S('Tube + doe-foot', '管 + 绒头刷'), desc: S('6 ml standard', '6ml 标准'), moq: 0 },
-        { id: 'pen', mono: 'PEN', name: S('Twist pen', '旋转笔'), desc: S('2 ml, brush tip', '2ml 刷头'), moq: 1000 },
+        { id: 'pen', mono: 'PEN', name: S('Twist-up concealer pen', '旋转笔'), desc: S('2 ml, brush tip', '2ml 刷头'), moq: 1000 },
         { id: 'pot', mono: 'POT', name: S('Pot / jar', '小罐'), desc: S('3 g cream', '3g 膏体'), moq: 0 },
         { id: 'palette', mono: 'PAL', name: S('Multi-shade palette', '多色盘'), desc: S('3–5 correcting shades', '3–5 色校色'), moq: 1000, fee: 3 }
       ]),
@@ -352,7 +352,7 @@ const CATS = [
         ]
       },
       {
-        id: 'benefit', type: 'multi', name: S('Efficacy', '功效诉求'),
+        id: 'benefit', type: 'multi', name: S('Desired benefits', '功效诉求'),
         options: [
           { id: 'niacinamide', mono: 'NIA', name: S('Niacinamide', '烟酰胺'), desc: S('Tone evening over time', '长期改善肤色') },
           { id: 'spf', mono: 'SPF', name: S('SPF 30', '防晒 SPF30'), desc: S('Daily UV defence', '日常防晒') },
@@ -402,7 +402,7 @@ const CATS = [
         ]
       },
       {
-        id: 'benefit', type: 'multi', name: S('Efficacy', '功效诉求'),
+        id: 'benefit', type: 'multi', name: S('Desired benefits', '功效诉求'),
         options: [
           { id: 'antiox', mono: 'AOX', name: S('Antioxidant', '抗氧化'), desc: S('Vitamin C / E blend', '维 C / 维 E 复配') },
           { id: 'soothe', mono: 'CICA', name: S('Soothing', '舒缓'), desc: S('Centella, panthenol', '积雪草、泛醇') },
@@ -447,7 +447,7 @@ const CATS = [
         ]
       },
       {
-        id: 'benefit', type: 'multi', name: S('Efficacy', '功效诉求'),
+        id: 'benefit', type: 'multi', name: S('Desired benefits', '功效诉求'),
         options: [
           { id: 'shea', mono: 'SHEA', name: S('Shea butter', '乳木果'), desc: S('Long-wear comfort', '长时间舒适') },
           { id: 'ha', mono: 'HA', name: S('Hyaluronic', '玻尿酸'), desc: S('Fills fine lines', '淡化唇纹') },
@@ -459,9 +459,9 @@ const CATS = [
       },
       { id: 'shade', type: 'shade', palette: 'lip', name: S('Shade', '色号') },
       packStep([
-        { id: 'metal', mono: 'MTL', name: S('Metal case', '金属壳'), desc: S('Weighted, magnetic', '高克重磁吸'), moq: 1000, fee: 4 },
+        { id: 'metal', mono: 'MTL', name: S('Metal lipstick tube', '金属壳'), desc: S('Weighted, magnetic', '高克重磁吸'), moq: 1000, fee: 4 },
         { id: 'plastic', mono: 'PLS', name: S('Frosted plastic', '磨砂塑料壳'), desc: S('Light, cost-efficient', '轻便经济'), moq: 0 },
-        { id: 'slim', mono: 'SLM', name: S('Slim 2.5 g', '细管 2.5g'), desc: S('Precision bullet', '精细膏体'), moq: 0 },
+        { id: 'slim', mono: 'SLM', name: S('Slim 2.5 g', '细管 2.5g'), desc: S('Precision lipstick tip', '精细膏体'), moq: 0 },
         { id: 'refill', mono: 'REF', name: S('Refillable core', '可替换芯'), desc: S('Sustainability story', '可持续概念'), moq: 1000, fee: 3 }
       ]),
       marketStep()
@@ -491,7 +491,7 @@ const CATS = [
         ]
       },
       {
-        id: 'benefit', type: 'multi', name: S('Efficacy', '功效诉求'),
+        id: 'benefit', type: 'multi', name: S('Desired benefits', '功效诉求'),
         options: [
           { id: 'jojoba', mono: 'JOJ', name: S('Jojoba + squalane', '霍霍巴 + 角鲨烷'), desc: S('Lightweight nourishment', '轻质滋养') },
           { id: 'ha', mono: 'HA', name: S('Hyaluronic', '玻尿酸'), desc: S('Smooths lip lines', '平滑唇纹') },
@@ -533,7 +533,7 @@ const CATS = [
         ]
       },
       {
-        id: 'benefit', type: 'multi', name: S('Efficacy', '功效诉求'),
+        id: 'benefit', type: 'multi', name: S('Desired benefits', '功效诉求'),
         options: [
           { id: 'vitE', mono: 'VE', name: S('Vitamin E', '维 E'), desc: S('Antioxidant', '抗氧化') },
           { id: 'hydra', mono: 'HA', name: S('Hydrating', '保湿'), desc: S('Cream and liquid formats', '膏/液配方') },
@@ -578,7 +578,7 @@ const CATS = [
         options: [
           { id: 'matte', mono: 'MAT', name: S('Matte', '哑光'), desc: S('Buildable definition', '结构感') },
           { id: 'shimmer', mono: 'SHM', name: S('Shimmer', '珠光'), desc: S('Fine pearlescence', '细腻珠光') },
-          { id: 'metallic', mono: 'MET', name: S('Metallic', '金属'), desc: S('Mirror-metal payoff', '金属反光') },
+          { id: 'metallic', mono: 'MET', name: S('Metallic', '金属'), desc: S('Reflective metallic finish', '金属反光') },
           { id: 'glitter', mono: 'GLT', name: S('Glitter topper', '闪片'), desc: S('Layering sparkle', '叠加闪片') }
         ]
       },
@@ -611,7 +611,7 @@ const CATS = [
           { id: 'liquid', mono: 'LIQ', name: S('Liquid pen', '液笔'), desc: S('Precision flick', '精准上扬') },
           { id: 'gel', mono: 'GEL', name: S('Gel pencil', '胶笔'), desc: S('Soft glide, smudge', '顺滑可晕') },
           { id: 'pot', mono: 'POT', name: S('Gel pot', '眼线膏'), desc: S('Pro brush application', '刷具上妆') },
-          { id: 'pencil', mono: 'PCL', name: S('Wood pencil', '木杆铅笔'), desc: S('Classic kohl', '经典眼线') }
+          { id: 'pencil', mono: 'PCL', name: S('Wooden eyeliner pencil', '木杆铅笔'), desc: S('Classic kohl', '经典眼线') }
         ]
       },
       {
@@ -624,7 +624,7 @@ const CATS = [
         ]
       },
       {
-        id: 'benefit', type: 'multi', name: S('Efficacy', '功效诉求'),
+        id: 'benefit', type: 'multi', name: S('Desired benefits', '功效诉求'),
         options: [
           { id: 'sensitive', mono: 'SNS', name: S('Ophthalmologist tested', '眼科测试'), desc: S('Contact-lens friendly', '隐形眼镜友好') },
           { id: 'growth', mono: 'PEP', name: S('Lash-line care', '睫毛线养护'), desc: S('Peptide, panthenol', '胜肽、泛醇') },
@@ -659,7 +659,7 @@ const CATS = [
         options: [
           { id: 'water', mono: 'WP', name: S('Waterproof', '防水'), desc: S('Humidity and tears', '抗汗抗泪') },
           { id: 'washable', mono: 'WSH', name: S('Washable', '温水可卸'), desc: S('Easy removal', '易卸除') },
-          { id: 'tubing', mono: 'TUB', name: S('Tubing', '管状包裹'), desc: S('Slides off with warm water', '温水成膜脱落') },
+          { id: 'tubing', mono: 'TUB', name: S('Tubing mascara', '管状包裹'), desc: S('Slides off with warm water', '温水成膜脱落') },
           { id: 'care', mono: 'CARE', name: S('Lash care', '养护型'), desc: S('Panthenol, peptides', '泛醇、胜肽') }
         ]
       },
@@ -683,7 +683,7 @@ const CATS = [
   },
   {
     id: 'brow', group: 'color', mono: 'BR',
-    name: S('Brow', '眉笔 / 眉膏'), blurb: S('Pencil, pomade, powder', '眉笔 / 眉膏 / 眉粉'),
+    name: S('Brow makeup', '眉笔 / 眉膏'), blurb: S('Pencil, pomade, powder', '眉笔 / 眉膏 / 眉粉'),
     sample: 20, moq: 1000, leadBulk: 25,
     steps: [
       {
@@ -705,7 +705,7 @@ const CATS = [
         ]
       },
       {
-        id: 'benefit', type: 'multi', name: S('Efficacy', '功效诉求'),
+        id: 'benefit', type: 'multi', name: S('Desired benefits', '功效诉求'),
         options: [
           { id: 'castor', mono: 'CASTOR', name: S('Castor oil', '蓖麻油'), desc: S('Brow conditioning', '滋养眉毛') },
           { id: 'peptide', mono: 'PEP', name: S('Peptide', '胜肽'), desc: S('Brow density support', '支持浓密度') },
@@ -892,7 +892,7 @@ const CATS = [
         ]
       },
       {
-        id: 'benefit', type: 'multi', name: S('Efficacy', '功效诉求'),
+        id: 'benefit', type: 'multi', name: S('Desired benefits', '功效诉求'),
         options: [
           { id: 'hydra', mono: 'HYD', name: S('Moisture retention', '保湿不紧绷'), desc: S('Glycerin, betaine', '甘油、甜菜碱') },
           { id: 'oil', mono: 'OIL', name: S('Oil control', '控油'), desc: S('Zinc PCA', 'PCA 锌') },
@@ -933,7 +933,7 @@ const CATS = [
         ]
       },
       {
-        id: 'benefit', type: 'multi', name: S('Efficacy', '功效诉求'),
+        id: 'benefit', type: 'multi', name: S('Desired benefits', '功效诉求'),
         options: [
           { id: 'hydra', mono: 'HYD', name: S('No tightness', '不紧绷'), desc: S('Glycerin, squalane', '甘油、角鲨烷') },
           { id: 'soothe', mono: 'CICA', name: S('Soothing', '舒缓'), desc: S('Centella', '积雪草') },
@@ -1471,9 +1471,9 @@ function applyLang() {
     if (UI[lang][k] != null) el.innerHTML = UI[lang][k];
   });
   const jumpText = $('#jumpText');
-  if (jumpText) jumpText.textContent = lang === 'zh' ? '配方需求单已就绪' : 'Your formula brief is ready';
+  if (jumpText) jumpText.textContent = lang === 'zh' ? '配方需求单已就绪' : 'Your formula specifications are ready';
   const jumpBtn = $('#btnJumpBrief');
-  if (jumpBtn) jumpBtn.textContent = lang === 'zh' ? '查看需求单' : 'View brief';
+  if (jumpBtn) jumpBtn.textContent = lang === 'zh' ? '查看需求单' : 'View selections';
   renderRail();
   renderStage();
   renderBrief();

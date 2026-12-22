@@ -38,7 +38,7 @@
       const cost=bought*cents('c'+i)+runs*cents('s'+i)+(i===2?0:fills*cents('l'+i));
       return {label,cost,bought};
     });
-    if(routes.some(x=>!Number.isSafeInteger(x.cost)))return 'Reduce the pack cost or volume for an accurate comparison.';
+    if(routes.some(x=>!Number.isSafeInteger(x.cost)))return 'Reduce the packaging cost or volume for an accurate comparison.';
     const ordered=routes.slice().sort((a,b)=>a.cost-b.cost);
     const low=ordered[0].cost;
     return top(`Lowest cost for ${count(fills)} fills`,ordered.filter(x=>x.cost===low).map(x=>x.label).join(' / '))+
