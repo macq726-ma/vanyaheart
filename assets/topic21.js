@@ -34,6 +34,42 @@
   const topic=terms ? topics[slug]+' · Written sample terms' : site ? 'Supplier check: proposed site and documents' : topics[slug]+(pair?' · '+pairs[slug]+' · A/B sample costs and freight':study?' · '+study:'');
   const card=document.querySelector('[data-quick]'),line=document.getElementById('sample-topic');
   if (!card || !line)return;
+  const wa=card.querySelector('a.direct'),mail=document.querySelector('main a[href^="mailto:"]');
+  function setContactLinks(subject, request) {
+    if (wa) wa.href = wa.href.split('?')[0] + '?text=' + encodeURIComponent('Hello Vanya Heart. ' + request);
+    if (mail) mail.href = mail.href.split('?')[0] + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(request);
+  }
+  if (review === 'moq') {
+    const units = params.get('units');
+    const shades = params.get('shades');
+    const quantity = card.querySelector('input[name="quantity"]');
+    const valid = ['foundation', 'cushion', 'lipstick', 'lipgloss'].includes(slug) &&
+      /^[1-9]\d{0,6}$/.test(units) && /^[1-9]\d?$/.test(shades) &&
+      Number(shades) <= 24 && Number(units) >= Number(shades);
+    card.dataset.product = topics[slug];
+    line.textContent = topics[slug] + ' · Check minimum order';
+    line.hidden = false;
+    if (!valid || !quantity) {
+      setContactLinks(line.textContent, 'Please confirm the minimum order for ' + topics[slug] + '.');
+      return;
+    }
+    const unit = slug === 'lipgloss' ? 'tint' : 'shade';
+    const plan = Number(units).toLocaleString('en-US') + ' units / ' + shades + ' ' + unit + (shades === '1' ? '' : 's');
+    const brief = 'Please confirm the minimum per ' + unit + ', printing costs and sample options.';
+    card.dataset.moqPlan = 'true';
+    card.dataset.brief = brief;
+    quantity.value = plan;
+    const details = quantity.closest('details');
+    if (details) details.open = true;
+    // A free-text edit belongs only in the form. Share the original numbers only while they match.
+    function updateLinks() {
+      const suffix = quantity.value === plan ? ' — ' + plan : '';
+      setContactLinks(line.textContent, topics[slug] + suffix + '. ' + brief);
+    }
+    quantity.addEventListener('input', updateLinks);
+    updateLinks();
+    return;
+  }
   const menu={
   "foundation": {
     "spec": {
@@ -126,8 +162,6 @@
   line.textContent=subject;
   if(selected){const extra=document.createElement('small');extra.textContent=selected;line.appendChild(extra);}
   line.hidden=false;
-  const wa=card.querySelector('a.direct'),mail=document.querySelector('main a[href^="mailto:"]');
   const request=terms?topic+'. '+selected:site?'Please help me check the proposed production site and which documents are available for my project.':pair||study?'Please quote '+topic+'. Separate samples, revisions and freight, and confirm timing.':'Could you share sample options and minimum order quantities for '+topic+'?'+(selected?' '+selected:'');
-  if(wa)wa.href=wa.href.split('?')[0]+'?text='+encodeURIComponent('Hello Vanya Heart. '+request);
-  if(mail)mail.href=mail.href.split('?')[0]+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(request);
+  setContactLinks(subject,request);
 })();

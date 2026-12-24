@@ -171,6 +171,13 @@
     const stock=root.querySelector('.art-samples');if(ids.length&&stock)stock.open=true;
     for(const a of document.links)if(a.origin===location.origin && a.pathname===`/design/${root.dataset.kind}/`)a.href=lab.sync(new URL(a.href)).href;
     for(const a of destinations)a.href=sync(new URL(a.href));
+    const description=parts.join('\n');
+    for(const [a,href] of contactLinks){
+      if(!form && !a.hasAttribute('data-share-samples'))continue;
+      const target=new URL(href), key=target.protocol==='mailto:'?'body':'text';
+      const intro=target.searchParams.get(key)||`Hello Vanya Heart, I would like to discuss private label ${lip?'lip gloss':'liquid foundation'}.`;
+      a.href=description?href.split('?')[0]+'?'+key+'='+encodeURIComponent(intro+'\nSample preferences: '+description):href;
+    }
     if(form){for(const a of document.links)if(a.origin===location.origin && a.pathname===`/products/${root.dataset.kind}/`)a.href=sync(new URL(a.href));}
     if(!form){
       for(const a of document.links) {
@@ -182,18 +189,12 @@
       }
       return;
     }
-    const description=parts.join('\n');
     form.dataset.shadeCodes=JSON.stringify((lab.values.shade||[]).map(o=>o.code+' '+o.en));
     form.dataset.samples=description?'Sample preferences (concepts only, not production quantities): '+description:'';
     form.dispatchEvent(new Event('vh-palette'));
     review.hidden=!description;
     document.getElementById('vh-choose-link').hidden=!!description;
     review.querySelector('span').textContent=parts.join('\n');
-    for(const [a,href] of contactLinks){
-      const target=new URL(href), key=target.protocol==='mailto:'?'body':'text';
-      const intro=target.searchParams.get(key)||`Hello Vanya Heart, I would like to discuss private label ${lip?'lip gloss':'liquid foundation'}.`;
-      a.href=description?href.split('?')[0]+'?'+key+'='+encodeURIComponent(intro+'\nSample preferences: '+description):href;
-    }
     if(location.protocol.startsWith('http')){
       try{const next=sync(new URL(location.href));if(next!==location.href)history.replaceState(history.state,'',next);}catch{}
     }

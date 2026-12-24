@@ -41,6 +41,9 @@
     openInquiry();
   }
   contact?.addEventListener('focusin', stopPrompt, {once:true});
-  window.addEventListener('scroll', showOnScroll, {passive:true});
-  window.addEventListener('pageshow', showOnScroll, {once:true});
+  // Keep deep links from buyer guides readable when the browser jumps to a section.
+  if (!location.hash) {
+    window.addEventListener('scroll', showOnScroll, {passive:true});
+    window.addEventListener('pageshow', showOnScroll, {once:true});
+  }
 })();

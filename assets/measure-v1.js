@@ -121,6 +121,9 @@
       return element.matches('a.plain')?'quote_intro':'quote_contact';
     }
     if(page==='/customize/')return element?'customize_link':'customize_brief';
+    if(page==='/products/' && element?.closest('#first-order'))return 'moq_planner';
+    if(page==='/contact/' && element?.closest('[data-moq-plan]'))return 'moq_planner';
+    if(page==='/products/lipgloss/')return 'lipgloss_product';
     if(page==='/contact/')return 'contact_page';
     if(page==='/launch-planner/')return 'launch_planner';
     if(page.startsWith('/blog/geo-guides/'))return 'formulation_guide';
