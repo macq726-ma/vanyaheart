@@ -32,11 +32,22 @@
     fetch(base+'event',{method:'POST',body:JSON.stringify({event,attribution}),headers:{'Content-Type':'application/json'},keepalive:true,credentials:'omit',referrerPolicy:'origin'}).catch(()=>{});
   }
   function gtag(){window.dataLayer.push(arguments);}
-  function event(name,tid){
+  function event(name,placement){
     if(!active)return;
-    if(!tags){queue.push([name,tid]);return;}
-    if(tags.ga)gtag('event',name,{send_to:tags.ga});
-    if(tags.ads&&name==='generate_lead')gtag('event','conversion',{send_to:tags.ads,transaction_id:tid});
+    if(!tags){
+      queue.push([name,placement]);
+      ensureGoogle();
+      return;
+    }
+    if(tags.ga){
+      const params={send_to:tags.ga};
+      if(placement)params.contact_placement=placement;
+      gtag('event',name,params);
+    }
+    if(tags.ads&&name==='generate_lead'){
+      const transaction=Array.from(crypto.getRandomValues(new Uint8Array(16)),byte=>byte.toString(16).padStart(2,'0')).join('');
+      gtag('event','conversion',{send_to:tags.ads,transaction_id:'vh-'+transaction});
+    }
   }
   function grantConsent(mode){
     const ads=tags.ads.split('/')[0];
@@ -50,6 +61,18 @@
       ad_personalization:'denied'
     });
   }
+  let loading=null;
+  function ensureGoogle(){
+    if(!active||loading===record)return;
+    const session=record;
+    loading=session;
+    startGoogle(session).catch(()=>{}).finally(()=>{
+      if(loading===session)loading=null;
+    });
+  }
+  window.addEventListener('online',()=>{
+    if(!tags&&queue.length)ensureGoogle();
+  });
   async function startGoogle(session){
     if(tags){
       if(tags.ga||tags.ads)grantConsent('update');
@@ -86,7 +109,27 @@
   }
   const leadKey='vh-counted-leads-v1';
   const seen=new Set();
-  function confirmed(id){
+  // Fixed values only. Link text, prefilled WhatsApp messages and form values stay out of GA4.
+  function placement(element){
+    if(page==='/'){
+      if(element?.closest('#vh-contact-popup'))return 'home_popup';
+      if(element?.closest('[data-quick]'))return 'home_inline';
+      return 'home_header';
+    }
+    if(page.startsWith('/quote/')){
+      if(!element)return 'quote_form';
+      return element.matches('a.plain')?'quote_intro':'quote_contact';
+    }
+    if(page==='/customize/')return element?'customize_link':'customize_brief';
+    if(page==='/contact/')return 'contact_page';
+    if(page==='/launch-planner/')return 'launch_planner';
+    if(page.startsWith('/blog/geo-guides/'))return 'formulation_guide';
+    if(page.startsWith('/blog/'))return 'buyer_guide';
+    if(page.startsWith('/design/'))return 'design_tool';
+    if(page.startsWith('/products/'))return 'product_page';
+    return 'other';
+  }
+  function confirmed(id,card){
     if(!active||!id||seen.has(id))return;
     // Only opaque request IDs are kept in this tab. No receipt or form fields go to GA4.
     const recent=read(leadKey);
@@ -94,21 +137,24 @@
     if(ids.includes(id))return;
     seen.add(id);
     write(leadKey,[...ids.slice(-49),id]);
-    event('generate_lead','vh-'+crypto.randomUUID());
+    event('generate_lead',placement(card));
   }
-  function click(type){
+  function click(type,link){
     const now=Date.now();
     if(!active||now-(lastClick.get(type)||0)<600)return;
     lastClick.set(type,now);
     counter(type);
-    event(type+'_click');
+    event(type+'_click',placement(link));
   }
   window.vhMeasure={data,confirmed,chat:()=>click('whatsapp')};
-  document.addEventListener('click',e=>{
+  function trackContact(e){
+    if(e.type==='auxclick'&&e.button!==1)return;
     const link=e.target.closest?.('a[href]');if(!link||!e.isTrusted)return;
-    if(/^https:\/\/(wa\.me|api\.whatsapp\.com)\//i.test(link.href))click('whatsapp');
-    else if(/^mailto:/i.test(link.href))click('email');
-  },true);
+    if(/^(?:https:\/\/(?:wa\.me|(?:api|web)\.whatsapp\.com)\/|whatsapp:)/i.test(link.href))click('whatsapp',link);
+    else if(/^mailto:/i.test(link.href))click('email',link);
+  }
+  document.addEventListener('click',trackContact,true);
+  document.addEventListener('auxclick',trackContact,true);
   // Analytics only. Never collect field contents or count intent as a submitted lead.
   const rf=page.match(/^\/quote\/(lipgloss|foundation)\/$/);
   if(rf){
@@ -130,7 +176,7 @@
   selector?.addEventListener('click',e=>{
     if(active && e.isTrusted && e.target.closest('button[data-id][aria-pressed=true]'))event('sample_select_'+selector.dataset.kind);
   });
-  function start(){if(active||gpc)return;const [a,first]=entry();record=a;active=true;counter(first?'arrival':'view');startGoogle(a).catch(()=>{});}
+  function start(){if(active||gpc)return;const [a,first]=entry();record=a;active=true;counter(first?'arrival':'view');ensureGoogle();}
   const host=document.createElement('div');host.id='vh-privacy-controls';document.body.prepend(host);
   const ui=host.attachShadow({mode:'open'});
   ui.innerHTML=`<style>

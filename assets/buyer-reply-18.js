@@ -1,28 +1,6 @@
 (() => {
   'use strict';
   const endpoint = 'https://vanyaheart.com/api/inquiry';
-  let id,signature;
-  function inquiryId(data){
-    const next=JSON.stringify(data);
-    if(!id || signature!==next){signature=next;id=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');}
-    return id;
-  }
-  async function send(data) {
-    if (location.protocol === 'file:') throw Error('Offline preview');
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 13000);
-    try {
-      const res = await fetch(endpoint, {
-        method:'POST', headers:{'Content-Type':'application/json',Accept:'application/json'},
-        body: JSON.stringify({...data, brief:[data.brief,'Inquiry reference: '+id.slice(-10)].filter(Boolean).join('\n'), inquiry_id:id, attribution:window.vhMeasure?.data()}),
-        signal:controller.signal, keepalive:true, credentials:'omit', referrerPolicy:'origin'
-      });
-      if(res.status===429)throw Error('Rate limited');
-      const result=await res.json();
-      if (!res.ok || result.success !== true) throw Error('Delivery failed');
-      if(!data.partial && result.confirmed===true){try{window.vhMeasure?.confirmed(id)}catch{}}
-    } finally { clearTimeout(timeout); }
-  }
   document.querySelectorAll('[data-quick]').forEach(card => {
     const fields = Array.from(card.querySelectorAll('input[type=email],input[type=tel]'));
     const optional = Array.from(card.querySelectorAll('[name=country],[name=quantity],[name=message]'));
@@ -61,7 +39,7 @@
           const res = await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({...data,brief:[data.brief,'Inquiry reference: '+cardId.slice(-10)].filter(Boolean).join('\n'),inquiry_id:cardId,attribution:window.vhMeasure?.data()}),signal:controller.signal,keepalive:true,credentials:'omit',referrerPolicy:'origin'});
           if(res.status===429) throw Error('Rate limited');
           const result=await res.json(); if(!res.ok || result.success !== true) throw Error('Delivery failed');
-          if(result.confirmed===true){try{window.vhMeasure?.confirmed(cardId)}catch{}}
+          if(result.confirmed===true){try{window.vhMeasure?.confirmed(cardId,card)}catch{}}
         } finally {clearTimeout(timeout);}
         done = true; button.textContent = 'Sent ✓'; show('Request received. Reference: '+cardId.slice(-10)+'. Expect a reply within one business day. No payment was taken.'); status.focus({preventScroll:true}); status.scrollIntoView({block:'nearest'});
       } catch (error) {
