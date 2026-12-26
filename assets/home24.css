@@ -25,6 +25,7 @@ body.home24{
 .home24 a.av-action:hover,.home24 .pl-start a:hover,.home24 #quick-contact .vh-send:hover{color:white;background:#764931;border-color:#83553d}
 .home24 .av-text .av-actions {
   container: hero-actions / inline-size;
+  flex-wrap: nowrap;
 }
 .home24 .av-text .av-actions a.av-action {
   min-height: 56px;
@@ -52,13 +53,23 @@ body.home24{
 }
 @container hero-actions (max-width: 375px) {
   .home24 .av-text .av-actions a.av-action {
-    flex: none;
-    width: 100%;
+    flex: 3 1 0;
+    min-width: 0;
+    padding-inline: 4px;
+    gap: 4px;
+    font-size: clamp(12px, 4.35cqi, 14px);
+  }
+  .home24 .av-text .av-actions a.av-action i {
+    font-size: 1.15em;
   }
   .home24 .av-text .av-actions a.av-action.light {
-    width: 80%;
-    margin-inline: auto;
+    flex: 2 1 0;
+    padding-inline: 2px;
+    font-size: clamp(12px, 4cqi, 13px);
   }
+}
+@media (max-width: 360px) {
+  .home24 .av-hero .av-text .av-actions { margin-inline: -12px; gap: 5px; }
 }
 .home24 .av-hero{isolation:isolate;position:relative;display:flex;align-items:center;max-width:1800px;min-height:clamp(660px,55vw,992px);overflow:hidden;padding:122px 0 106px;
  background:radial-gradient(ellipse at 9% 2%,#fffdf3a6 8%,transparent 45%),linear-gradient(128deg,#cfad93,#f2e4d5 18%,#c79d7f 32%,#fff1e3 55%,#c79373)}
