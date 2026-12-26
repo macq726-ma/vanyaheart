@@ -62,13 +62,15 @@
   }
   function grantConsent(mode){
     const ads=tags.ads.split('/')[0];
+    // The opt-in covers ad measurement through GA4 imports as well as a direct Ads tag.
+    const adMeasurement = tags.ga || ads ? 'granted' : 'denied';
     if(mode==='update'){
       for(const id of [tags.ga,ads])if(id)window['ga-disable-'+id]=false;
     }
     gtag('consent',mode,{
       analytics_storage:tags.ga?'granted':'denied',
-      ad_storage:ads?'granted':'denied',
-      ad_user_data:ads?'granted':'denied',
+      ad_storage:adMeasurement,
+      ad_user_data:adMeasurement,
       ad_personalization:'denied'
     });
   }
@@ -200,7 +202,7 @@
     p{margin:0;font-size:13px}a,button{color:#4d3228}button{font:600 13px system-ui;cursor:pointer;border:1px solid #a58b79;border-radius:3px;padding:8px 16px;background:#fffdf9}button:hover{background:#eee0d1}
     div{display:flex;gap:8px}div button{flex:1}@media print{:host{display:none}}@media(max-width:760px){section{justify-content:space-between;padding:10px 5%}div{width:100%}p{font-size:12px}}
   </style><section role="region" aria-label="Measurement choices" hidden>
-  <p>Allow Google analytics and ad measurement linked to inquiries? Quotes work either way. <a href="/contact-privacy.html">Privacy</a></p>
+  <p>Allow Google Analytics and Google Ads to use cookies and click IDs to measure visits and inquiries? Quotes work either way. <a href="/contact-privacy.html">Privacy</a></p>
   <div><button id="no" type="button">Decline</button><button id="yes" type="button">Allow</button></div></section>`;
   const box=ui.querySelector('section');
   const prefs=document.createElement('button');prefs.type='button';prefs.textContent='Privacy choices';prefs.id='vh-prefs';
