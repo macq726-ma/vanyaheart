@@ -23,6 +23,43 @@ body.home24{
 .home24 .av-action i{font:normal 19px/1 Arial}.home24 .av-bar a.av-action{padding:12px 22px;font-size:14px}
 .home24 a.av-action.light{color:var(--ink);box-shadow:inset 0 1px 2px white,0 2px 12px #3b201318}
 .home24 a.av-action:hover,.home24 .pl-start a:hover,.home24 #quick-contact .vh-send:hover{color:white;background:#764931;border-color:#83553d}
+.home24 .av-text .av-actions {
+  container: hero-actions / inline-size;
+}
+.home24 .av-text .av-actions a.av-action {
+  min-height: 56px;
+  padding: 14px 24px;
+  font-size: 16px;
+  gap: 12px;
+}
+.home24 .av-text .av-actions a.av-action.light {
+  min-height: 46px;
+  padding: 10px 18px;
+  font-size: 14px;
+}
+@container hero-actions (max-width: 435px) {
+  .home24 .av-text .av-actions a.av-action {
+    min-height: 52px;
+    padding: 12px 14px;
+    font-size: 15px;
+    gap: 8px;
+  }
+  .home24 .av-text .av-actions a.av-action.light {
+    min-height: 44px;
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+}
+@container hero-actions (max-width: 375px) {
+  .home24 .av-text .av-actions a.av-action {
+    flex: none;
+    width: 100%;
+  }
+  .home24 .av-text .av-actions a.av-action.light {
+    width: 80%;
+    margin-inline: auto;
+  }
+}
 .home24 .av-hero{isolation:isolate;position:relative;display:flex;align-items:center;max-width:1800px;min-height:clamp(660px,55vw,992px);overflow:hidden;padding:122px 0 106px;
  background:radial-gradient(ellipse at 9% 2%,#fffdf3a6 8%,transparent 45%),linear-gradient(128deg,#cfad93,#f2e4d5 18%,#c79d7f 32%,#fff1e3 55%,#c79373)}
 .home24 .av-hero .av-photo{position:absolute;inset:0 0 0 37%;background:linear-gradient(118deg,#e6cbb5,#c7a687 50%,#a48369);z-index:-1;mask-image:linear-gradient(to right,transparent,#000 23%);-webkit-mask-image:linear-gradient(to right,transparent,#000 23%)}
@@ -53,8 +90,8 @@ body.home24{
  .home24 #facility .facility-grid a img,.home24 a.av-action,.home24 .av-pick{transition:transform .42s cubic-bezier(.17,.7,.24,1)}
  .home24 #facility .facility-grid a:hover img{transform:scale(1.045)}.home24 .av-action:hover,.home24 .av-pick:hover{transform:translateY(-3px)}
 }
-@media(max-width:1150px){.home24 .av-text{width:46%;margin-left:4%;padding:32px}.home24 .av-text .av-actions a.av-action{font-size:14px;padding:13px 16px;gap:10px}.home24 .av-actions{gap:10px}.home24 .av-hero{min-height:600px}.home24 .av-text h1{font-size:4.8vw}}
-@media(max-width:960px){.home24 .av-hero{padding-block:112px 90px}.home24 .av-hero .av-photo img{object-position:36% center}.home24 .av-text{padding:26px}.home24 .av-text .av-actions a.av-action{font-size:13px;padding:13px 12px}.home24 #facility .facility-grid a span{inset:auto 8px 8px;padding:12px 10px;gap:8px;font-size:17px}.home24 #facility .facility-grid span:before{padding-right:8px}}
+@media(max-width:1150px){.home24 .av-text{width:46%;margin-left:4%;padding:32px}.home24 .av-actions{gap:10px}.home24 .av-hero{min-height:600px}.home24 .av-text h1{font-size:4.8vw}}
+@media(max-width:960px){.home24 .av-hero{padding-block:112px 90px}.home24 .av-hero .av-photo img{object-position:36% center}.home24 .av-text{padding:26px}.home24 #facility .facility-grid a span{inset:auto 8px 8px;padding:12px 10px;gap:8px;font-size:17px}.home24 #facility .facility-grid span:before{padding-right:8px}}
 @media(max-width:760px){
  .home24 .av-top{top:10px;margin-bottom:-56px;width:94%}.home24 .av-bar{height:54px;gap:10px;padding:5px 10px 5px 17px}.home24 .av-logo{font-size:clamp(15px,4.2vw,21px);letter-spacing:.06em}
  .home24 .av-bar a.av-action{font-size:12px;padding:9px 14px;min-height:39px}.home24 .av-bar summary{font-size:13px}
@@ -63,10 +100,9 @@ body.home24{
  .home24 .av-hero .av-photo img{position:absolute;object-position:center 40%;height:100%;padding-top:54px;mask-image:linear-gradient(transparent 54px,black 80px);object-fit:cover}
  .home24 .av-text{width:92%;margin:0 auto;border-radius:28px;padding:clamp(20px,5vw,32px);background-color:#fff9f369;--veil:saturate(1.15) blur(16px)}
  .home24 .av-text h1{font-size:clamp(31px,9.4vw,56px);margin:14px 0;line-height:1.04}.home24 .av-text p{font-size:15px;margin:0}.home24 .av-text .av-actions{margin-top:20px;gap:8px}
- .home24 .av-text .av-actions a.av-action{flex:1 0 auto;min-height:45px;padding:11px 12px;font-size:13px;gap:7px}
  .home24 .av-band{display:flex;width:92%;margin:-2px auto 0;flex-direction:column;border-radius:23px;padding:4px 16px}.home24 .av-band a{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:17px;width:100%;padding:14px 0;border-right:0;border-bottom:1px solid #b488673d}.home24 .av-band a:last-child{border-bottom:0}.home24 .av-band a span{margin:0;text-align:right;font-size:12px}
  .home24 #facility .facility-grid{grid-template-columns:1fr;gap:18px}.home24 #facility .facility-grid a:nth-child(n){aspect-ratio:1.55;border-radius:23px}.home24 #facility .facility-grid a span{font-size:20px;inset:auto 10px 10px;gap:12px;padding:12px 16px;border-radius:15px}.home24 #facility .link{font-size:14px}.home24 #facility .heading{gap:6px}
  .home24 .pl-start{padding:22px;gap:18px}.home24 .av-pick{padding:7px}.home24 .av-caption{padding:15px 10px}.home24 .av-caption small{font-size:14px}
 }
-@media(max-width:360px){.home24 .av-bar{gap:4px;padding-left:12px}.home24 .av-logo{font-size:14px}.home24 .av-bar a.av-action{font-size:11px;padding:9px}.home24 .av-text .av-actions a.av-action{width:100%}.home24 .av-band a{font-size:16px}}
+@media(max-width:360px){.home24 .av-bar{gap:4px;padding-left:12px}.home24 .av-logo{font-size:14px}.home24 .av-bar a.av-action{font-size:11px;padding:9px}.home24 .av-band a{font-size:16px}}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.home24 .av-text,.home24 .av-top,.home24 #facility .facility-grid a span{background:#fff9f2ed}}
