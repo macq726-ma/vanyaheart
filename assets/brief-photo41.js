@@ -12,7 +12,7 @@
     '<div class="vh-brief-actions"><button class="vh-brief-download" type="button">Download specifications</button>' +
     '</div>';
   const button=form.querySelector('[type="submit"]');
-  const anchor=form.querySelector('#briefStatus') || button.closest('.actions') || button;
+  const anchor=form.querySelector('#briefStatus, [data-spec-download]') || button.closest('.actions') || button;
   anchor.before(box);
   function rows(){
     const out=['VANYA HEART / '+product,'Created: '+new Date().toISOString(),location.origin+location.pathname,''];

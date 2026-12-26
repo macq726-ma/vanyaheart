@@ -10,16 +10,27 @@
   const lastClick=new Map();
   const strip=(s)=>/^\/[a-z0-9.\/_-]{0,130}$/i.test(s)?s:'/';
   const page=strip(location.pathname);
+  const clickIds = ['gclid', 'gbraid', 'wbraid', 'msclkid'];
+  const googleLanding = new URL(location.origin + page);
   function entry(){
     const previous=read(key);
-    if(previous?.landing && Date.now()-previous.time<7200000)return [previous,false];
     const a={landing:page,time:Date.now()},params=new URLSearchParams(location.search);
     for(const k of ['utm_source','utm_medium','utm_campaign','utm_term','utm_content','utm_id','adgroup','device','network']){
       const v=(params.get(k)||'').trim();
       if(/^[\p{L}\p{N} ._~+():|/-]{1,100}$/u.test(v) && !(k==='utm_term'&&/(?:\d[ -]?){10,}/.test(v))) a[k]=v;
     }
-    for(const k of ['gclid','gbraid','wbraid','msclkid']){
-      const v=params.get(k)||'';if(/^[A-Za-z0-9._~-]{4,256}$/.test(v))a[k]=v;
+    // Only include validated Google click IDs on the actual entry page after opt-in.
+    for(const k of clickIds){
+      const value=params.get(k)||'';
+      if(!/^[A-Za-z0-9._~-]{4,256}$/.test(value)) continue;
+      a[k]=value;
+      if(k!=='msclkid') googleLanding.searchParams.set(k,value);
+    }
+    if(previous?.landing && a.time-previous.time<7200000){
+      const newClick=clickIds.some(k=>a[k] && a[k]!==previous[k]);
+      const newCampaign=a.utm_medium==='cpc' && ['utm_source','utm_campaign','utm_id']
+        .some(k=>a[k] && a[k]!==previous[k]);
+      if(!newClick && !newCampaign) return [previous,false];
     }
     try{const host=new URL(document.referrer).hostname;if(!/(^|\.)vanyaheart\.com$/.test(host))a.referrer=host;}catch{}
     write(key,a);return [a,true];
@@ -28,7 +39,7 @@
   function counter(event){
     if(!active)return;
     const attribution={consent:true,landing:record.landing,referrer:record.referrer,utm_source:record.utm_source,utm_medium:record.utm_medium,utm_campaign:record.utm_campaign,utm_id:record.utm_id};
-    for(const k of ['gclid','gbraid','wbraid','msclkid'])if(record[k])attribution[k]='present';
+    for(const k of clickIds)if(record[k])attribution[k]='present';
     fetch(base+'event',{method:'POST',body:JSON.stringify({event,attribution}),headers:{'Content-Type':'application/json'},keepalive:true,credentials:'omit',referrerPolicy:'origin'}).catch(()=>{});
   }
   function gtag(){window.dataLayer.push(arguments);}
@@ -97,7 +108,7 @@
     // Only called after opt-in. Initialize once with the allowed destinations.
     grantConsent('default');
     gtag('js',new Date());
-    const settings={allow_ad_personalization_signals:false,allow_enhanced_conversions:false,page_location:location.origin+page,page_referrer:record.referrer?'https://'+record.referrer+'/':''};
+    const settings={allow_ad_personalization_signals:false,allow_enhanced_conversions:false,page_location:googleLanding.href,page_referrer:record.referrer?'https://'+record.referrer+'/':''};
     if(tags.ga){
       for(const k of ['source','medium','term','content','id','campaign'])if(record['utm_'+k])settings['campaign_'+(k==='campaign'?'name':k)]=record['utm_'+k];
       // Static pages: config sends the single page_view, never send a second event.
