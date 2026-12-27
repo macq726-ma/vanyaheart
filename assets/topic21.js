@@ -31,7 +31,7 @@
   const pair=review==='pair' && has(pairs,slug);
   const study=review==='shade' && slug==='foundation' ? 'Shade matching · reference and dry-down samples' : review==='wand' && slug==='lipgloss' ? 'Lip applicator samples · narrow vs paddle tip' : '';
   const terms=review==='terms' && (slug==='foundation'||slug==='lipgloss');
-  const topic=terms ? topics[slug]+' · Written sample terms' : site ? 'Supplier check: proposed site and documents' : topics[slug]+(pair?' · '+pairs[slug]+' · A/B sample costs and freight':study?' · '+study:'');
+  const topic=terms ? topics[slug]+' · Written sample terms' : site ? 'Factory address and document check' : topics[slug]+(pair?' · '+pairs[slug]+' · A/B sample costs and freight':study?' · '+study:'');
   const card=document.querySelector('[data-quick]'),line=document.getElementById('sample-topic');
   if (!card || !line)return;
   const wa=card.querySelector('a.direct'),mail=document.querySelector('main a[href^="mailto:"]');
@@ -155,13 +155,13 @@
     }
   }
   if(!site&&!pair&&!study&&!terms&&has(menu,slug))for(const [name,value] of Object.entries(Tint21.describe(Tint21.read(slug,'brief',params))))picks.push(name+': '+value);
-  const selected=terms?'Please confirm the sample fee, included revisions, courier charges, bulk-order credit and dispatch estimate. Are coded swatches and proposed site documents available?':picks.length?'Sample preferences: '+picks.join(' · '):'';
+  const selected=terms?'Please confirm the sample fee, included revisions, courier charges, bulk-order credit and dispatch estimate. Are coded swatches and factory documents available?':picks.length?'Sample preferences: '+picks.join(' · '):'';
   const subject=topic+(terms||site||pair||study?'':' · Samples & MOQ');
   card.dataset.product=topic;
   card.dataset.brief=selected;
   line.textContent=subject;
   if(selected){const extra=document.createElement('small');extra.textContent=selected;line.appendChild(extra);}
   line.hidden=false;
-  const request=terms?topic+'. '+selected:site?'Please help me check the proposed production site and which documents are available for my project.':pair||study?'Please quote '+topic+'. Separate samples, revisions and freight, and confirm timing.':'Could you share sample options and minimum order quantities for '+topic+'?'+(selected?' '+selected:'');
+  const request=terms?topic+'. '+selected:site?'Please confirm your factory address and which documents apply to my project.':pair||study?'Please quote '+topic+'. Separate samples, revisions and freight, and confirm timing.':'Could you share sample options and minimum order quantities for '+topic+'?'+(selected?' '+selected:'');
   setContactLinks(subject,request);
 })();

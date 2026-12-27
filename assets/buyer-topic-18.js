@@ -29,7 +29,7 @@
   if (!site && !has(topics,slug))return;
   const pair=review==='pair' && has(pairs,slug);
   const study=review==='shade' && slug==='foundation' ? 'Shade matching · reference and dry-down samples' : review==='wand' && slug==='lipgloss' ? 'Wand samples · narrow vs paddle tip' : '';
-  const topic=site ? 'Supplier check: proposed site and documents' : topics[slug]+(pair?' · '+pairs[slug]+' · A/B sample costs and freight':study?' · '+study:'');
+  const topic=site ? 'Factory address and document check' : topics[slug]+(pair?' · '+pairs[slug]+' · A/B sample costs and freight':study?' · '+study:'');
   const card=document.querySelector('[data-quick]'),line=document.getElementById('sample-topic');
   if (!card || !line)return;
   const menu={
@@ -124,7 +124,7 @@
   if(selected){const extra=document.createElement('small');extra.textContent=selected;line.appendChild(extra);}
   line.hidden=false;
   const wa=card.querySelector('a.direct'),mail=document.querySelector('main a[href^="mailto:"]');
-  const request=site?'Please help me check the proposed production site and which documents are available for my project.':pair||study?'Please quote '+topic+'. Separate samples, revisions and freight, and confirm timing.':'Could you share sample options and minimum order quantities for '+topic+'?'+(selected?' '+selected:'');
+  const request=site?'Please confirm your factory address and which documents apply to my project.':pair||study?'Please quote '+topic+'. Separate samples, revisions and freight, and confirm timing.':'Could you share sample options and minimum order quantities for '+topic+'?'+(selected?' '+selected:'');
   if(wa)wa.href=wa.href.split('?')[0]+'?text='+encodeURIComponent('Hello Vanya Heart. '+request);
   if(mail)mail.href=mail.href.split('?')[0]+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(request);
 })();

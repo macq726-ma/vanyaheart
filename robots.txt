@@ -26,3 +26,4 @@ User-agent: Bingbot
 Allow: /
 
 Sitemap: https://vanyaheart.com/sitemap.xml
+Sitemap: https://vanyaheart.com/blog/geo-guides/sitemap.xml

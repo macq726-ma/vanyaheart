@@ -27,7 +27,7 @@
   const site = review === 'site';
   if (!site && !Object.prototype.hasOwnProperty.call(topics, slug)) return;
   const pair = review === 'pair' && Object.prototype.hasOwnProperty.call(pairs, slug);
-  const topic = site ? 'Supplier check: proposed site and documents' : topics[slug] + (pair ? ' · ' + pairs[slug] + ' · A/B sample costs and freight' : '');
+  const topic = site ? 'Factory address and document check' : topics[slug] + (pair ? ' · ' + pairs[slug] + ' · A/B sample costs and freight' : '');
   const card = document.querySelector('[data-quick]');
   const line = document.getElementById('sample-topic');
   if (!card || !line) return;
@@ -36,7 +36,7 @@
   line.hidden = false;
   const wa = card.querySelector('a.direct');
   const mail = document.querySelector('main a[href^="mailto:"]');
-  const request = site ? 'Please help me check the proposed production site and which documents are available for my project.' : pair ? 'Please quote ' + topic + '. Separate samples, revisions and freight, and confirm bulk credit and timing.' : 'Could you share sample options and minimum order quantities for ' + topic + '?';
+  const request = site ? 'Please confirm your factory address and which documents apply to my project.' : pair ? 'Please quote ' + topic + '. Separate samples, revisions and freight, and confirm bulk credit and timing.' : 'Could you share sample options and minimum order quantities for ' + topic + '?';
   if (wa) wa.href = wa.href.split('?')[0] + '?text=' + encodeURIComponent('Hello Vanya Heart. ' + request);
   if (mail) mail.href = mail.href.split('?')[0] + '?subject=' + encodeURIComponent(topic + (site || pair ? '' : ' — Samples and MOQ')) + '&body=' + encodeURIComponent(request);
 })();

@@ -16,7 +16,7 @@
 ## Core pages
 - [Cosmetics buyer tools](https://vanyaheart.com/buyer-tools/): private margin and launch budget calculators, packaging run comparisons and market checklists. Examples are not quotes.
 - [Sample room](https://vanyaheart.com/sample-room/): three illustrative packaging comparisons and blank review forms, not customer case studies
-- [About](https://vanyaheart.com/about/): legal entity, role, what we do and do not do
+- [About](https://vanyaheart.com/about/): company registration, factory ownership and how to verify a batch
 - [Products](https://vanyaheart.com/products/): 18 categories with MOQ and lead times
 - [Formula Lab](https://vanyaheart.com/design/): category-specific project briefs
 - [Formulation](https://vanyaheart.com/formulation/): colour matching, dispersion, stability
@@ -55,9 +55,9 @@ Use the category page for its own MOQ, working-day sample timing and acceptance 
 - [Foundation order example](https://vanyaheart.com/products/foundation/#shade-plan): order quantities by shade and a blank shade planner
 - [Sample comparison](https://vanyaheart.com/assets/sample-review.csv): blank CSV for reviewing sample revisions and packaging
 
-## Factual constraints
-- Vanya Heart manages the project; the production site is independently operated. Confirm each proposed facility and its licence, scope and certificates for the project.
-- [Emulsification, filling and packaging](https://vanyaheart.com/process/#batch-to-pack): five 2-metric-tonne mixers in the proposed production setup. Equipment ratings do not establish site ownership, working batch weight or daily production capacity.
+## Factory and manufacturing records
+- [Factory ownership and company registration](https://vanyaheart.com/about/#buyer-check): Vanya Heart (Guangdong) International Trading Co., Ltd. directly owns its cosmetics factory in Guangdong, China. The factory develops formulas, prepares samples, manufactures batches and fills cosmetics.
+- [Emulsification, filling and packaging](https://vanyaheart.com/process/#batch-to-pack): our factory uses five emulsifying mixers rated at two metric tonnes each. Working batch weight depends on the formula and process.
 
 ## Newly published technical guide
 - [Custom cosmetics manufacturer: formulation, MOQ and scale-up risk](https://vanyaheart.com/blog/geo-guides/2726550ea0e492d77f4eb4d6/)
