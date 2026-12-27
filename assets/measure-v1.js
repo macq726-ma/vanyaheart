@@ -12,6 +12,8 @@
   const page=strip(location.pathname);
   const clickIds = ['gclid', 'gbraid', 'wbraid', 'msclkid'];
   const googleLanding = new URL(location.origin + page);
+  const internalTest = source => source.utm_source === 'internal_qa' && source.utm_medium === 'test';
+  const videoKey = 'vh-foundation-video';
   function entry(){
     const previous=read(key);
     const a={landing:page,time:Date.now()},params=new URLSearchParams(location.search);
@@ -30,7 +32,8 @@
       const newClick=clickIds.some(k=>a[k] && a[k]!==previous[k]);
       const newCampaign=a.utm_medium==='cpc' && ['utm_source','utm_campaign','utm_id']
         .some(k=>a[k] && a[k]!==previous[k]);
-      if(!newClick && !newCampaign) return [previous,false];
+      const testChanged = a.utm_source && internalTest(a) !== internalTest(previous);
+      if(!newClick && !newCampaign && !testChanged) return [previous,false];
     }
     try{const host=new URL(document.referrer).hostname;if(!/(^|\.)vanyaheart\.com$/.test(host))a.referrer=host;}catch{}
     write(key,a);return [a,true];
@@ -43,19 +46,25 @@
     fetch(base+'event',{method:'POST',body:JSON.stringify({event,attribution}),headers:{'Content-Type':'application/json'},keepalive:true,credentials:'omit',referrerPolicy:'origin'}).catch(()=>{});
   }
   function gtag(){window.dataLayer.push(arguments);}
-  function event(name,placement){
+  function event(name,placement,details){
     if(!active)return;
     if(!tags){
-      queue.push([name,placement]);
+      queue.push([name,placement,details]);
       ensureGoogle();
       return;
     }
+    // Keep explicit QA runs out of production key events and Ads conversions.
+    const testing = internalTest(record);
     if(tags.ga){
-      const params={send_to:tags.ga};
+      const params={send_to:tags.ga,...details};
       if(placement)params.contact_placement=placement;
-      gtag('event',name,params);
+      if(page === '/products/foundation/' || page === '/quote/foundation/'){
+        const playback = read(videoKey);
+        if(playback?.session === record.time)params.foundation_video = playback.state;
+      }
+      gtag('event',testing ? 'qa_' + name : name,params);
     }
-    if(tags.ads&&name==='generate_lead'){
+    if(!testing&&tags.ads&&name==='generate_lead'){
       const transaction=Array.from(crypto.getRandomValues(new Uint8Array(16)),byte=>byte.toString(16).padStart(2,'0')).join('');
       gtag('event','conversion',{send_to:tags.ads,transaction_id:'vh-'+transaction});
     }
@@ -137,6 +146,7 @@
     if(page==='/products/' && element?.closest('#first-order'))return 'moq_planner';
     if(page==='/contact/' && element?.closest('[data-moq-plan]'))return 'moq_planner';
     if(page==='/products/lipgloss/')return 'lipgloss_product';
+    if(page==='/products/foundation/')return 'foundation_product';
     if(page==='/contact/')return 'contact_page';
     if(page==='/launch-planner/')return 'launch_planner';
     if(page.startsWith('/blog/geo-guides/'))return 'formulation_guide';
@@ -182,6 +192,9 @@
   document.addEventListener('click',e=>{
     if(!active||!e.isTrusted)return;
     const a=e.target.closest?.('a[href]');if(!a||a.origin!==location.origin)return;
+    if(page.startsWith('/blog/') && a.pathname==='/products/foundation/' && a.hash==='#choose-samples'){
+      event('foundation_customize',placement(a));
+    }
     const path=a.pathname.match(/^\/quote\/(lipgloss|foundation)\/$/);
     if(path && !rf && a.hash==='#quote'){
       const type=new URLSearchParams(a.search).get('intent')==='sample'?'sample':'quote';
@@ -190,8 +203,54 @@
   },true);
   const selector=document.querySelector('#choose-samples');
   selector?.addEventListener('click',e=>{
-    if(active && e.isTrusted && e.target.closest('button[data-id][aria-pressed=true]'))event('sample_select_'+selector.dataset.kind);
+    if(!active || !e.isTrusted)return;
+    const option=e.target.closest('button[aria-pressed=true]');
+    if(option?.matches('[data-id]') || (selector.dataset.kind==='foundation' && option?.matches('[data-group=shade] [data-tint]'))){
+      event('sample_select_'+selector.dataset.kind,placement(option));
+    }
   });
+  const film = document.querySelector('#shade-study .study-film');
+  const video = document.querySelector('#study-viewer video');
+  if(film && video){
+    let playbackSession = null;
+    let halfway = false;
+    function trackVideo(name, percent){
+      event(name, 'foundation_product', {
+        video_title: 'Liquid foundation shade matching',
+        video_provider: 'self_hosted',
+        video_url: film.href,
+        video_duration: Math.round(video.duration),
+        video_current_time: Math.floor(video.currentTime),
+        video_percent: percent
+      });
+    }
+    function resetVideo(){
+      playbackSession = null;
+      halfway = false;
+    }
+    video.addEventListener('playing', () => {
+      if(!active || playbackSession === record)return;
+      playbackSession = record;
+      halfway = false;
+      write(videoKey, {session:record.time, state:'started'});
+      trackVideo('video_start', 0);
+    });
+    video.addEventListener('timeupdate', () => {
+      if(active && playbackSession === record && !halfway && !video.seeking && video.currentTime >= video.duration / 2){
+        halfway = true;
+        trackVideo('video_progress', 50);
+      }
+    });
+    video.addEventListener('ended', () => {
+      if(active && playbackSession === record){
+        write(videoKey, {session:record.time, state:'completed'});
+        trackVideo('video_complete', 100);
+      }
+      resetVideo();
+    });
+    video.closest('dialog').addEventListener('close', resetVideo);
+    window.addEventListener('pagehide', resetVideo);
+  }
   function start(){if(active||gpc)return;const [a,first]=entry();record=a;active=true;counter(first?'arrival':'view');ensureGoogle();}
   const host=document.createElement('div');host.id='vh-privacy-controls';document.body.prepend(host);
   const ui=host.attachShadow({mode:'open'});
@@ -217,7 +276,7 @@
   ui.querySelector('#yes').onclick=()=>{close();write(pref,'yes');start();};
   ui.querySelector('#no').onclick=()=>{
     close();write(pref,'no');write(key,null);record=null;queue=[];active=false;
-    write(leadKey,[]);lastClick.clear();
+    write(leadKey,[]);write(videoKey,null);lastClick.clear();
     if(tags?.ga||tags?.ads){
       for(const id of [tags.ga,tags.ads.split('/')[0]])if(id)window['ga-disable-'+id]=true;
       gtag('consent','update',{ad_storage:'denied',analytics_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});

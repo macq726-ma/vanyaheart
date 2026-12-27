@@ -1,0 +1,45 @@
+:is(#formula-studio .shade-actions, .foundation-actions) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block: 16px;
+}
+
+:is(#formula-studio .shade-actions, .foundation-actions) a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  flex: 1 1 auto;
+  min-height: 44px;
+  padding: 10px 15px;
+  border: 1px solid #75503e;
+  border-radius: 24px;
+  font: 600 clamp(13px, 1.1vw, 15px)/1.35 var(--p-sans, sans-serif);
+  text-align: center;
+  text-decoration: none;
+  color: #593728;
+}
+
+:is(#formula-studio .shade-actions, .foundation-actions) a:first-child {
+  background: #542f21;
+  color: #fffaf4;
+}
+
+:is(#formula-studio .shade-actions, .foundation-actions) a:is(:hover, :focus-visible) {
+  background: #754935;
+  color: white;
+}
+
+.foundation-actions {
+  max-width: 450px;
+}
+
+#formula-studio .shade-actions a {
+  flex: 1 0 6.5rem;
+  padding-inline: 6px;
+}
+
+#formula-studio .shade-actions a:first-child {
+  flex: 1.45 0 8.5rem;
+}
