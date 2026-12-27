@@ -1,0 +1,253 @@
+/* Liquid foundation buying guides and product page */
+html:has(body.foundation #pack-studio:target) {
+  scroll-behavior: auto;
+}
+
+#pack-studio .pl-heading a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+html body .order-paper article > .foundation-actions a,
+html body .pump-intro .foundation-actions a {
+  color: #593728;
+  text-decoration: none;
+  line-height: 1.35;
+  font-weight: 600;
+}
+
+html body :is(.order-paper article, .pump-intro) .foundation-actions a:first-child {
+  color: #fffaf4;
+}
+
+html body :is(.order-paper article, .pump-intro) .foundation-actions a:is(:hover, :focus-visible) {
+  color: white;
+  background: #754935;
+}
+
+html body.guide26 main.pump-guide {
+  max-width: 64rem;
+  padding: clamp(18px, 4vw, 56px);
+}
+
+.pump-guide article > :is(p, h2) {
+  max-width: 72ch;
+}
+
+html body.guide26 .pump-guide h2 {
+  font-size: clamp(25px, 3vw, 36px) !important;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.pump-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(20px, 3vw, 42px);
+}
+
+.pump-intro img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 18px;
+}
+
+html body .pump-intro h1 {
+  margin: 0 0 16px;
+  font-size: clamp(34px, 3.7vw, 52px) !important;
+  line-height: 1.09 !important;
+  text-wrap: balance;
+}
+
+html body .pump-guide .pump-byline {
+  font-size: 14px;
+  color: #75503e;
+  margin: 0 0 12px;
+}
+
+.pump-guide table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.pump-guide :is(th, td) {
+  padding: 14px;
+  border-bottom: 1px solid #e5d6c8;
+  vertical-align: top;
+}
+
+.pump-guide thead {
+  background: #f8eee4;
+}
+
+.pump-guide #buyer-request {
+  padding: clamp(16px, 3vw, 32px);
+  margin-top: 28px;
+  scroll-margin-top: 95px;
+  border-radius: 18px;
+  background: #f7eee6;
+}
+
+.pump-guide #buyer-request h2 {
+  margin: 0 0 20px;
+}
+
+.pump-guide form {
+  display: grid;
+  gap: 14px 18px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+html body.guide26 .pump-guide form > :is(label, p) {
+  font-size: 15px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.pump-guide form > :is(.full-width, .receipt, p, button) {
+  grid-column: 1 / -1;
+}
+
+.pump-guide form :is(input:not([type=checkbox]), textarea) {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 46px;
+  margin-top: 4px;
+  padding: 10px 12px;
+  font: 400 16px/1.45 var(--p-sans, sans-serif);
+  color: #3d291f;
+  background: white;
+  border: 1px solid #bfaa9b;
+  border-radius: 9px;
+}
+
+.pump-guide textarea {
+  resize: vertical;
+}
+
+.pump-guide form .receipt {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 10px;
+}
+
+.pump-guide .receipt input {
+  flex: 0 0 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: #542f21;
+}
+
+.pump-guide form button {
+  color: white;
+  background: #542f21;
+  border: none;
+  border-radius: 26px;
+  font: 600 16px/1.4 var(--p-sans, sans-serif);
+  padding: 14px;
+  cursor: pointer;
+}
+
+.pump-guide form button:disabled {
+  opacity: .62;
+  cursor: default;
+}
+
+.pump-guide [role=status]:empty {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  html body.vh-catalog.foundation .av-hero .av-text .av-actions,
+  html body .pump-intro .foundation-actions,
+  html body .order-paper .foundation-actions {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    align-items: stretch;
+    gap: 8px !important;
+    margin-block: 14px !important;
+  }
+
+  html body.vh-catalog.foundation .av-hero .av-text .av-actions a,
+  html body :is(.pump-intro, .order-paper) .foundation-actions a {
+    box-sizing: border-box;
+    min-width: 0 !important;
+    min-height: 46px;
+    width: 100% !important;
+    font-size: clamp(12px, 3.4vw, 15px) !important;
+    line-height: 1.3 !important;
+    padding: 10px 5px !important;
+    white-space: normal;
+    text-align: center;
+  }
+
+  html body.vh-catalog.foundation .av-text .av-actions .av-action:first-child {
+    font-size: clamp(13px, 3.7vw, 16px) !important;
+  }
+
+  .pump-intro {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .pump-intro img {
+    width: min(100%, 340px);
+  }
+
+  html body .pump-intro h1 {
+    font-size: clamp(27px, 7.9vw, 38px) !important;
+  }
+
+  .pump-guide form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pump-guide :is(table, tbody, tr, th, td) {
+    display: block;
+  }
+
+  .pump-guide thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .pump-guide tbody tr {
+    border-top: 1px solid #dcc7b6;
+    padding: 12px 0;
+  }
+
+  .pump-guide tbody :is(th, td) {
+    padding: 3px 0;
+    border: 0;
+  }
+
+  .pump-guide tbody td::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #744b35;
+  }
+}
+
+@media (max-width: 359px) {
+  html body :is(.pump-intro, .order-paper) .foundation-actions {
+    grid-template-columns: 1.25fr 1fr;
+  }
+
+  .av-hero .av-actions .shade-label {
+    display: none;
+  }
+}
