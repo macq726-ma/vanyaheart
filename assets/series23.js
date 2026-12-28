@@ -27,9 +27,10 @@
   form.addEventListener('change',e=>{if(e.target.matches('[data-part23]'))q('.ser-review').textContent=product+'\n'+reviewed23()});
   function guidance(){
     const count=parseInt(value('qty').replace(/,/g,''),10),pack=value('pack');
+    if(slug==='foundation-stick'){
+      return count||pack ? 'Please confirm the minimum per shade and the minimums for tubes and printing separately.' : '';
+    }
     const min=startingUnits; let extra='';
-
-
     if(slug==='eyeshadow'){
       const per=parseInt(value('shade'),10);
       if(!per)extra='Confirm the number of eyeshadow pans separately. ';
@@ -53,11 +54,12 @@
     const choice=picks[main]||get(main,1),{photo:file,box:shape}=choice.dataset;
     const tint=Number(picks.carton?.dataset.num||1),color=['gold','ivory','black'][tint-1];
     const bare=value('print')==='Unbranded';
-    photo.hidden=!file;q('.ser-focus p').hidden=!!file;
-    if(file){photo.src=`/assets/series/${file}.webp`;photo.alt=`${product} · ${choice.dataset.value} — AI concept`;}
+    const preview=file ? `/assets/series/${file}.webp` : choice.querySelector('img')?.src;
+    photo.hidden=!preview;q('.ser-focus p').hidden=!!preview;
+    if(preview){photo.src=preview;photo.alt=`${product} · ${choice.dataset.value} — AI concept`;}
     box.hidden=!color;q('.ser-name').hidden=!color||bare;box.querySelector('span').hidden=bare;
     if(color){box.dataset.shape=shape;box.dataset.tint=color;box.querySelector('img').src=`/assets/series/${shape}-${color}.webp`;box.querySelector('img').alt=`${color} box design concept`;}
-    q('.ser-cap').textContent=`${file?choice.dataset.value:'Your packaging reference'}${color?' / '+get('carton',tint).dataset.value+' outer box':''}. Only selected options appear in your quote request. Colours and finishes are illustrative.`;
+    q('.ser-cap').textContent=`${preview?choice.dataset.value:'Your packaging reference'}${color?' / '+get('carton',tint).dataset.value+' outer box':''}. Only selected options appear in your quote request. Colours and finishes are illustrative.`;
     impression();
   }
   function refresh(){
