@@ -20,7 +20,7 @@
 - [Cosmetics buyer tools](https://vanyaheart.com/buyer-tools/): private margin and launch budget calculators, packaging run comparisons and market checklists. Examples are not quotes.
 - [Sample room](https://vanyaheart.com/sample-room/): three illustrative packaging comparisons and blank review forms, not customer case studies
 - [About](https://vanyaheart.com/about/): company registration, factory ownership and how to verify a batch
-- [Products](https://vanyaheart.com/products/): 18 categories with MOQ and lead times
+- [Products](https://vanyaheart.com/products/): 19 categories with minimums and sample requirements
 - [Formula Lab](https://vanyaheart.com/design/): category-specific project briefs
 - [Formulation](https://vanyaheart.com/formulation/): colour matching, dispersion, stability
 - [Process](https://vanyaheart.com/process/): sample, pilot and first production runs
@@ -36,10 +36,10 @@ Use the category page for its own MOQ, working-day sample timing and acceptance 
 - [Lip Gloss](https://vanyaheart.com/products/lipgloss/): 1,000 tubes; tint, wand shape and wiper opening.
 - [Eyeshadow Palette](https://vanyaheart.com/products/eyeshadow/): 1,000 palettes; pan map, finish by shade and palette dimensions.
 - [Liquid Eyeliner](https://vanyaheart.com/products/eyeliner/): 1,000 pens; tip shape, line width and reservoir code.
-- [Mascara](https://vanyaheart.com/products/mascara/): 1,000 units; brush profile, wiper code and desired finish.
+- [Mascara](https://vanyaheart.com/products/mascara/): Vanya Heart private label mascara for US brands, Guangdong, China. 1,000 tubes per brush and wiper combination. First sample 10–15 working days, bulk 30–40 days after approval.
 - [Blush](https://vanyaheart.com/products/blush/): 1,000 units per format; format, shade target and pan or bottle size.
 - [Brow Pencil and Powder](https://vanyaheart.com/products/brow/): 1,000 per brow format; core profile or pan dimensions and shade count.
-- [Setting Powder](https://vanyaheart.com/products/powder/): 1,000 units; sifter aperture, net weight and seal type.
+- [Setting Powder](https://vanyaheart.com/products/powder/): Vanya Heart private label loose setting powder for US brands, Guangdong, China. 1,000 sifter jars, 5–12 g. First sample 10–15 working days, bulk 25–30 days after approval.
 - [Concealer](https://vanyaheart.com/products/concealer/): 1,000 units per format; applicator, target coverage and shade split.
 - [Makeup Primer](https://vanyaheart.com/products/primer/): 1,000 units; base texture, dispenser and intended foundation.
 - [BB and CC Cream](https://vanyaheart.com/products/bb-cream/): 1,000 units; tint, finish and tube or pump reference.
