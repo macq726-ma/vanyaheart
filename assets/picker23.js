@@ -48,7 +48,7 @@
   function imprint(){
     const label=studio.querySelector('.pl-frame span');
     label.textContent=brand.value.trim();
-    label.style.fontSize=Math.min(4.6,38/Math.max(1,label.textContent.length))+'cqw';
+    label.style.fontSize=Math.min(4.6,(lip ? 38 : 29)/Math.max(1,label.textContent.length))+'cqw';
     if(!form?.hidden)reset.hidden=!lab.lines().length&&!brand.value && ![...cards].some(pressed) && ![spec,pack,...extra].some(el=>el.value);
   }
   function draw(parts,sync){
@@ -58,7 +58,8 @@
     const frame=studio.querySelector('.pl-frame'),image=frame.querySelector('img');
     const title=lip?'Lip gloss':'Liquid foundation';
     if(!custom){
-      const file=`/assets/concepts/${root.dataset.kind}-${shape}-${color}.webp?v=solo28`;
+      const version = lip ? 'solo28' : 'glass28';
+      const file=`/assets/concepts/${root.dataset.kind}-${shape}-${color}.webp?v=${version}`;
       if(image.getAttribute('src')!==file)image.setAttribute('src',file);
       image.alt=`${title}: ${pack.options[Number(shape)].text}, ${tone.options[Number(color)].text} finish — AI packaging concept`;
       frame.dataset.color=color;frame.dataset.shape=shape;
