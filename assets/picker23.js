@@ -47,8 +47,8 @@
   let share='',memo='';
   function imprint(){
     const label=studio.querySelector('.pl-frame span');
-    label.textContent=brand.value.trim()||'YOUR BRAND';
-    label.style.fontSize=Math.min(5.4,62/label.textContent.length)+'cqw';
+    label.textContent=brand.value.trim();
+    label.style.fontSize=Math.min(4.6,38/Math.max(1,label.textContent.length))+'cqw';
     if(!form?.hidden)reset.hidden=!lab.lines().length&&!brand.value && ![...cards].some(pressed) && ![spec,pack,...extra].some(el=>el.value);
   }
   function draw(parts,sync){
@@ -58,9 +58,9 @@
     const frame=studio.querySelector('.pl-frame'),image=frame.querySelector('img');
     const title=lip?'Lip gloss':'Liquid foundation';
     if(!custom){
-      const file=`/assets/concepts/${root.dataset.kind}-${shape}-${color}.webp`;
+      const file=`/assets/concepts/${root.dataset.kind}-${shape}-${color}.webp?v=solo28`;
       if(image.getAttribute('src')!==file)image.setAttribute('src',file);
-      image.alt=`${title}: ${pack.options[Number(shape)].text}, ${tone.options[Number(color)].text} carton — AI packaging concept`;
+      image.alt=`${title}: ${pack.options[Number(shape)].text}, ${tone.options[Number(color)].text} finish — AI packaging concept`;
       frame.dataset.color=color;frame.dataset.shape=shape;
     }
     frame.querySelector('span').hidden=bare;
@@ -73,7 +73,7 @@
     }
     const hint=custom?'Your own packaging: include a component drawing or dimensions in your request.':
       (!pack.value||!tone.value)?'Unselected options are shown for preview only.':'';
-    studio.querySelector('.pl-read').textContent=[parts.length?'Selected: '+parts.join(' · '):'Choose a format or color to add it to your request.',hint,bare?'Unbranded: carton text is off.':''].filter(Boolean).join(' ');
+    studio.querySelector('.pl-read').textContent=[parts.length?'Selected: '+parts.join(' · '):'Choose a format or color to add it to your request.',hint,bare?'Unbranded product.':''].filter(Boolean).join(' ');
     studio.querySelector('.pl-url').hidden=true;
     studio.querySelector('.pl-msg').textContent='';
     const clean=new URL(`/products/${root.dataset.kind}/`,location.origin);clean.hash='pack-studio';share=sync(clean);

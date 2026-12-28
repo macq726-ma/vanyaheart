@@ -2,6 +2,7 @@
   'use strict';
   const topics = {
     "foundation": "Liquid Foundation",
+    "foundation-stick": "Foundation Stick",
     "lipstick": "Lipstick",
     "lipgloss": "Lip Gloss",
     "cushion": "Cushion Foundation",
@@ -147,7 +148,7 @@
   if(!site && !pair && !study && has(menu,slug)){
     const options=menu[slug], refs=(params.get('refs')||'').split('.');
     for(const [code,name] of Object.entries(options.refs))if(refs.includes(code))picks.push(code+' '+name);
-    const names={spec:slug==='foundation'?'Makeup coverage':'Fill volume',pack:'Packaging',base:slug==='foundation'?'Undertone':'Texture',tone:'Carton',print:'Decoration'};
+    const names={spec:slug==='foundation'?'Makeup coverage':'Fill volume',pack:'Packaging',base:slug==='foundation'?'Undertone':'Texture',tone:'Hardware finish',print:'Decoration'};
     for(const k of ['spec','pack','base','tone','print']){
       const val=params.get(k);
       if(k==='tone' && params.get('pack')==='3')continue;

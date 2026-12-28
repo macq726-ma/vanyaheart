@@ -11,8 +11,8 @@ const UI = {
     navProducts: 'Products', navLab: 'Formula Lab', navProcess: 'Process', navContact: 'Contact',
     heroKicker: 'OEM · ODM · PRIVATE LABEL',
     heroTitle: 'Custom formulations for<br><em>your beauty brand.</em>',
-    heroSub: 'Choose from 18 makeup and skincare categories. Select the texture, finish, desired benefits, shades and packaging. We confirm sample costs, shipping and lead times in writing.',
-    heroMeta1: '18 categories', heroMeta2: 'MOQ from 1,000', heroMeta3: 'Timing by product',
+    heroSub: 'Choose from 19 makeup and skincare categories. Select the texture, finish, desired benefits, shades and packaging. We confirm sample costs, shipping and lead times in writing.',
+    heroMeta1: '19 categories', heroMeta2: 'MOQ from 1,000', heroMeta3: 'Timing by product',
     railTitle: 'Categories', groupBase: 'Base', groupColor: 'Colour', groupSkin: 'Skincare',
     steps: 'steps', step: 'Step',
     single: 'Choose one', multi: 'Choose any', shade: 'Choose several · screen preview only',
@@ -42,8 +42,8 @@ const UI = {
     navProducts: '产品', navLab: '配方工坊', navProcess: '流程', navContact: '联系',
     heroKicker: 'OEM · ODM · 贴牌定制',
     heroTitle: '每一件化妆品，<br><em>都在这里调配。</em>',
-    heroSub: '十八大品类，质地、妆效、功效、色号与包装逐项可选——打样费、运费和周期按需求书面确认。',
-    heroMeta1: '18 个品类', heroMeta2: '1000 支起订', heroMeta3: '按品类确认样期',
+    heroSub: '十九大品类，质地、妆效、功效、色号与包装逐项可选——打样费、运费和周期按需求书面确认。',
+    heroMeta1: '19 个品类', heroMeta2: '1000 支起订', heroMeta3: '按品类确认样期',
     railTitle: '品类', groupBase: '底妆', groupColor: '色彩', groupSkin: '护肤',
     steps: '步', step: '第',
     single: '单选', multi: '多选', shade: '可多选 · 以实样为准',
@@ -145,6 +145,34 @@ const packStep = (opts, label) => ({ id: 'pack', type: 'single', name: label || 
 /* ---------- catalog ---------- */
 const CATS = [
   /* ============ BASE ============ */
+  {
+    id: 'foundation-stick', group: 'base', mono: 'FS',
+    name: S('Foundation Stick', '粉底棒'), blurb: S('Twist-up cream · Custom glide and coverage', '旋转膏体 · 定制延展与遮盖力'),
+    sample: null, moq: null, leadBulk: null,
+    steps: [
+      { id: 'glide', type: 'single', name: S('Stick glide', '涂抹触感'), options: [
+        { id: 'cream', mono: 'CR', name: S('Creamy', '柔滑'), desc: S('Broad swipes across cheeks', '大面积涂抹') },
+        { id: 'firm', mono: 'FM', name: S('Firm', '紧实'), desc: S('Precise touch-ups', '局部补妆') }
+      ] },
+      { id: 'finish', type: 'single', name: S('Finish', '妆效'), options: [
+        { id: 'satin', mono: 'SA', name: S('Satin', '缎光'), desc: S('Soft reflected light', '柔和光泽') },
+        { id: 'matte', mono: 'MA', name: S('Soft matte', '柔雾'), desc: S('Low shine after blending', '抹开后低光泽') }
+      ] },
+      { id: 'cover', type: 'single', name: S('Coverage', '遮盖力'), options: [
+        { id: 'medium', mono: 'MD', name: S('Medium', '中等遮盖'), desc: S('Blend across the face', '全脸推开') },
+        { id: 'build', mono: 'BL', name: S('Buildable', '可叠加'), desc: S('Layer over specific areas', '局部叠加') }
+      ] },
+      { id: 'benefit', type: 'multi', name: S('Performance goals', '功效诉求'), options: [
+        { id: 'drag', mono: 'GL', name: S('Low drag', '低摩擦'), desc: S('Smooth first swipe', '首笔顺滑') },
+        { id: 'edge', mono: 'EV', name: S('Even edges', '均匀边缘'), desc: S('Soften visible streaks', '减少明显粉痕') }
+      ] },
+      { id: 'pack', type: 'single', name: S('Component', '包材'), options: [
+        { id: 'wide', mono: 'WD', name: S('Wide twist-up', '宽头旋转管'), desc: S('All-over application', '全脸涂抹') },
+        { id: 'narrow', mono: 'SL', name: S('Slim twist-up', '细头旋转管'), desc: S('Around the nose and eyes', '眼周和鼻翼') }
+      ] }
+    ]
+  },
+
   {
     id: 'foundation', group: 'base', mono: 'FD',
     name: S('Liquid Foundation', '粉底液'), blurb: S('24 shade references · O/W & W/O', '24 个参考色 · 水包油/油包水'),
@@ -956,7 +984,7 @@ const CATS = [
    ========================================================================== */
 const previousPalettes={};
 for(const c of CATS){
- const g=Tint21.groups(c.id==='cleansing'?'cleanser':c.id,'brief');
+ const g=Tint21.groups(c.id==='foundation-stick'?'foundation':c.id==='cleansing'?'cleanser':c.id,'brief');
  if(g.shade){
   const old=c.steps.find(x=>x.type==='shade');previousPalettes[c.id]=old?PALETTES[old.palette]:[];
   PALETTES['new-'+c.id]=g.shade.map(o=>['#'+o.hex,o.code+' '+o.en,o.code+' '+o.zh]);
@@ -1074,9 +1102,9 @@ function renderStage() {
         <p class="stage-sub">${esc(L(c.blurb))}</p>
       </div>
       <div class="stage-meta">
-        <span class="chip">${esc(UI[lang].moq)} ${lang === 'zh' ? '起 ' : 'from '}${c.moq.toLocaleString()} ${esc(moqUnit(c))}</span>
+        <span class="chip">${esc(UI[lang].moq)} ${c.moq == null ? 'by quote' : 'from ' + minimumText(c, c.moq)}</span>
         <span class="chip">${esc(UI[lang].sampleFee)}: ${esc(UI[lang].deductible)}</span>
-        <span class="chip">${c.leadBulk} ${esc(UI[lang].days)}</span>
+        <span class="chip">${timingText(c.leadBulk)}</span>
       </div>
     </header>
     <div class="steps">
@@ -1199,6 +1227,12 @@ function selectedOptions(c) {
   return rows;
 }
 
+function minimumText(c, amount) {
+  return amount == null ? 'By quote' : amount.toLocaleString() + ' ' + esc(moqUnit(c));
+}
+function timingText(days) {
+  return days == null ? 'By quote' : days + ' ' + esc(UI[lang].days);
+}
 function moqUnit(c) {
   if (['foundation','lipstick'].includes(c.id)) return lang === 'zh' ? '件/色' : 'pcs per shade';
   if (c.id === 'eyeshadow') return lang === 'zh' ? '盘' : 'palettes';
@@ -1206,6 +1240,7 @@ function moqUnit(c) {
 }
 function totals(c) {
   let moq = c.moq, fee = c.sample, lead = c.leadBulk;
+  if (moq == null) return { moq, fee, lead };
   if (c.id === 'brow' && ['micro', 'pencil'].includes(state.picks[pickKey('type')])) moq = 1000;
   c.steps.forEach(step => {
     const picked = state.picks[pickKey(step.id)];
@@ -1281,7 +1316,7 @@ function renderBrief() {
     <div class="figures">
       <div class="fig">
         <span class="fig-k">${esc(UI[lang].moq)}${t.moq > c.moq ? (lang === 'zh' ? '（已选配置）' : ' · selected options') : ''}</span>
-        <span class="fig-v">${t.moq.toLocaleString()}<small>${esc(moqUnit(c))}</small></span>
+        <span class="fig-v">${minimumText(c, t.moq)}</span>
       </div>
       <div class="fig">
         <span class="fig-k">${esc(UI[lang].sampleFee)}</span>
@@ -1289,7 +1324,7 @@ function renderBrief() {
       </div>
       <div class="fig">
         <span class="fig-k">${esc(UI[lang].leadTime)}</span>
-        <span class="fig-v">${t.lead}<small>${esc(UI[lang].days)}</small></span>
+        <span class="fig-v">${timingText(t.lead)}</span>
       </div>
     </div>
     <p class="pricing">${esc(UI[lang].pricing)}</p>
@@ -1347,9 +1382,9 @@ function buildText() {
   rows.forEach(r => lines.push(`${r.label}: ${r.values.join(', ')}`));
   lines.push('');
   if(scope23())lines.push(scope23());
-  lines.push(`${UI[lang].moq}: ${t.moq} ${moqUnit(c)}`);
+  lines.push(`${UI[lang].moq}: ${t.moq == null ? 'By quote' : t.moq + ' ' + moqUnit(c)}`);
   lines.push(`${UI[lang].sampleFee}: ${UI[lang].deductible}`);
-  lines.push(`${UI[lang].leadTime}: ${t.lead} ${UI[lang].days}`);
+  lines.push(`${UI[lang].leadTime}: ${timingText(t.lead)}`);
   if (notes.length) {
     lines.push('');
     lines.push(L1('Formulation notes', '配方要点') + ':');
