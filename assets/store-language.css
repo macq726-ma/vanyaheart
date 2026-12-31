@@ -70,3 +70,14 @@ html body header.site .bar > .pl-menu, html body header .av-bar > a.av-action { 
   html body > header:not(.hero) :is(a.btn,a.av-action,a.back) { font-size: 11px !important; padding-inline: 6px !important; }
 }
 @media print { .foundation-language, #language-picker { display: none !important; } }
+
+@media (max-width: 840px) {
+  html:not([lang=en]) body.pl-page .pl-lead { grid-template-columns: minmax(0, 1fr); }
+  html:not([lang=en]) body.pl-page .pl-lead :is(h1, .pl-note b),
+  html:not([lang=en]) body.formula23 .stage-meta .chip {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+}

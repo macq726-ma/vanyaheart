@@ -14,7 +14,7 @@
   const storageKey = 'vh-store-language';
   const foundationQuote = !!document.querySelector('body.foundation #rfq');
   const privacy = document.getElementById('vh-privacy-controls')?.shadowRoot;
-  const skip = 'script, style, noscript, textarea, .pl-frame span, .ser-carton span, .opt-mono, .brief-mono, #doneSummary, .fields input + span, .fields textarea + span, [lang=zh-Hans][translate=no], #review22, #review22-localized, .proof-copy, #status p, .foundation-language, #language-picker';
+  const skip = 'script, style, noscript, textarea, .pl-frame span, .ser-carton span, .opt-mono, .brief-mono, #doneSummary, [lang=zh-Hans][translate=no], #review22, #review22-localized, .proof-copy, #status p, .foundation-language, #language-picker';
   const path = '/assets/foundation-languages/';
   const label = value => labels[value] ?? value;
   const number = value => formatter.format(Number(value.replaceAll(',', '')));
@@ -82,7 +82,7 @@
   }
 
   async function read(file, signal, directory = path) {
-    const response = await fetch(directory + file + '.json?v=store1', {signal});
+    const response = await fetch(directory + file + '.json?v=store2', {signal});
     if (!response.ok) throw new Error('Language unavailable');
     return response.json();
   }
@@ -149,7 +149,12 @@
 
   // These strings only contain preset choices, never the buyer's free text.
   function translateChoices(message) {
-    return message.split(/(\n| · |: |, |; | \/ |[()])/).map(part => {
+    if (labels[message] !== undefined) return labels[message];
+    const fields = message.split(/(\n| · |: |; )/);
+    if (fields.length > 1) {
+      return fields.map((part, index) => index % 2 ? part : translateChoices(part)).join('');
+    }
+    return message.split(/(, | \/ )/).map(part => {
       if (/^(FD|LG)0[123] /.test(part)) {
         const suffix = part.slice(5).trim();
         return part.slice(0, 5) + label(suffix) + (part.endsWith(' ') ? ' ' : '');
@@ -218,7 +223,7 @@
 
   function dynamic(value, parent) {
     if (!foundationQuote) {
-      if (parent.matches('.ser-cap')) {
+      if (parent.matches('.ser-cap') && value.includes('Only selected options appear')) {
         const hint = 'Only selected options appear in your quote request. Colours and finishes are illustrative.';
         const choice = value.replace('. ' + hint, '').replace(/ outer box$/, '');
         return translateChoices(choice) + '. ' + label(hint);
@@ -229,7 +234,7 @@
       if (parent.matches('#barMeta')) return label('Selected') + ': ' + value.split(' ')[0];
       if (parent.matches('.meter-label span') && value.includes('%')) return value.split('%')[0] + '% ' + label('completed');
       if (/^\d+ shades?$/.test(value)) return label('Shades') + ': ' + value.split(' ')[0];
-      if (/^[\d,]+ tubes · /.test(value)) {
+      if (/^[\d,]+ tubes · \d+ production shades?\. .+/.test(value)) {
         const [split, warning] = value.split('. ');
         const [total, count] = split.split(' · ');
         return label('Total tubes') + ': ' + number(total.split(' ')[0]) + ' · ' +
@@ -370,7 +375,7 @@
         const split = value.match(/^([\d,]+) (?:bottles|tubes) total \((\d+) shades?\)$/);
         const lip = form.dataset.product === 'Lip Gloss';
         if (split) return label(lip ? 'Total tubes' : 'Total bottles') + ': ' + number(split[1]) + ' · ' + label('Shades') + ': ' + split[2];
-        const amount = value.replace(/ \((?:per shade|total)\)$/, '');
+        const amount = value.replace(/(?:^| )\((?:per shade|total)\)$/, '');
         return label(lip ? 'Total tubes' : 'Units per shade *').replace(/\s*\*$/, '') + ': ' + (label(amount) || label('TBC'));
       }
       const bottles = value.match(/^([\d,]+) (bottles|tubes)$/);
