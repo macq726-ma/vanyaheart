@@ -1,0 +1,72 @@
+/* Use the compact picker beside the existing navigation and order links. */
+html body header .foundation-language:not([hidden]), .nav .foundation-language:not([hidden]) {
+  padding-inline: 10px;
+  gap: 6px;
+  direction: ltr;
+  box-sizing: border-box;
+}
+:is(header, .nav) .foundation-language span { display: none; }
+:is(header, .nav) .foundation-language abbr { display: inline; }
+html body header :is(.logo, .av-logo), .nav .nav-brand, input:is([type=email], [type=tel]), a[href^="mailto:"] {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+html:not([lang=en]) :is(main, footer, header, .nav, .ser-actions, .vh-home-band, .hero, .intro23) {
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+html:not([lang=en]) body > header:not(.hero) :is(a.btn,a.av-action,a.back,a.smallbtn,.review26),
+html:not([lang=en]) body :is(.ser-primary,.btn,.av-action,.vh-home-band__stat dt,.ser-steps button) {
+  white-space: normal !important;
+  text-align: center;
+  line-height: 1.25;
+}
+html[dir=rtl] :is(.ser-review, .ser-note, .ser-list, .t-title, .t-options button, .pl-read, .ser-cap, .brow dd) { text-align: start; }
+html[dir=rtl] :is(.ser-carton, .pl-frame, input[type=number], .opt-mono) { direction: ltr; }
+@media (max-width: 1300px) {
+  html body header .av-bar > nav, html body header.site .bar > nav.main { display: none !important; }
+  html body header .av-bar > details, html body header.site .bar > .pl-menu { display: block; }
+}
+html:not([lang=en]) body header .av-bar > nav, html:not([lang=en]) body header.site .bar > nav.main { display: none !important; }
+html:not([lang=en]) body header .av-bar > details, html:not([lang=en]) body header.site .bar > .pl-menu { display: block; }
+html body > header:not(.hero) :is(.av-logo,.logo) { margin-inline: 0 auto !important; white-space: nowrap; }
+html body header.site .bar > .pl-menu, html body header .av-bar > a.av-action { margin-inline: 0; }
+@media (max-width: 700px) {
+  html body > header:not(.hero) > :is(.bar,.av-bar), html body.old23 > header .bar, html body.ser-hub header.site .bar {
+    gap: 5px;
+    height: auto;
+    padding-inline: 11px 7px !important;
+  }
+  html body > header:not(.hero) :is(a.btn,a.av-action,a.back) {
+    max-width: 29vw;
+    padding: 7px 9px !important;
+    white-space: normal !important;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+  html body.custom23 > header a.back { max-width: 39vw; }
+  html body header .foundation-language:not([hidden]) { padding-inline: 7px; gap: 4px; font-size: 12px; }
+  html body header .foundation-language::after { display: none; }
+  html body > header:not(.hero) :is(.pl-menu,.av-bar details) summary {
+    font-size: 0;
+    min-width: 36px;
+    width: 36px;
+  }
+  html body > header:not(.hero) :is(.pl-menu,.av-bar details) summary::after {
+    content: "";
+    display: block;
+    width: 17px;
+    height: 2px;
+    background: currentColor;
+    box-shadow: 0 -5px currentColor, 0 5px currentColor;
+    grid-area: 1 / 1;
+  }
+}
+@media (max-width: 370px) {
+  html body > header:not(.hero) :is(.av-logo,.logo), html body.custom23 header .logo,html body.ser-hub header.site .logo {
+    font-size: 13px !important;
+    letter-spacing: .03em !important;
+  }
+  html body > header:not(.hero) :is(a.btn,a.av-action,a.back) { font-size: 11px !important; padding-inline: 6px !important; }
+}
+@media print { .foundation-language, #language-picker { display: none !important; } }

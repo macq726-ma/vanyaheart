@@ -11,8 +11,10 @@
   const html = document.documentElement;
   const title = document.title;
   const originals = new WeakMap();
+  const storageKey = 'vh-store-language';
+  const foundationQuote = !!document.querySelector('body.foundation #rfq');
   const privacy = document.getElementById('vh-privacy-controls')?.shadowRoot;
-  const skip = 'script, style, noscript, textarea, .pl-frame span, #review22, #review22-localized, .proof-copy, #status p, .foundation-language, #language-picker';
+  const skip = 'script, style, noscript, textarea, .pl-frame span, .ser-carton span, .opt-mono, .brief-mono, #doneSummary, .fields input + span, .fields textarea + span, [lang=zh-Hans][translate=no], #review22, #review22-localized, .proof-copy, #status p, .foundation-language, #language-picker';
   const path = '/assets/foundation-languages/';
   const label = value => labels[value] ?? value;
   const number = value => formatter.format(Number(value.replaceAll(',', '')));
@@ -79,13 +81,23 @@
     return item;
   }
 
-  async function read(file, signal) {
-    const response = await fetch(path + file + '.json', {signal});
+  async function read(file, signal, directory = path) {
+    const response = await fetch(directory + file + '.json?v=store1', {signal});
     if (!response.ok) throw new Error('Language unavailable');
     return response.json();
   }
 
+  async function messagesFor(code, signal) {
+    if (code === 'en') return {};
+    const [common, store] = await Promise.all([
+      read(code, signal),
+      foundationQuote ? {} : read(code, signal, '/assets/store-languages/')
+    ]);
+    return Object.assign(store, common);
+  }
+
   async function openMenu() {
+    request?.abort();
     search.value = '';
     showMessage('');
     dialog.showModal();
@@ -112,14 +124,23 @@
 
   async function choose(entry) {
     request?.abort();
-    if (current === entry.code) return dialog.close();
+    if (current === entry.code) {
+      if (current === 'en') {
+        try { sessionStorage.removeItem(storageKey); } catch { /* Storage disabled. */ }
+      }
+      return dialog.close();
+    }
     request = new AbortController();
     const {signal} = request;
     showMessage('…');
     try {
-      const messages = entry.code === 'en' ? {} : await read(entry.code, signal);
+      const messages = await messagesFor(entry.code, signal);
       if (signal.aborted || !dialog.open) return;
       switchTo(entry, messages);
+      try {
+        if (current === 'en') sessionStorage.removeItem(storageKey);
+        else sessionStorage.setItem(storageKey, current);
+      } catch { /* Language switching also works with storage disabled. */ }
       dialog.close();
     } catch {
       if (!signal.aborted) showMessage('Unable to load this language. Please try again.');
@@ -129,11 +150,11 @@
   // These strings only contain preset choices, never the buyer's free text.
   function translateChoices(message) {
     return message.split(/(\n| · |: |, |; | \/ |[()])/).map(part => {
-      if (/^FD0[123] /.test(part)) {
+      if (/^(FD|LG)0[123] /.test(part)) {
         const suffix = part.slice(5).trim();
         return part.slice(0, 5) + label(suffix) + (part.endsWith(' ') ? ' ' : '');
       }
-      if (/^F\d{2} /.test(part)) {
+      if (/^[A-Z]\d{2} /.test(part)) {
         const suffix = part.slice(4).trim();
         return part.slice(0, 4) + label(suffix) + (part.endsWith(' ') ? ' ' : '');
       }
@@ -196,6 +217,30 @@
   }
 
   function dynamic(value, parent) {
+    if (!foundationQuote) {
+      if (parent.matches('.ser-cap')) {
+        const hint = 'Only selected options appear in your quote request. Colours and finishes are illustrative.';
+        const choice = value.replace('. ' + hint, '').replace(/ outer box$/, '');
+        return translateChoices(choice) + '. ' + label(hint);
+      }
+      if (parent.matches('.ser-review, .ser-list, #summary, #barTitle, .brow dd, .t-line small, #sample-review span, #rows22 label')) {
+        return value.split('\n').map(line => labels[line] ?? translateChoices(line)).join('\n');
+      }
+      if (parent.matches('#barMeta')) return label('Selected') + ': ' + value.split(' ')[0];
+      if (parent.matches('.meter-label span') && value.includes('%')) return value.split('%')[0] + '% ' + label('completed');
+      if (/^\d+ shades?$/.test(value)) return label('Shades') + ': ' + value.split(' ')[0];
+      if (/^[\d,]+ tubes · /.test(value)) {
+        const [split, warning] = value.split('. ');
+        const [total, count] = split.split(' · ');
+        return label('Total tubes') + ': ' + number(total.split(' ')[0]) + ' · ' +
+          label('Shades') + ': ' + count.split(' ')[0] + '. ' + label(warning);
+      }
+      if (value.startsWith('Request received. Reference: ') && value.includes('Expect a reply')) {
+        return label('Request received') + ' · ' + value.split(': ')[1].split('.')[0] + '. ' +
+          label('We will reply by email within one business day. No payment was taken.');
+      }
+      if (/^(Request received|Already received) · /.test(value)) return translateChoices(value);
+    }
     if (parent.matches('.pl-read')) return packaging(value);
     if (parent.matches('#sample-review span, .t-line small, #rows22 label, .swipe23 b')) return translateChoices(value);
     if (current !== 'id') return formatSummary(value, parent);
@@ -227,7 +272,7 @@
 
   function translate(node) {
     const parent = node.parentElement;
-    if (!parent || parent.closest(skip)) return;
+    if (!parent || parent.closest(skip) || originals.has(node)) return;
     const value = node.data.trim();
     if (!value) return;
     const translated = labels[value.replace(/\s+/g, ' ')] ?? dynamic(value, parent);
@@ -244,7 +289,7 @@
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
     while (walker.nextNode()) {
       const node = walker.currentNode;
-      if (enabled) translate(node);
+      if (enabled && !originals.has(node)) translate(node);
       else if (originals.has(node)) {
         node.data = originals.get(node);
         originals.delete(node);
@@ -258,6 +303,7 @@
         const attr = el.getAttributeNode(key);
         if (!attr) continue;
         if (enabled) {
+          if (originals.has(attr)) continue;
           const translated = attr.value.startsWith('Remove ') && el.closest('.t-compare')
             ? label('Remove') + ' ' + translateChoices(attr.value.slice(7)) : labels[attr.value];
           if (!translated || translated === attr.value) continue;
@@ -273,12 +319,15 @@
 
   function describeBottle() {
     const frame = document.querySelector('.pl-frame');
+    if (!frame) return;
     const pack = document.querySelector('[data-choice=pack]').options[frame.dataset.shape];
     const tone = document.querySelector('[data-extra=tone]').options[frame.dataset.color];
     if (!pack || !tone) return;
     const description = pack.text + ', ' + tone.text;
-    const alt = current === 'en' ? 'Liquid foundation: ' + description + ' finish — AI packaging concept'
-      : label('Liquid Foundation') + ': ' + description + ' — ' + label('Packaging concept created with AI');
+    const lip = document.querySelector('[data-kind="lipgloss"]');
+    const title = lip ? 'Lip gloss' : 'Liquid foundation';
+    const alt = current === 'en' ? title + ': ' + description + ' finish — AI packaging concept'
+      : label(lip ? 'Lip Gloss' : 'Liquid Foundation') + ': ' + description + ' — ' + label('Packaging concept created with AI');
     const image = frame.querySelector('img');
     if (image.alt !== alt) image.alt = alt;
   }
@@ -309,8 +358,8 @@
       if (line.startsWith('Requested bottles by shade: ')) return formatSummary(line, form);
       const match = line.match(/^([^:]+):\s*(.*)$/);
       if (!match) {
-        const heading = line.match(/^Liquid Foundation — (.+)$/);
-        if (heading) return label('Liquid Foundation') + ' — ' + label(heading[1]);
+        const heading = line.match(/^(Liquid Foundation|Lip Gloss) — (.+)$/);
+        if (heading) return label(heading[1]) + ' — ' + label(heading[2]);
         return label(line);
       }
       const [, key, value] = match;
@@ -318,13 +367,14 @@
       const field = briefFields.get(key);
       if (field) return prefix + (form.elements[field].value.trim() || label('TBC'));
       if (key === 'Units') {
-        const split = value.match(/^([\d,]+) bottles total \((\d+) shades?\)$/);
-        if (split) return label('Total bottles') + ': ' + number(split[1]) + ' · ' + label('Shades') + ': ' + split[2];
-        const amount = value.replace(/ \(per shade\)$/, '');
-        return label('Units per shade *').replace(/\s*\*$/, '') + ': ' + (label(amount) || label('TBC'));
+        const split = value.match(/^([\d,]+) (?:bottles|tubes) total \((\d+) shades?\)$/);
+        const lip = form.dataset.product === 'Lip Gloss';
+        if (split) return label(lip ? 'Total tubes' : 'Total bottles') + ': ' + number(split[1]) + ' · ' + label('Shades') + ': ' + split[2];
+        const amount = value.replace(/ \((?:per shade|total)\)$/, '');
+        return label(lip ? 'Total tubes' : 'Units per shade *').replace(/\s*\*$/, '') + ': ' + (label(amount) || label('TBC'));
       }
-      const bottles = value.match(/^([\d,]+) bottles$/);
-      if (bottles) return prefix + number(bottles[1]) + ' ' + label('bottles');
+      const bottles = value.match(/^([\d,]+) (bottles|tubes)$/);
+      if (bottles) return prefix + number(bottles[1]) + ' ' + label(bottles[2]);
       return prefix + translateChoices(value);
     }).join('\n');
     return hasNotes ? result + '\n' + label('Notes') + ': ' + notes : result;
@@ -399,12 +449,15 @@
     close.setAttribute('aria-label', label('Close'));
     search.placeholder = label('Search languages');
     search.setAttribute('aria-label', search.placeholder);
-    document.title = current === 'en' ? title : label('Liquid Foundation') + ' | ' + label('Request a quote') + ' | Vanya Heart';
+    document.title = title;
     if (current !== 'en') {
       applyText(document.body, true);
       if (privacy) applyText(privacy, true);
       observer.observe(document.body, {childList: true, subtree: true});
-      observer.observe(document.querySelector('.pl-frame img'), {attributes: true, attributeFilter: ['alt']});
+      const image = document.querySelector('.pl-frame img');
+      if (image) observer.observe(image, {attributes: true, attributeFilter: ['alt']});
+      const headline = document.querySelector('h1').innerText.replace(/\s+/g, ' ').trim();
+      document.title = headline + (document.getElementById('rfq') ? ' | ' + label('Request a quote') : '') + ' | Vanya Heart';
     }
     describeBottle();
     syncSplitError();
@@ -412,7 +465,7 @@
   }
 
   // Keep the calculator's ASCII input format across localized keyboards.
-  document.querySelector('#shade-check').addEventListener('input', event => {
+  document.querySelector('#shade-check')?.addEventListener('input', event => {
     const input = event.target;
     if (input.type !== 'text' || event.isComposing) return;
     const digits = input.value.replace(/[٠-٩۰-۹०-९০-৯௦-௯๐-๙０-９]/g, digit => {
@@ -428,7 +481,9 @@
 
   trigger.addEventListener('click', openMenu);
   close.addEventListener('click', () => dialog.close());
-  dialog.addEventListener('close', () => request?.abort());
+  dialog.addEventListener('close', () => {
+    if (!dialog.open) request?.abort();
+  });
   dialog.addEventListener('click', event => {
     if (event.target !== dialog) return;
     const rect = dialog.getBoundingClientRect();
@@ -448,4 +503,20 @@
   });
   trigger.setAttribute('aria-label', 'Language · English');
   trigger.hidden = false;
+
+  // Restore only a known local locale. Discard a late response if the shopper opens the menu.
+  async function restoreLanguage() {
+    try {
+      const code = sessionStorage.getItem(storageKey);
+      if (!code || code === 'en') return;
+      request = new AbortController();
+      const {signal} = request;
+      const entries = await read('index', signal);
+      const entry = entries.find(row => row.code === code && !row.external);
+      if (!entry || signal.aborted) return;
+      const messages = await messagesFor(code, signal);
+      if (!signal.aborted) switchTo(entry, messages);
+    } catch { /* Keep the original page usable if a resource is offline. */ }
+  }
+  restoreLanguage();
 })();
