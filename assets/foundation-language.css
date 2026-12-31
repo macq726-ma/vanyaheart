@@ -1,0 +1,252 @@
+
+.foundation-language:not([hidden]) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex: none;
+  min-height: 42px;
+  padding: 0 15px;
+  border: 1px solid #d9c8b9;
+  border-radius: 30px;
+  background: #fffaf5;
+  color: #563b2d;
+  font: 600 14px/1.2 var(--p-sans, sans-serif);
+  cursor: pointer;
+}
+.foundation-language i {
+  width: 17px;
+  height: 17px;
+  border: 1.4px solid;
+  border-radius: 50%;
+  position: relative;
+}
+.foundation-language i::before, .foundation-language i::after {
+  content: "";
+  position: absolute;
+  inset: 0 3px;
+  border: 1px solid;
+  border-radius: 50%;
+}
+.foundation-language i::after { inset: 47% 0 auto; border: 0; border-top: 1px solid; }
+.foundation-language::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  margin: -3px 1px 0 2px;
+  border: solid;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+.foundation-language span { overflow: hidden; max-width: 150px; text-overflow: ellipsis; white-space: nowrap; }
+.foundation-language abbr { display: none; }
+body:has(#language-picker[open]) { overflow: hidden; }
+#language-picker {
+  width: min(600px, 94vw);
+  max-width: none;
+  max-height: 86vh;
+  max-height: 86dvh;
+  padding: 22px;
+  border: 1px solid #eadfd6;
+  border-radius: 24px;
+  background: #fffcf8;
+  box-shadow: 0 20px 80px #311b1638;
+  color: #382720;
+  font: 15px/1.35 var(--p-sans, sans-serif);
+}
+#language-picker[open] { display: flex; flex-direction: column; gap: 14px; }
+#language-picker::backdrop { background: #2c1e1966; backdrop-filter: blur(4px); }
+.language-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+#language-picker h2 { margin: 0; font-size: 28px; line-height: 1.2; }
+#language-picker :is(a,button) {
+  cursor: pointer;
+  color: inherit;
+  background: transparent;
+  text-decoration: none;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  font: inherit;
+  text-align: start;
+}
+#language-picker .language-heading button {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border-color: #e4d6cb;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  font-size: 24px;
+}
+#language-picker input {
+  background: white;
+  border: 1px solid #d7c3b2;
+  border-radius: 14px;
+  padding: 12px 16px;
+  width: 100%;
+  font: inherit;
+  font-size: 16px;
+  color: inherit;
+}
+#language-picker :focus-visible, .foundation-language:focus-visible { outline: 2px solid #8d5139; outline-offset: -2px; }
+.language-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  gap: 4px;
+  padding-inline-end: 4px;
+  scrollbar-color: #c1a995 transparent;
+  scrollbar-width: thin;
+}
+#language-picker .language-options > :is(a, button) {
+  display: grid;
+  align-content: center;
+  grid-template-columns: minmax(0, 1fr) auto;
+  min-height: 62px;
+  padding: 10px 14px;
+  overflow-wrap: anywhere;
+}
+.language-options bdi { font-weight: 600; justify-self: start; }
+#language-picker .language-options [hidden] { display: none; }
+.language-options { min-height: 0; }
+html[dir=rtl] header nav.wrap .logo { margin-right: 0; margin-left: auto; }
+.language-options small { grid-column: 1; color: #745d51; font-size: 12px; }
+.language-options [aria-current], .language-options a { position: relative; }
+.language-options [aria-current]::after, .language-options a::after {
+  content: "✓";
+  grid-area: 1/2/3;
+  align-self: center;
+  margin-inline-start: 6px;
+}
+.language-options a::after { content: "↗"; }
+#language-picker [aria-current="true"] { border-color: #bf9781; background: #f6e8dd; }
+#language-picker :is(a,button):hover, .foundation-language:hover { background: #f6eee6; }
+#language-picker [role=status] { margin: 0; padding: 8px; font-size: 14px; }
+html[dir=rtl] .hero, html[dir=rtl] #quote { text-align: start; }
+html[dir=rtl] .hero dd, html[dir=rtl] [name=quantity] { direction: ltr; text-align: right; }
+html[dir=rtl] .hero dd small { direction: rtl; }
+html[dir=rtl] :is(.logo, .pl-frame, input[type=email], .t-options small) { direction: ltr; }
+/* The photograph has fixed light, medium and deep columns. */
+html[dir=rtl] .vh-picks { direction: ltr; }
+html[dir=rtl] .vh-picks button { direction: rtl; }
+html[dir=rtl] :is(#shade-check input, #rows22 input, #review22, .proof-copy, .pl-url) {
+  direction: ltr;
+  text-align: left;
+}
+html[dir=rtl] #rows22 input { text-align: right; }
+html[dir=rtl] :is(.t-line, #shade-check, #shade-check .vt-table caption) { text-align: right; }
+html[dir=rtl] .hero dl div + div {
+  border-left: 0;
+  border-right: 1px solid var(--line);
+  padding-left: 0;
+  padding-right: clamp(7px, 1.7vw, 25px);
+}
+html[dir=rtl] .hero dl > div {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+}
+html[dir=rtl] .hero dl { row-gap: 4px; }
+html[dir=rtl] .hero dd { margin: 0; }
+#formula-studio .t-title { flex-wrap: wrap; }
+#formula-studio .t-summary .t-line { min-width: 0; overflow-wrap: anywhere; }
+#formula-studio .t-summary .t-line small { line-height: 1.55; max-height: none; }
+#formula-studio .t-summary [data-tint-reset] { max-width: 38%; white-space: normal; overflow-wrap: anywhere; }
+html body #formula-studio.tint21 .t-jumps a {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+html body #formula-studio .t-options [data-family]:not([data-family=""]) span {
+  hyphens: auto;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  min-width: 0;
+  max-width: 100%;
+}
+html body #formula-studio.tint21 .t-options button[data-tint] { min-width: 0; }
+#pack-studio .pl-kit button {
+  max-width: 100%;
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  height: auto;
+}
+.vh-picks .vh-name { overflow-wrap: anywhere; }
+@media screen {
+  #shade-check .vt-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  #shade-check .vt-actions > * { margin: 0; }
+}
+html[dir=rtl] {
+  --p-sans: VHText, "Segoe UI", Tahoma, Arial, sans-serif;
+  --display27: "Segoe UI", Tahoma, Arial, sans-serif;
+  --track27: normal;
+  --italic27: normal;
+  --weight27: 600;
+}
+html:is([dir=rtl],[lang=ta],[lang=hi],[lang=bn],[lang=th]):root body :is(h1,h2,h3),
+html:is([dir=rtl],[lang=ta],[lang=hi],[lang=bn],[lang=th]):root body #formula-studio .t-title b {
+  line-height: 1.4 !important;
+  overflow-wrap: anywhere;
+}
+html[lang=ar] .hero h1 { display: flex; flex-direction: column; }
+html[lang=ar] .hero h1 br { display: none; }
+html[lang=ar] .hero h1 em { order: -1; }
+html[dir=rtl] .hero :is(.mini,dt,dd small,.fine,.quote-links), html[dir=rtl] #formula-studio .t-title small {
+  font-size: clamp(13px, 1vw, 16px);
+  letter-spacing: normal;
+  line-height: 1.65;
+}
+html[dir=rtl] :is(.hero .intro, #quote p, #sampling p, #faq p, .pl-heading p, .vh-review span) {
+  line-height: 1.8;
+}
+html[dir=rtl] #formula-studio .t-title b { font-size: clamp(21px, 2vw, 27px) !important; }
+html[dir=rtl] #formula-studio .t-options button { line-height: 1.55; }
+html[dir=rtl] #review22-localized { text-align: start; unicode-bidi: plaintext; }
+html:not([lang=en]) .hero :is(dt,dd small), html:not([lang=en]) header nav.wrap a { hyphens: auto; }
+html:not([lang=en],[lang=id]) .hero h1 { font-size: clamp(32px, 4vw, 62px); overflow-wrap: anywhere; }
+html[lang=ja] .hero h1 { font-size: clamp(23px, 3.25vw, 50px); line-height: 1.35 !important; }
+@media (max-width: 700px) {
+  html[lang=ja] .hero h1 { font-size: clamp(21px, 6.7vw, 35px); }
+}
+html:not([lang=en],[lang=id]) :is(.hero dt, .hero small, h2, .t-title, .t-options button, .pl-kit button, .btn, .av-action, label) { overflow-wrap: anywhere; }
+html:not([lang=en],[lang=id]) .hero dl { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 1160px) {
+  html:not([lang=en],[lang=id]) header nav.wrap .secondary { display: none; }
+}
+html:not([lang=en],[lang=id]) header nav.wrap .secondary { max-width: 16vw; line-height: 1.2; }
+html:not([lang=en],[lang=id]) header nav.wrap .smallbtn { white-space: normal; text-align: center; line-height: 1.15; }
+header nav.wrap .logo, header nav.wrap .smallbtn { white-space: nowrap; }
+header nav.wrap .smallbtn .quote-short { display: none !important; }
+header nav.wrap .smallbtn .quote-full { display: inline !important; }
+@media (max-width: 1160px) {
+  header nav.wrap { gap: 12px; }
+  header .foundation-language:not([hidden]) { padding: 0 10px; gap: 6px; font-size: 13px; }
+  .foundation-language span { display: none; }
+  .foundation-language abbr { display: inline; }
+}
+@media (max-width: 540px) {
+  header nav.wrap .smallbtn .quote-full,
+  header nav.wrap .smallbtn [aria-hidden] { display: none !important; }
+  header nav.wrap .smallbtn .quote-short { display: inline !important; }
+  #formula-studio .t-top b em { display: inline; }
+  #formula-studio .t-jumps a:not(.kit22-next) { flex-basis: 42% !important; }
+  .foundation .hero dl { grid-template-columns: 1.15fr 1fr 1.15fr; }
+  header nav.wrap { gap: 6px; justify-content: space-between; }
+  header nav.wrap a.logo { margin: 0; font-size: clamp(13px, 3.75vw, 19px); }
+  header nav.wrap a.smallbtn { padding: 0 10px; min-height: 42px; font-size: 12px; }
+  header .foundation-language:not([hidden]) { padding: 0 8px; font-size: 12px; gap: 5px; }
+  #language-picker { padding: 14px; border-radius: 20px; }
+  #language-picker .language-options > :is(a,button) { padding: 9px; font-size: 14px; }
+  html:not([lang=en],[lang=id]) header nav.wrap .smallbtn { padding: 6px 9px !important; max-width: 27vw; overflow-wrap: anywhere; }
+  html:not([lang=en],[lang=id]) .hero .actions { flex-wrap: wrap; }
+  #formula-studio .t-summary { flex-wrap: wrap; }
+  #formula-studio .t-summary .t-line { flex: 1 1 70%; }
+  #formula-studio .t-summary [data-tint-reset] { margin-inline-start: auto; max-width: 100%; }
+}
+@media (max-width: 370px) {
+  header nav.wrap a.smallbtn { padding-inline: 6px !important; font-size: 11px; }
+  header .foundation-language::after { display: none; }
+}
