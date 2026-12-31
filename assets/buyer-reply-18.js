@@ -4,7 +4,7 @@
   document.querySelectorAll('[data-quick]').forEach(card => {
     const fields = Array.from(card.querySelectorAll('input[type=email],input[type=tel]'));
     const optional = Array.from(card.querySelectorAll('[name=country],[name=quantity],[name=message]'));
-    const editors = [...fields,...optional];
+    const editors = [...fields,...optional,...card.querySelectorAll('select[name=discovery]')];
     const button = card.querySelector('.vh-send');
     const retry = card.querySelector('.vh-retry');
     const status = card.querySelector('[role=status]');
@@ -29,7 +29,9 @@
       if (invalid) {invalid.focus(); return;}
       if (!Object.keys(ready).length) { show('Enter your email or phone number.',true); fields[0].focus(); return; }
       const notes = Object.fromEntries(optional.filter(el=>el.value.trim()).map(el=>[el.name,el.value.trim()]));
-      const data={...ready,...notes,source:card.dataset.quick,partial:false,quick_confirm:true,product:card.dataset.product||'General cosmetics inquiry',brief:card.dataset.brief||''};
+      const discovery = card.querySelector('select[name=discovery]')?.value;
+      const reported = discovery ? 'Buyer-reported source: ' + discovery : '';
+      const data={...ready,...notes,source:card.dataset.quick,partial:false,quick_confirm:true,product:card.dataset.product||'General cosmetics inquiry',brief:[card.dataset.brief,reported].filter(Boolean).join('\n')};
       const next=JSON.stringify(data);
       if(!cardId || cardSignature!==next){cardSignature=next;cardId=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');}
       finalizing = true; button.disabled = true; editors.forEach(field => field.readOnly = true); button.textContent = 'Sending…'; show('');

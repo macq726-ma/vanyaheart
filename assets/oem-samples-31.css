@@ -1,0 +1,37 @@
+.vh-sample-fit {
+  width: min(1160px, 88%);
+  margin: clamp(24px,4vw,56px) auto;
+  padding: clamp(20px,3vw,36px) 0;
+  border-block: 1px solid #dfd3c7;
+  text-align: left;
+  color: #382b23;
+  letter-spacing: normal;
+}
+.vh-sample-fit h2, .vh-sample-fit h3 {
+  max-width: 38ch;
+  margin: 0 0 12px;
+  font: 400 clamp(25px,2.5vw,36px)/1.16 Georgia,serif;
+  text-transform: none;
+  letter-spacing: -.02em;
+}
+.vh-sample-fit h3 {font-size: 23px}
+.vh-sample-fit p, .vh-sample-fit li {
+  max-width: 78ch;
+  margin: 0 0 12px;
+  font: 400 16px/1.6 Arial,sans-serif;
+  color: #514338;
+}
+.vh-sample-fit a {
+  color: #713d24;
+  font-size: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.vh-sample-fit .vh-rfq {display: inline-block; padding: 6px 0; font: 600 15px/1.5 Arial,sans-serif}
+.vh-sample-fit .vh-grid {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,275px),1fr)); gap:28px; margin-top:22px}
+.vh-sample-fit .vh-grid>div {min-width:0}
+.vh-sample-fit .vh-pair {display:grid; grid-template-columns:1.15fr 1fr;gap:36px;align-items:start}
+.vh-sample-fit .vh-pair img {width:100%;height:auto;display:block}
+.vh-sample-fit figure {margin:0}
+.vh-sample-fit figcaption {margin-top:9px;font:14px/1.4 Arial,sans-serif}
+@media(max-width:720px){.vh-sample-fit .vh-pair{grid-template-columns:1fr;gap:15px}}
