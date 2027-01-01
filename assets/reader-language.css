@@ -1,0 +1,84 @@
+/* Article headers share the compact language control with the product pages. */
+html body > header.vh-reading-bar { padding: 10px 20px !important; border-radius: 26px !important; }
+html body .vh-reading-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  height: auto;
+}
+html body .vh-reading-bar nav {
+  flex: 1 1 14rem;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+.vh-reading-bar .foundation-language { margin-inline-start: auto; }
+.vh-tools-row {
+  max-width: 68rem;
+  padding: 12px 5%;
+  margin: auto;
+  box-sizing: border-box;
+}
+#language-picker, #language-picker * { box-sizing: border-box; }
+#language-picker .language-heading h2 { margin: 0; letter-spacing: normal; }
+html body #language-picker :is(input, button, a) {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  margin: 0;
+  text-transform: none;
+  letter-spacing: normal;
+}
+html body #language-picker .language-heading button { width: 40px; height: 40px; }
+html body #language-picker input { width: 100%; }
+html body #language-picker .language-options > :is(button, a) { width: 100%; }
+html body #language-picker .language-options small { margin: 0; text-transform: none; letter-spacing: normal; }
+html body .vh-reading-bar .foundation-language:not([hidden]) {
+  width: auto;
+  height: auto;
+  margin-block: 0;
+  text-transform: none;
+  letter-spacing: normal;
+  font-size: 13px;
+  background: #fffaf5;
+  color: #563b2d;
+}
+html body :is(main, article, section, footer, header) { overflow-wrap: anywhere; }
+html:not([lang=en]) :is(main, article) :is(h1,h2) { text-wrap: balance; }
+html:is([lang=zh-CN],[lang=zh-TW]) body :is(main, article) :is(h1,h2) {
+  font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif !important;
+  letter-spacing: normal !important;
+}
+@media (max-width: 600px) {
+  html:is([lang=zh-CN],[lang=zh-TW]) body :is(main, article) h1 { font-size: clamp(26px, 8.2vw, 36px) !important; }
+}
+html body :is(main, article, section, footer, header) :is(input,textarea,select) {
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: 0;
+}
+html:not([lang=en]) body :is(main,article,section) :is(button, .btn, h1, h2, h3, label, summary) {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.35;
+}
+html[dir=rtl] :is(th, caption, label, input, textarea, output) { text-align: start; }
+html[dir=rtl] :is(input[type=email], input[type=number], input[type=tel], input[type=date]) { direction: ltr; }
+html[dir=rtl] body :is(main,header,footer) * { letter-spacing: normal; }
+@media (max-width: 600px) {
+  html body > header.vh-reading-bar { padding: 8px 12px !important; }
+  html body .vh-reading-bar { gap: 6px 10px; padding: 10px 14px; }
+  html body .vh-reading-bar nav { flex-basis: 10rem; }
+  html body .vh-reading-bar .foundation-language { padding-inline: 8px; }
+  .vh-reading-bar .foundation-language span, .vh-reading-bar .foundation-language::after { display: none; }
+  .vh-reading-bar .foundation-language abbr { display: inline; }
+  html body :is(main, article) :is(h1,h2) { max-width: 100%; }
+  html body :is(main,article) table { width: 100%; max-width: 100%; }
+  html body :is(main,article) :is(td,th) { overflow-wrap: anywhere; }
+}
+#dry-down-study .study-cards a {
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  overflow-wrap: anywhere;
+}
+@media print { .vh-tools-row { display: none !important; } }

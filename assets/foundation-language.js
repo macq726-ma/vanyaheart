@@ -1,6 +1,7 @@
 (() => {
   'use strict';
 
+  const {section, view} = document.currentScript.dataset;
   const trigger = document.querySelector('.foundation-language');
   const dialog = document.getElementById('language-picker');
   const options = dialog.querySelector('.language-options');
@@ -82,18 +83,21 @@
   }
 
   async function read(file, signal, directory = path) {
-    const response = await fetch(directory + file + '.json?v=store2', {signal});
+    const response = await fetch(directory + file + '.json?v=site3', {signal});
     if (!response.ok) throw new Error('Language unavailable');
     return response.json();
   }
 
   async function messagesFor(code, signal) {
     if (code === 'en') return {};
-    const [common, store] = await Promise.all([
+    // Load the article group on demand. Ordinary readers don't need the
+    // product configurator's vocabulary or any other language.
+    const [common, store, page] = await Promise.all([
       read(code, signal),
-      foundationQuote ? {} : read(code, signal, '/assets/store-languages/')
+      foundationQuote || view === 'reader' ? {} : read(code, signal, '/assets/store-languages/'),
+      section ? read(code, signal, '/assets/page-languages/' + section + '/') : {}
     ]);
-    return Object.assign(store, common);
+    return Object.assign(store, common, page);
   }
 
   async function openMenu() {
@@ -221,7 +225,45 @@
         '. ' + label('We will reply by email within one business day. No payment was taken.'));
   }
 
+  // The tools render new text nodes as the buyer edits quantities. Only translate
+  // known display labels, keeping the original numbers, dates and receipt IDs.
+  function localizeResult(value, parent) {
+    const receipt = value.match(/^(Inquiry received\. Thank you\. Reference|An inquiry with this reference is already closed\. Please contact us before resubmitting\. Reference|Plan received\. Reference): ([\da-f]{10})(.*)$/);
+    if (receipt) return label(receipt[1]) + ': ' + receipt[2] + (receipt[3] ? '. ' + label('We’ll reply by email within one business day. This is not an order.') : '');
+    if (parent.closest('#sample-topic')) return translateChoices(value);
+    if (!parent.closest('.result, [data-result], output, #planner, #clock, #memo, #attachment, #recap, #mix, #headline, #comparison')) return;
+    const launchDate = /\b(\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sept?|Oct|Nov|Dec) (\d{4})\b/g;
+    const phrases = value.replace(launchDate, (_, day, month, year) => {
+      const date = new Date(day + ' ' + month.slice(0, 3) + ' ' + year + ' UTC');
+      return date.toLocaleDateString(current, {dateStyle: 'medium', timeZone: 'UTC', numberingSystem: 'latn'});
+    }).replace(/\bColour ([A-L])\b/g, (_, letter) => label('Colour') + ' ' + letter);
+    const sections = phrases.split(/(\n| · |: |; |\. (?=[A-Za-z]))/);
+    if (sections.length > 1) return sections.map((part, i) => i % 2 ? part : labels[part] ?? localizeResult(part, parent)).join('');
+    return phrases.replace(/[A-Za-z][A-Za-z ’'&-]*(?:\.[ A-Za-z’'-]+)*/g, text => {
+      const key = text.trim();
+      const offer = key.match(/^([AB]) needs$/);
+      if (offer) return text.replace(key, () => offer[1] + ' ' + label('needs'));
+      if (key === 'sets left' || key === 'Inspect' || key === 'finished units in this planning example' || key === 'Inspection units are drawn from the sale run') {
+        const compound = key === 'sets left' || key === 'Inspect' ? 'sets left. Inspect' : 'finished units in this planning example. Inspection units are drawn from the sale run';
+        if (labels[compound]) return key === 'Inspect' || key.startsWith('Inspection') ? '' : text.replace(key, () => label(compound));
+      }
+      if (labels[key]) return text.replace(key, () => label(key));
+      if (labels[key.replace(/\.$/, '')]) return text.replace(key.replace(/\.$/, ''), () => label(key.replace(/\.$/, '')));
+      return text.split(/(\. |\.|\s+and\s+|\s+to\s+)/).map(part => {
+        const phrase = part.trim();
+        return labels[phrase] ? part.replace(phrase, () => label(phrase)) : part;
+      }).join('');
+    });
+  }
+
+
   function dynamic(value, parent) {
+    if (section && view !== 'catalog') {
+      const formatted = formatSummary(value, parent);
+      if (formatted !== value) return formatted;
+      const result = localizeResult(value, parent);
+      if (result !== undefined) return result;
+    }
     if (!foundationQuote) {
       if (parent.matches('.ser-cap') && value.includes('Only selected options appear')) {
         const hint = 'Only selected options appear in your quote request. Colours and finishes are illustrative.';
@@ -310,7 +352,7 @@
         if (enabled) {
           if (originals.has(attr)) continue;
           const translated = attr.value.startsWith('Remove ') && el.closest('.t-compare')
-            ? label('Remove') + ' ' + translateChoices(attr.value.slice(7)) : labels[attr.value];
+            ? label('Remove') + ' ' + translateChoices(attr.value.slice(7)) : labels[attr.value.trim().replace(/\s+/g, ' ')] ?? (el.closest('#mix') ? localizeResult(attr.value, el) : undefined);
           if (!translated || translated === attr.value) continue;
           originals.set(attr, attr.value);
           attr.value = translated;
@@ -325,8 +367,8 @@
   function describeBottle() {
     const frame = document.querySelector('.pl-frame');
     if (!frame) return;
-    const pack = document.querySelector('[data-choice=pack]').options[frame.dataset.shape];
-    const tone = document.querySelector('[data-extra=tone]').options[frame.dataset.color];
+    const pack = document.querySelector('[data-choice=pack]')?.options[frame.dataset.shape];
+    const tone = document.querySelector('[data-extra=tone]')?.options[frame.dataset.color];
     if (!pack || !tone) return;
     const description = pack.text + ', ' + tone.text;
     const lip = document.querySelector('[data-kind="lipgloss"]');
@@ -431,6 +473,7 @@
     const locale = current === 'id' ? 'id-ID' : current;
     formatter = new Intl.NumberFormat(locale, {useGrouping: 'always', numberingSystem: 'latn'});
     for (const key of Object.keys(labels)) {
+      if (view === 'reader' || view === 'tools') continue;
       labels[key] = labels[key].replace(/\b\d{1,3}[., \u202f\u00a0]\d{3}\b/g, value =>
         number(value.replace(/\D/g, '')));
     }
@@ -445,6 +488,7 @@
       'Sample courier charge': 'Sample shipping',
       'Ex-factory price per filled bottle by shade and quantity': 'Unit price by shade'
     })) {
+      if (view !== 'catalog' && labels[key]) continue;
       labels[key] = label(source).replace(/\s*\*$/, '');
     }
     trigger.querySelector('span').textContent = entry.native;

@@ -43,7 +43,7 @@
   function renumber(){
     const list=[...$('mix').children];
     list.forEach((row,i)=>{
-      const name='Colour '+String.fromCharCode(65+i);row.firstChild.textContent=name;
+      const name='Colour '+String.fromCharCode(65+i);row.dataset.colour=name;row.firstChild.textContent=name;
       row.children[1].setAttribute('aria-label',name+' target units');row.children[2].setAttribute('aria-label','Include '+name+' in wave 1');
       row.lastChild.setAttribute('aria-label','Remove '+name);row.lastChild.disabled=list.length<=1;
     });$('add').disabled=list.length>=12;
@@ -55,7 +55,7 @@
   function render(){
     if(pending||done)return;
     const kind=$('kind').value, v=variants[kind],gloss=kind==='lipgloss';
-    const rows=[...$('mix').children].map(el=>({name:el.firstChild.textContent,units:el.children[1].valueAsNumber,on:el.children[2].checked}));
+    const rows=[...$('mix').children].map(el=>({name:el.dataset.colour,units:el.children[1].valueAsNumber,on:el.children[2].checked}));
     const first=rows.filter(r=>r.on), shared=$('mode').value==='shared', floor=$('floor').valueAsNumber;
     const review=$('review').valueAsNumber,ship=$('ship').valueAsNumber,arrival=$('arrival').value;
     const valid=(n,min,max)=>Number.isInteger(n)&&n>=min&&n<=max;
