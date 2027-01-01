@@ -10,41 +10,54 @@
   const search = dialog.querySelector('input');
   const status = dialog.querySelector('[role=status]');
   const html = document.documentElement;
-  // Keep the language menu and the public editions in sync without reloading a buyer's draft.
   const editionData = document.getElementById('vh-editions');
   const editions = editionData ? JSON.parse(editionData.textContent) : null;
-  const initialLanguage = html.lang === 'pt-BR' ? 'pt' : html.lang;
-
+  const localeOf = code => ({pt: 'pt-BR', iw: 'he'})[code] || code;
+  const initialLanguage = ({'pt-BR': 'pt', he: 'iw'})[html.lang] || html.lang;
+  const alternates = new Map();
+  if (editions) {
+    for (const link of document.querySelectorAll('link[hreflang]')) {
+      const url = new URL(link.href);
+      if (url.origin === new URL(editions.en.url).origin) alternates.set(link.hreflang, url);
+    }
+  }
   function updateEdition(code) {
     if (!editions) return;
-    const edition = editions[code] || editions.en;
-    const url = new URL(edition.url);
-    if (location.pathname !== url.pathname) {
-      history.replaceState(history.state, '', url.pathname + location.search + location.hash);
+    const locale = localeOf(code);
+    const target = alternates.get(locale) || alternates.get('en');
+    const source = alternates.get('en').pathname;
+    const prefix = target.pathname.slice(0, -source.length);
+    const intro = Array.from(document.querySelectorAll('p')).find(p => p.textContent.length > 55)?.textContent || document.title;
+    const edition = editions[code] || (prefix ? {
+      title: document.title,
+      description: intro.trim().replace(/\s+/g, ' ').slice(0, 240)
+    } : editions.en);
+    if (location.pathname !== target.pathname) {
+      history.replaceState(history.state, '', target.pathname + location.search + location.hash);
     }
-    document.querySelector('link[rel=canonical]').href = edition.url;
-    document.querySelector('meta[property="og:url"]').content = edition.url;
-    document.querySelector('meta[property="og:title"]').content = edition.title;
-    document.querySelector('meta[property="og:description"]').content = edition.description;
+    html.lang = locale;
+    document.querySelector('link[rel=canonical]').href = target.href;
+    document.title = edition.title;
+    for (const [key, value] of Object.entries({title: edition.title, description: edition.description, url: target.href})) {
+      const meta = document.querySelector('meta[property="og:' + key + '"]');
+      if (meta) meta.content = value;
+    }
     document.querySelector('meta[name="description"]').content = edition.description;
-    if (editions[code]) document.title = edition.title;
-    if (code === 'pt') html.lang = 'pt-BR';
     for (const link of document.querySelectorAll('a[data-store-path]')) {
-      link.setAttribute('href', edition.prefix + link.dataset.storePath);
+      // The product configurators attach active choices to the current link.
+      const path = link.dataset.storePath.split(/[?#]/)[0];
+      link.pathname = prefix + path;
     }
     for (const link of document.querySelectorAll('[data-edition]')) {
       if (link.dataset.edition === code) link.setAttribute('aria-current', 'page');
       else link.removeAttribute('aria-current');
     }
   }
-
   const originals = new WeakMap();
   let current = 'en';
   if (editions) {
-    // Pre-rendered pages retain the English text for subsequent in-place switches.
     for (const element of document.querySelectorAll('[data-vh-en]')) {
-      const saved = JSON.parse(element.dataset.vhEn);
-      for (const [key, value] of Object.entries(saved)) {
+      for (const [key, value] of Object.entries(JSON.parse(element.dataset.vhEn))) {
         const node = key.startsWith('@') ? element.getAttributeNode(key.slice(1)) : element.childNodes[Number(key)];
         if (node && (node.nodeType === Node.TEXT_NODE || node.nodeType === Node.ATTRIBUTE_NODE)) {
           originals.set(node, value);
@@ -64,7 +77,11 @@
       });
     }
   }
-
+  if (editions) {
+    const style = document.createElement('style');
+    style.textContent = '#language-picker a.vh-local:not([aria-current])::after{content:none}#language-picker a.vh-local[aria-current]::after{content:"✓"}';
+    document.head.append(style);
+  }
   const title = editions?.en.title || document.title;
   const storageKey = 'vh-store-language';
   const foundationQuote = !!document.querySelector('body.foundation #rfq');
@@ -105,7 +122,8 @@
 
   function languageItem(entry) {
     const {code, name, native, external} = entry;
-    const item = document.createElement(external ? 'a' : 'button');
+    const alternate = alternates.get(localeOf(code));
+    const item = document.createElement(external || alternate ? 'a' : 'button');
     const primary = document.createElement('bdi');
     primary.lang = code;
     primary.textContent = native;
@@ -125,6 +143,15 @@
       item.href = link.href;
       item.target = '_blank';
       item.rel = 'noopener noreferrer';
+    } else if (alternate) {
+      item.href = alternate.pathname;
+      item.hreflang = localeOf(code);
+      item.classList.add('vh-local');
+      item.addEventListener('click', event => {
+        if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        choose(entry);
+      });
     } else {
       item.type = 'button';
       item.addEventListener('click', () => choose(entry));
@@ -150,7 +177,56 @@
       foundationQuote || view === 'reader' ? {} : read(code, signal, '/assets/store-languages/'),
       section ? read(code, signal, '/assets/page-languages/' + section + '/') : {}
     ]);
-    return Object.assign(store, common, page);
+    const messages = Object.assign(store, common, page);
+    if (editions) {
+      // Recently revised English headings and intros share existing localized copy.
+      const previous = {
+        "Custom Cosmetics": "Private Label Cosmetics",
+        "Bring us a reference sample and one thing you want to change. At our own factory in Guangdong, China, we customize the formula, shade and packaging for your brand. Orders start at 1,000 units.": "Vanya Heart manufactures makeup and skincare at its own factory in Guangdong, China. Start with 1,000 units, choose a formula and approve a physical sample.",
+        "Custom cosmetics by Vanya Heart": "About Vanya Heart",
+        "Vanya Heart (Guangdong) International Trading Co., Ltd. has its office in Guangzhou. We develop, make and fill custom makeup and skincare at our own factory in Guangdong, China. Send a reference sample and tell us which feature to preserve.": "Vanya Heart develops and manufactures private label makeup and skincare at its own factory in Guangdong, China. We turn your reference into a physical sample and a packaging specification for production.",
+        "Discuss a custom sample": "Contact Vanya Heart",
+        "Tell us what to keep from your reference and what to change. Include your market, packaging and quantity per shade. Within one business day we’ll confirm what we can quote and what needs a sample or site check.": "Tell us what you want to make. Expect a first reply within one business day. We’ll confirm what we can quote and what still needs a sample or site check.",
+        "Design your": "Choose your",
+        "formula.": "product.",
+        "Choose a product to specify the finish, shade and packaging. For a reference sample, tell us which detail to keep and what you want to improve.": "Pick a product to customize its formula, shades and packaging. Request a quote when you’re ready.",
+        "Custom Liquid Foundation": "Liquid Foundation",
+        "Custom Foundation Stick": "Foundation Stick",
+        "Custom Cushion Foundation": "Cushion Foundation",
+        "Custom Lipstick": "Lipstick",
+        "Custom Lip Gloss": "Lip Gloss",
+        "Custom Eyeshadow Palettes": "Eyeshadow",
+        "Custom Eyeliner": "Eyeliner",
+        "Custom Mascara": "Mascara",
+        "Custom Blush": "Blush",
+        "Custom Brow Makeup": "Eyebrow Products",
+        "Custom Setting Powder": "Setting Powder",
+        "Custom Concealer": "Concealer",
+        "Custom Makeup Primer": "Makeup Primer",
+        "Custom BB & CC Cream": "BB & CC Cream",
+        "Custom Face Serum": "Face Serum",
+        "Custom Face Cream": "Face Cream",
+        "Custom Face Masks": "Face Mask",
+        "Custom Sunscreen": "Sunscreen",
+        "Custom Facial Cleanser": "Cleanser",
+        "Custom makeup and skincare from 1,000 units": "Low MOQ cosmetics from 1,000 units",
+        "Custom": "Private label",
+        "Vanya Heart makes custom hydrating liquid foundation in two shades from 2,000 bottles, 1,000 per shade, at": "For a first order of 2,000 bottles, Vanya Heart makes two shades of hydrating liquid foundation, 1,000 bottles per shade, at",
+        "Custom cream foundation stick": "Private label cream foundation stick",
+        "Vanya Heart manufactures refillable cushion foundation at its own factory in Guangdong, China. Our starting quantity is 1,000 complete compacts per shade. Case, print and spare refill quantities are quoted separately. Allow 10–15 working days for a first sample after reference confirmation and 30–40 days for bulk production, subject to case availability and approval.": "Vanya Heart manufactures refillable cushion foundation at its own factory in Guangdong, China. Our starting quantity is 1,000 complete compacts per shade. Case, print and spare refill quantities are quoted separately. Allow 10–15 working days for a first sample after reference confirmation and 30–40 days for bulk production, subject to case availability and approval. Spare inserts are quoted separately.",
+        "Custom Mascara for US Brands": "Private Label Mascara for US Brands",
+        "Vanya Heart customizes and manufactures private label mascara for US brands at": "Vanya Heart manufactures private label mascara for US brands at",
+        "Custom Setting Powder for US Brands": "Private Label Setting Powder for US Brands",
+        "Vanya Heart customizes and manufactures private label setting powder for US brands at": "Vanya Heart manufactures private label setting powder for US brands at",
+        "Custom cosmetic formulation": "Formulation capability",
+        "At our Guangdong factory, Vanya Heart develops custom cosmetics around the part of a sample you want to keep. A brand may want more coverage without a heavier feel, or better grip without a tacky finish. Start with the closest example below.": "Vanya Heart develops formulas, matches shades and tests packaging at its own factory in Guangdong, China. Start with a reference sample, intended market and packaging specification.",
+        "Custom cosmetics FAQ": "Frequently Asked Questions"
+};
+      for (const [key, original] of Object.entries(previous)) {
+        if (!Object.hasOwn(messages, key)) messages[key] = messages[original] || original;
+      }
+    }
+    return messages;
   }
 
   async function openMenu() {
@@ -181,7 +257,7 @@
 
   async function choose(entry) {
     request?.abort();
-    if (current === entry.code) {
+    if (current === entry.code && (current === 'en' || Object.keys(labels).length)) {
       if (current === 'en') {
         try { sessionStorage.removeItem(storageKey); } catch { /* Storage disabled. */ }
       }
@@ -521,7 +597,7 @@
     }
     current = entry.code;
     labels = Object.assign(Object.create(null), messages);
-    html.lang = current;
+    html.lang = editions ? localeOf(current) : current;
     html.dir = ['ar', 'fa', 'iw', 'ur', 'he'].includes(current) ? 'rtl' : 'ltr';
     const locale = current === 'id' ? 'id-ID' : current;
     formatter = new Intl.NumberFormat(locale, {useGrouping: 'always', numberingSystem: 'latn'});
@@ -559,7 +635,8 @@
       const image = document.querySelector('.pl-frame img');
       if (image) observer.observe(image, {attributes: true, attributeFilter: ['alt']});
       const headline = document.querySelector('h1').innerText.replace(/\s+/g, ' ').trim();
-      document.title = headline + (document.getElementById('rfq') ? ' | ' + label('Request a quote') : '') + ' | Vanya Heart';
+      const purpose = editions?.en.url.includes('/design/') ? ' · ' + label('Customize') : '';
+      document.title = headline + purpose + (document.getElementById('rfq') ? ' | ' + label('Request a quote') : '') + ' | Vanya Heart';
     }
     describeBottle();
     syncSplitError();

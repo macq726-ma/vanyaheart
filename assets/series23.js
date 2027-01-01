@@ -19,7 +19,7 @@
     if(target)state.set('vh_shade',target.id);
   }
   const lab=Tint21.mount(q('.tint21'),refresh,state);
-  const routeLinks=[...document.links].filter(a=>a.origin===location.origin && [`/design/${slug}/`,`/products/${slug}/`].includes(a.pathname)&&!a.search&&!a.href.includes(location.pathname+'#'));
+  const routeLinks=[...document.links].filter(a=>a.origin===location.origin && [`/design/${slug}/`,`/products/${slug}/`].includes(a.dataset.storePath || a.pathname)&&!a.search&&!a.href.includes(location.pathname+'#'));
   const selfLinks=routeLinks.filter(a=>a.pathname!==location.pathname);
   const startingUnits=1000;
   function scope23(){const parts=[...document.querySelectorAll('.q23 input:checked')].map(i=>i.dataset.part23).join(', ');return parts?'Price separately: '+parts:'';}

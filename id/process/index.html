@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="id" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Produksi kosmetik dalam jumlah kecil, dari sampel hingga pesanan pertama | Vanya Heart</title>
+<meta name="description" content="Sebuah run pertama dari 1.000 Lip gloss tabung berbeda dari sampel lab atau lonjakan pilot. Vanya Heart menangani semua tiga tahap di pabriknya sendiri di Guangdong…">
+<link rel="canonical" href="https://vanyaheart.com/id/process/">
+<link rel="alternate" hreflang="zh-CN" href="https://www.vanyaheart.cn/process/">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Produksi kosmetik dalam jumlah kecil, dari sampel hingga pesanan pertama | Vanya Heart">
+<meta property="og:description" content="Sebuah run pertama dari 1.000 Lip gloss tabung berbeda dari sampel lab atau lonjakan pilot. Vanya Heart menangani semua tiga tahap di pabriknya sendiri di Guangdong…">
+<meta property="og:url" content="https://vanyaheart.com/id/process/">
+<meta property="og:site_name" content="Vanya Heart">
+
+<meta name="google-site-verification" content="MKRGpoPs-TyMj8IoGkATdz0q-k5Nlg2EXbRHwCCaoiU">
+<link rel="alternate" hreflang="en" href="https://vanyaheart.com/process/">
+<link rel="alternate" hreflang="x-default" href="https://vanyaheart.com/process/">
+<style>
+:root{
+  --ink:#141210; --ink2:#38342D; --muted:#6B665D;
+  --line:rgba(20,18,16,.10);
+  --accent:#8F6F45; --accent-deep:#6A5230;
+  --r:22px; --r-lg:30px; --r-xl:40px;
+  --sh1:0 1px 2px rgba(20,18,16,.05);
+  --sh2:0 4px 14px -6px rgba(20,18,16,.14), 0 26px 60px -34px rgba(20,18,16,.30);
+  --sh3:0 10px 30px -12px rgba(20,18,16,.20), 0 60px 120px -60px rgba(20,18,16,.42);
+}
+*{box-sizing:border-box}
+html{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;scroll-behavior:smooth}
+body{
+  margin:0;color:var(--ink);position:relative;min-height:100vh;background:#F7F4EE;
+  font:16px/1.68 ui-sans-serif,-apple-system,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+body:before{
+  content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+    radial-gradient(50vw 42vw at 4% 0%,  rgba(240,206,164,.72) 0%, rgba(240,206,164,0) 60%),
+    radial-gradient(44vw 38vw at 96% 4%, rgba(168,214,199,.62) 0%, rgba(168,214,199,0) 58%),
+    radial-gradient(48vw 44vw at 84% 92%, rgba(196,182,226,.58) 0%, rgba(196,182,226,0) 60%),
+    radial-gradient(42vw 38vw at 10% 84%, rgba(236,196,196,.55) 0%, rgba(236,196,196,0) 62%),
+    radial-gradient(40vw 36vw at 50% 48%, rgba(190,210,236,.5) 0%, rgba(190,210,236,0) 64%),
+    linear-gradient(160deg,#FBF9F4 0%,#F2EFE9 100%);
+}
+body:after{
+  content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(30vw 30vw at 30% 30%, rgba(255,255,255,.55), transparent 65%),
+    radial-gradient(26vw 26vw at 72% 62%, rgba(255,255,255,.42), transparent 68%);
+  animation:drift 26s ease-in-out infinite alternate;
+}
+@keyframes drift{
+  0%{transform:translate3d(0,0,0) scale(1)}
+  100%{transform:translate3d(-4%,3%,0) scale(1.08)}
+}
+@media (prefers-reduced-motion:reduce){body:after{animation:none}}
+
+a{color:inherit;text-decoration:none}
+::selection{background:rgba(143,111,69,.18)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+/* ---------------- glass base ---------------- */
+.glass{
+  position:relative;border-radius:var(--r);isolation:isolate;
+  background:linear-gradient(150deg,rgba(255,255,255,.62),rgba(255,255,255,.32) 52%,rgba(255,255,255,.48));
+  -webkit-backdrop-filter:blur(34px) saturate(200%);backdrop-filter:blur(34px) saturate(200%);
+  box-shadow:var(--sh2),inset 0 1px 0 rgba(255,255,255,.92),inset 0 -1px 0 rgba(255,255,255,.35);
+}
+.glass:before{
+  content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;z-index:1;pointer-events:none;
+  background:linear-gradient(150deg,rgba(255,255,255,.98),rgba(255,255,255,.16) 38%,rgba(255,255,255,.05) 62%,rgba(255,255,255,.75));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;
+}
+.glass:after{
+  content:"";position:absolute;left:8%;right:8%;top:0;height:44%;border-radius:inherit;pointer-events:none;z-index:0;opacity:.75;
+  background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0));
+  -webkit-mask:linear-gradient(180deg,#000,transparent);mask:linear-gradient(180deg,#000,transparent);
+}
+
+/* ---------------- header ---------------- */
+header.site{position:sticky;top:14px;z-index:60;max-width:1120px;margin:14px auto 0;padding:0 24px}
+header.site .bar{
+  display:flex;align-items:center;justify-content:space-between;gap:26px;height:64px;padding:0 10px 0 24px;border-radius:999px;
+  background:linear-gradient(150deg,rgba(255,255,255,.68),rgba(255,255,255,.34));
+  -webkit-backdrop-filter:blur(32px) saturate(200%);backdrop-filter:blur(32px) saturate(200%);
+  box-shadow:var(--sh2),inset 0 1px 0 rgba(255,255,255,.95);
+  border:1px solid rgba(255,255,255,.7);
+}
+.logo{font-weight:650;letter-spacing:-.015em;font-size:16.5px}
+.logo span{color:var(--accent)}
+nav.main{display:flex;gap:24px;font-size:14px}
+nav.main a{color:var(--muted);transition:color .18s}
+nav.main a:hover{color:var(--ink)}
+
+/* ---------------- buttons ---------------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  padding:13px 24px;border-radius:999px;font-size:14.5px;font-weight:600;line-height:1;
+  color:#fff;background:linear-gradient(180deg,#2A241C,#12100C);
+  box-shadow:0 1px 2px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.18),0 10px 24px -14px rgba(20,18,16,.7);
+  transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s;
+}
+.btn:hover{transform:translateY(-1.5px);box-shadow:0 2px 6px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.24),0 18px 34px -16px rgba(20,18,16,.65)}
+.btn.ghost{
+  color:var(--ink);border:1px solid rgba(255,255,255,.9);
+  background:linear-gradient(150deg,rgba(255,255,255,.8),rgba(255,255,255,.48));
+  -webkit-backdrop-filter:blur(24px) saturate(190%);backdrop-filter:blur(24px) saturate(190%);
+  box-shadow:var(--sh1),inset 0 1px 0 rgba(255,255,255,.95);
+}
+.btn.ghost:hover{background:linear-gradient(150deg,rgba(255,255,255,.92),rgba(255,255,255,.62))}
+.btn-xl{
+  padding:19px 40px;font-size:17px;letter-spacing:-.01em;
+  box-shadow:0 3px 10px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.22),0 26px 50px -22px rgba(20,18,16,.8);
+}
+.btn-xl:hover{transform:translateY(-2px)}
+.btn-xl.ghost{box-shadow:var(--sh2),inset 0 1px 0 rgba(255,255,255,.95);color:var(--ink)}
+
+/* ---------------- hero ---------------- */
+.hero{padding:82px 0 34px;position:relative}
+.hero .panel{padding:54px 54px 46px;border-radius:var(--r-xl)}
+.kicker{
+  display:inline-flex;align-items:center;gap:8px;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--accent-deep);margin-bottom:24px;padding:7px 15px;border-radius:999px;
+  background:rgba(255,255,255,.58);border:1px solid rgba(255,255,255,.9);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+}
+.hero h1{font-size:clamp(33px,4.4vw,54px);line-height:1.045;letter-spacing:-.04em;font-weight:645;margin:0 0 22px;max-width:830px}
+.hero p.lead{font-size:17.5px;line-height:1.66;color:var(--ink2);max-width:640px;margin:0 0 34px}
+.hero .cta{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.hero .hint{font-size:13px;color:var(--muted);margin-top:18px}
+
+/* ---------------- stats ---------------- */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:44px}
+.stats .cell{
+  padding:20px 22px;border-radius:var(--r-lg);border:1px solid rgba(255,255,255,.85);
+  background:linear-gradient(150deg,rgba(255,255,255,.72),rgba(255,255,255,.42));
+  -webkit-backdrop-filter:blur(28px) saturate(190%);backdrop-filter:blur(28px) saturate(190%);
+  box-shadow:var(--sh1),inset 0 1px 0 rgba(255,255,255,.95);
+}
+.stats b{display:block;font-size:27px;letter-spacing:-.035em;font-weight:650;line-height:1.2}
+.stats span{display:block;font-size:12.5px;color:var(--muted);margin-top:2px;line-height:1.45}
+
+/* ---------------- sections ---------------- */
+section{padding:74px 0;position:relative}
+h1{letter-spacing:-.035em;font-weight:645}
+h2{font-size:clamp(23px,2.5vw,30px);letter-spacing:-.03em;font-weight:635;margin:0 0 22px}
+h3{font-size:17px;letter-spacing:-.012em;margin:32px 0 9px;font-weight:635}
+p{margin:0 0 16px;color:var(--ink2)}
+
+/* ---------------- cards ---------------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(252px,1fr));gap:16px}
+.card{
+  display:block;padding:22px 22px 20px;border-radius:var(--r-lg);border:1px solid rgba(255,255,255,.85);
+  background:linear-gradient(150deg,rgba(255,255,255,.68),rgba(255,255,255,.38));
+  -webkit-backdrop-filter:blur(30px) saturate(195%);backdrop-filter:blur(30px) saturate(195%);
+  box-shadow:var(--sh1),inset 0 1px 0 rgba(255,255,255,.95);
+  transition:transform .24s cubic-bezier(.2,.8,.2,1),box-shadow .24s,background .24s;
+}
+.card:hover{
+  transform:translateY(-4px);box-shadow:var(--sh2),inset 0 1px 0 rgba(255,255,255,.95);
+  background:linear-gradient(150deg,rgba(255,255,255,.86),rgba(255,255,255,.56));
+}
+.card b{display:block;font-size:15.5px;letter-spacing:-.012em;margin-bottom:5px;font-weight:640}
+.card small{color:var(--muted);font-size:12.5px;line-height:1.5;display:block}
+
+.steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}
+@media (max-width:860px){ .steps3{grid-template-columns:1fr} }
+
+/* ---------------- category chooser ---------------- */
+.catlist{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.cat{
+  position:relative;display:block;padding:30px 30px 28px;border-radius:26px;
+  border:1px solid rgba(255,255,255,.85);
+  background:linear-gradient(150deg,rgba(255,255,255,.74),rgba(255,255,255,.44));
+  -webkit-backdrop-filter:blur(30px) saturate(195%);backdrop-filter:blur(30px) saturate(195%);
+  box-shadow:var(--sh1),inset 0 1px 0 rgba(255,255,255,.95);
+  transition:transform .24s cubic-bezier(.2,.8,.2,1),box-shadow .24s,background .24s;
+}
+.cat:hover{transform:translateY(-4px);box-shadow:var(--sh2),inset 0 1px 0 rgba(255,255,255,.95);
+  background:linear-gradient(150deg,rgba(255,255,255,.92),rgba(255,255,255,.62))}
+.cat-name{display:block;font-size:clamp(19px,1.8vw,23px);font-weight:645;letter-spacing:-.028em;
+  margin-bottom:12px;line-height:1.2}
+.cat-meta{display:block;font-size:13px;color:var(--muted);letter-spacing:.01em}
+.cat-price{display:block;font-size:15px;margin-top:10px;color:var(--ink2);font-weight:600;letter-spacing:-.01em}
+.cat-price i{font-style:normal;font-weight:400;font-size:12.5px;color:var(--muted)}
+.cat-go{position:absolute;right:26px;top:50%;transform:translateY(-50%) translateX(-6px);
+  font-size:18px;color:var(--accent);opacity:0;transition:.22s}
+.cat:hover .cat-go{opacity:1;transform:translateY(-50%) translateX(0)}
+@media (max-width:1000px){ .catlist{grid-template-columns:repeat(2,1fr)} }
+@media (max-width:640px){ .catlist{grid-template-columns:1fr} .cat{padding:24px 22px} }
+
+/* ---------------- tables ---------------- */
+table{
+  width:100%;border-collapse:separate;border-spacing:0;margin:26px 0;font-size:14.5px;overflow:hidden;
+  border-radius:var(--r-lg);border:1px solid rgba(255,255,255,.85);
+  background:linear-gradient(150deg,rgba(255,255,255,.74),rgba(255,255,255,.46));
+  -webkit-backdrop-filter:blur(28px) saturate(190%);backdrop-filter:blur(28px) saturate(190%);
+  box-shadow:var(--sh2),inset 0 1px 0 rgba(255,255,255,.95);
+}
+th,td{padding:14px 18px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:rgba(255,255,255,.5);font-weight:640;font-size:12.5px;letter-spacing:.03em;text-transform:uppercase;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+
+/* ---------------- answer ---------------- */
+.answer{
+  position:relative;font-size:17px;line-height:1.62;color:var(--ink);padding:22px 26px 22px 28px;margin:0 0 32px;
+  border-radius:var(--r-lg);border:1px solid rgba(255,255,255,.9);
+  background:linear-gradient(150deg,rgba(255,255,255,.8),rgba(255,255,255,.5));
+  -webkit-backdrop-filter:blur(30px) saturate(195%);backdrop-filter:blur(30px) saturate(195%);
+  box-shadow:var(--sh2),inset 0 1px 0 rgba(255,255,255,.95);
+}
+.answer:before{
+  content:"";position:absolute;left:0;top:16px;bottom:16px;width:3px;border-radius:0 3px 3px 0;
+  background:linear-gradient(180deg,var(--accent),rgba(143,111,69,.2));
+}
+
+ul.clean{list-style:none;padding:0}
+ul.clean li{padding:15px 0;border-bottom:1px solid var(--line)}
+ul.clean li:last-child{border-bottom:0}
+ul.clean small{color:var(--muted)}
+dl.faq dt{font-weight:640;margin-top:28px;letter-spacing:-.01em}
+dl.faq dd{margin:9px 0 0;color:var(--ink2)}
+.crumb{font-size:13px;color:var(--muted);padding:30px 0 0}
+.crumb a:hover{color:var(--accent-deep)}
+
+/* ---------------- CTA block ---------------- */
+.cta-block{
+  padding:64px 56px;border-radius:var(--r-xl);text-align:center;border:1px solid rgba(255,255,255,.9);
+  background:linear-gradient(150deg,rgba(255,255,255,.74),rgba(255,255,255,.42));
+  -webkit-backdrop-filter:blur(34px) saturate(200%);backdrop-filter:blur(34px) saturate(200%);
+  box-shadow:var(--sh3),inset 0 1px 0 rgba(255,255,255,.95);
+}
+.cta-block h2{font-size:clamp(25px,3vw,36px);letter-spacing:-.035em;margin-bottom:14px}
+.cta-block p{max-width:560px;margin:0 auto 30px;font-size:16.5px}
+.cta-block .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+/* ---------------- footer ---------------- */
+footer.site{padding:66px 0 56px;color:var(--muted);font-size:13.5px}
+footer.site .bar{
+  padding:34px 36px;border-radius:var(--r-lg);border:1px solid rgba(255,255,255,.8);
+  background:linear-gradient(150deg,rgba(255,255,255,.62),rgba(255,255,255,.34));
+  -webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%);
+  box-shadow:var(--sh1),inset 0 1px 0 rgba(255,255,255,.9);
+  display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap;
+}
+footer.site b{color:var(--ink);font-weight:640}
+footer.site a:hover{color:var(--accent-deep)}
+
+@media (max-width:860px){
+  .hero{padding:44px 0 20px}
+  .hero .panel{padding:32px 22px 28px;border-radius:var(--r-lg)}
+  section{padding:52px 0}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  nav.main{display:none}
+  .cta-block{padding:42px 22px}
+  .wrap,header.site{padding:0 16px}
+  .btn-xl{padding:17px 28px;font-size:16px;width:100%}
+}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://vanyaheart.com/#organization","name":"Vanya Heart","legalName":"Vanya Heart (Guangdong) International Trading Co., Ltd.","url":"https://vanyaheart.com/","description":"Vanya Heart manufactures private label makeup and skincare at its own factory in Guangdong, China, from shade matching to filling and packaging.","foundingDate":"2026-10-23","telephone":"+86-131-4939-2728","email":"chao@vanyaheart.com","address":{"@type":"PostalAddress","addressRegion":"Guangdong","addressCountry":"CN","addressLocality":"Guangzhou"},"areaServed":["United States","European Union","United Kingdom","GCC","Southeast Asia"],"knowsAbout":["cosmetics OEM","private label cosmetics","custom formulation","colour cosmetics manufacturing"],"sameAs":["https://www.vanyaheart.cn/","https://directory.websdocs.com/business/vanya-heart","https://www.trade1000.com/b2b/vanya-heart-guangdong-international-trading-co-ltd/"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Halaman Utama","item":"https://vanyaheart.com/id/"},{"@type":"ListItem","position":2,"name":"Proses produksi","item":"https://vanyaheart.com/id/process/"}]}</script>
+<script defer src="/assets/measure-v1.js?v=89f3d116"></script>
+<link rel="stylesheet" href="/assets/proof-links-17.css?v=0993e22"><link rel="stylesheet" href="/assets/pearl26.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts29/dm-sans-normal.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts29/bodoni-moda-normal.woff2"><link rel="stylesheet" href="/assets/type29.css"><link rel="stylesheet" href="/assets/wide32.css"><meta name="google" content="notranslate">
+<link rel="stylesheet" href="/assets/foundation-language.css">
+<link rel="stylesheet" href="/assets/store-language.css?v=store2">
+<link rel="stylesheet" href="/assets/reader-language.css?v=site3">
+<script defer data-section="company" data-view="reader" src="/assets/foundation-language.js?v=intl51"></script>
+<link rel="alternate" hreflang="id" href="https://vanyaheart.com/id/process/">
+<link rel="alternate" hreflang="zh-TW" href="https://vanyaheart.com/zh-tw/process/">
+<link rel="alternate" hreflang="es" href="https://vanyaheart.com/es/process/">
+<link rel="alternate" hreflang="fr" href="https://vanyaheart.com/fr/process/">
+<link rel="alternate" hreflang="fr-CA" href="https://vanyaheart.com/fr-ca/process/">
+<link rel="alternate" hreflang="de" href="https://vanyaheart.com/de/process/">
+<link rel="alternate" hreflang="ar" href="https://vanyaheart.com/ar/process/">
+<link rel="alternate" hreflang="pt-BR" href="https://vanyaheart.com/pt-br/process/">
+<link rel="alternate" hreflang="pt-PT" href="https://vanyaheart.com/pt-pt/process/">
+<link rel="alternate" hreflang="ja" href="https://vanyaheart.com/ja/process/">
+<link rel="alternate" hreflang="ko" href="https://vanyaheart.com/ko/process/">
+<link rel="alternate" hreflang="ru" href="https://vanyaheart.com/ru/process/">
+<link rel="alternate" hreflang="vi" href="https://vanyaheart.com/vi/process/">
+<link rel="alternate" hreflang="th" href="https://vanyaheart.com/th/process/">
+<link rel="alternate" hreflang="it" href="https://vanyaheart.com/it/process/">
+<link rel="alternate" hreflang="nl" href="https://vanyaheart.com/nl/process/">
+<link rel="alternate" hreflang="tr" href="https://vanyaheart.com/tr/process/">
+<link rel="alternate" hreflang="hi" href="https://vanyaheart.com/hi/process/">
+<link rel="alternate" hreflang="ms" href="https://vanyaheart.com/ms/process/">
+<link rel="alternate" hreflang="pl" href="https://vanyaheart.com/pl/process/">
+<link rel="alternate" hreflang="fa" href="https://vanyaheart.com/fa/process/">
+<link rel="alternate" hreflang="he" href="https://vanyaheart.com/he/process/">
+<link rel="alternate" hreflang="tl" href="https://vanyaheart.com/tl/process/">
+<link rel="alternate" hreflang="sv" href="https://vanyaheart.com/sv/process/">
+<link rel="alternate" hreflang="bn" href="https://vanyaheart.com/bn/process/">
+<link rel="alternate" hreflang="uk" href="https://vanyaheart.com/uk/process/">
+<link rel="alternate" hreflang="ro" href="https://vanyaheart.com/ro/process/">
+<link rel="alternate" hreflang="el" href="https://vanyaheart.com/el/process/">
+<link rel="alternate" hreflang="da" href="https://vanyaheart.com/da/process/">
+<link rel="alternate" hreflang="cs" href="https://vanyaheart.com/cs/process/">
+<link rel="alternate" hreflang="fi" href="https://vanyaheart.com/fi/process/">
+<link rel="alternate" hreflang="no" href="https://vanyaheart.com/no/process/">
+<link rel="alternate" hreflang="hu" href="https://vanyaheart.com/hu/process/">
+<link rel="alternate" hreflang="ta" href="https://vanyaheart.com/ta/process/">
+<link rel="alternate" hreflang="ur" href="https://vanyaheart.com/ur/process/">
+<link rel="alternate" hreflang="sw" href="https://vanyaheart.com/sw/process/">
+<link rel="alternate" hreflang="bg" href="https://vanyaheart.com/bg/process/">
+<link rel="alternate" hreflang="sk" href="https://vanyaheart.com/sk/process/">
+<link rel="alternate" hreflang="hr" href="https://vanyaheart.com/hr/process/">
+<link rel="alternate" hreflang="sr" href="https://vanyaheart.com/sr/process/">
+<link rel="alternate" hreflang="af" href="https://vanyaheart.com/af/process/">
+<link rel="alternate" hreflang="ca" href="https://vanyaheart.com/ca/process/">
+<link rel="alternate" hreflang="lt" href="https://vanyaheart.com/lt/process/">
+<link rel="alternate" hreflang="lv" href="https://vanyaheart.com/lv/process/">
+<link rel="alternate" hreflang="sl" href="https://vanyaheart.com/sl/process/">
+<link rel="alternate" hreflang="et" href="https://vanyaheart.com/et/process/">
+<link rel="alternate" hreflang="az" href="https://vanyaheart.com/az/process/">
+<script type="application/json" id="vh-editions">{"en":{"url":"https://vanyaheart.com/process/","title":"Small Batch Makeup Manufacturing: Samples to Production","description":"Plan your first makeup production run in Guangdong. Compare sample and pilot batches, timelines, packaging minimums and approval steps."},"id":{"title":"Produksi kosmetik dalam jumlah kecil, dari sampel hingga pesanan pertama | Vanya Heart","description":"Sebuah run pertama dari 1.000 Lip gloss tabung berbeda dari sampel lab atau lonjakan pilot. Vanya Heart menangani semua tiga tahap di pabriknya sendiri di Guangdong…","url":"https://vanyaheart.com/id/process/"}}</script>
+</head>
+<body>
+<header class="site"><div class="bar">
+  <a class="logo" data-store-path="/" href="/id/">Vanya <span>Heart</span></a>
+  <nav class="main"><a data-store-path="/" href="/id/" data-vh-en='{"0":"Home"}'>Halaman Utama</a><a data-store-path="/products/" href="/id/products/" data-vh-en='{"0":"Products"}'>Produk</a><a data-store-path="/customize/" href="/id/customize/" data-vh-en='{"0":"Formula Lab"}'>Laboratorium kosmetik</a><a data-store-path="/formulation/" href="/id/formulation/" data-vh-en='{"0":"Formulation"}'>Pengembangan formula</a><a data-store-path="/process/" href="/id/process/" data-vh-en='{"0":"Process"}'>Proses produksi</a><a data-store-path="/compliance/" href="/id/compliance/" data-vh-en='{"0":"Compliance"}'>Kepatuhan</a><a data-store-path="/about/" href="/id/about/" data-vh-en='{"0":"About"}'>Tentang kami</a><a href="/blog/" data-vh-en='{"0":"Articles"}'>Artikel</a><a data-store-path="/contact/" href="/id/contact/" data-vh-en='{"0":"Contact"}'>Hubungi kami</a></nav><button class="foundation-language" type="button" aria-haspopup="dialog" aria-controls="language-picker" translate="no" hidden aria-label="Bahasa · Bahasa Indonesia">
+  <i aria-hidden="true"></i><span>Bahasa Indonesia</span><abbr>ID</abbr>
+</button>
+<details class="pl-menu"><summary data-vh-en='{"0":"Menu"}'>Menu navigasi</summary><nav aria-label="Mobile"><a data-store-path="/" href="/id/" data-vh-en='{"0":"Home"}'>Halaman Utama</a><a data-store-path="/products/" href="/id/products/" data-vh-en='{"0":"Products"}'>Produk</a><a data-store-path="/customize/" href="/id/customize/" data-vh-en='{"0":"Formula Lab"}'>Laboratorium kosmetik</a><a data-store-path="/formulation/" href="/id/formulation/" data-vh-en='{"0":"Formulation"}'>Pengembangan formula</a><a data-store-path="/process/" href="/id/process/" data-vh-en='{"0":"Process"}'>Proses produksi</a><a data-store-path="/compliance/" href="/id/compliance/" data-vh-en='{"0":"Compliance"}'>Kepatuhan</a><a data-store-path="/about/" href="/id/about/" data-vh-en='{"0":"About"}'>Tentang kami</a><a href="/blog/" data-vh-en='{"0":"Articles"}'>Artikel</a><a data-store-path="/contact/" href="/id/contact/" data-vh-en='{"0":"Contact"}'>Hubungi kami</a></nav></details>
+  <a class="btn" data-store-path="/design/" href="/id/design/" data-vh-en='{"0":"Customize"}'>Kustomisasi produk</a>
+</div></header>
+<main>
+
+<div class="wrap"><div class="crumb" data-vh-en='{"1":" / Process"}'><a data-store-path="/" href="/id/" data-vh-en='{"0":"Home"}'>Halaman Utama</a> / Proses</div></div>
+<section style="border-top:0"><div class="wrap">
+  <h1 style="font-size:36px;margin:0 0 16px" data-vh-en='{"0":"Small batch makeup manufacturing: from sample to first order"}'>Produksi kosmetik dalam jumlah kecil, dari sampel hingga pesanan pertama</h1>
+  <p class="answer" data-vh-en='{"0":"A first run of 1,000 lip gloss tubes is different from a lab sample or a pilot batch. Vanya Heart handles all three stages at its own factory in Guangdong, China. Allow about 6–10 weeks for a standard project. A custom formula can add 4–8 weeks; confirm testing and component dates before scheduling a launch."}'>Sebuah run pertama dari 1.000 Lip gloss tabung berbeda dari sampel lab atau lonjakan pilot. Vanya Heart menangani semua tiga tahap di pabriknya sendiri di Guangdong, Cina. Berikan sekitar 6–10 minggu untuk proyek standar. Formula custom dapat menambahkan 4-8 minggu; konfirmasi pengujian dan tanggal komponen sebelum merencanakan peluncuran.</p>
+<div id="batch-to-pack" style="margin:1.3em 0;padding:1.05em 1.3em;max-width:78ch;border-left:3px solid currentColor;text-align:left;line-height:1.6;scroll-margin-top:110px"><h2 style="margin:0;font-size:1.16em" data-vh-en='{"0":"From emulsion to packaged cosmetics"}'>Dari emulsi ke kosmetik terpack</h2><p style="margin:.45em 0" data-vh-en='{"0":"Our Guangdong factory uses five emulsifying mixers rated at 2 metric tonnes each. Ask which mixer, filling line and pack specification apply to your formula. The vessel rating is not the minimum order, usable batch weight or daily output. For a production schedule, request the working fill range, mixing and cooling time, changeover allowance and the filling slot for the approved pack."}'>Pabrik Guangdong kami menggunakan lima mixer emulsifying bernilai 2 ton metris masing-masing. Tanya mixer, garis pengisian dan spesifikasi paket yang berlaku untuk formula Anda. Penilaian kapal bukanlah pesanan minimum, berat batch yang dapat digunakan atau output harian. Untuk jadwal produksi, mintalah rentang isian kerja, waktu campuran dan pendingin, ganti rugi dan slot isian untuk paket yang disetujui.</p><p style="margin:0" data-vh-en='{"0":"For 5,000 compacts at a nominal 15 g each, the labelled fill is 75 kg. With 1,000 extra refills it becomes 90 kg before filling losses. Ask which vessel suits that batch. Verify the filling and packing rates separately. "}'>Untuk 5.000 kompak pada nominal 15 g masing-masing, isian berlabel adalah 75 kg. Dengan 1.000 tambahan isi ulang menjadi 90 kg sebelum mengisi kerugian. Tanya kapal mana yang cocok dengan batch itu. Verifikasi tingkat pengisian dan pembungkus secara terpisah. <a style="color:inherit;text-decoration:underline;text-underline-offset:3px" data-store-path="/products/cushion/" href="/id/products/cushion/#refill-run" data-vh-en='{"0":"Check the insert count and trial record"}'>Periksa jumlah insert dan rekaman uji coba</a>.</p></div>
+<div id="small-batch" style="scroll-margin-top:105px"><h2 data-vh-en='{"0":"Choosing a small batch makeup manufacturer"}'>Memilih produsen make up kecil</h2>
+<p data-vh-en='{"0":"Ask which quantity the manufacturer is quoting. A sample jar, a line trial and a finished retail unit answer different questions."}'>Tanya berapa banyak yang dikutip produsen. Sebuah botol sampel, uji coba garis dan unit ritel selesai menjawab pertanyaan yang berbeda.</p>
+<div class="steps3"><div class="card"><b data-vh-en='{"0":"Lab sample"}'>Sampel lab</b><small data-vh-en='{"0":"Does the texture or shade match? Record the sample code and lighting. A hand-filled jar cannot show how a pump will dispense."}'>Apakah tekstur atau warnanya cocok? Rekam kode sampel dan pencahayaan. Sebuah botol yang diisi dengan tangan tidak dapat menunjukkan bagaimana pompa akan mendistribusikan.</small></div>
+<div class="card"><b data-vh-en='{"0":"Pilot batch"}'>Pilot dari Batch</b><small data-vh-en='{"0":"Does the formula run through the intended equipment? Compare fill weights and leakage in the actual packaging. Ask whether trial units are included in the bulk count."}'>Apakah formula berjalan melalui peralatan yang dimaksudkan? Bandingkan berat isian dan kebocoran pada kemasan yang sebenarnya. Tanya apakah unit uji coba termasuk dalam penghitungan bulk.</small></div>
+<div class="card"><b data-vh-en='{"0":"Retail production"}'>Produksi ritel</b><small data-vh-en='{"0":"How many finished units can you sell? Separate retained samples, testers and extra printed parts from the quantity in your purchase order."}'>Berapa banyak unit yang sudah selesai yang bisa kau jual? Memisahkan sampel yang dipegang, tester dan bagian tambahan yang dicetak dari kuantitas dalam pesanan pembelian Anda.</small></div></div>
+<p style="margin-top:18px"><a style="text-decoration:underline" data-store-path="/products/" href="/id/products/#first-order" data-vh-en='{"0":"Check a first order by shade"}'>Periksa urutan pertama dengan shade</a> · <a style="text-decoration:underline" href="/blog/how-to-choose-cosmetics-oem-factory/#brief" data-vh-en='{"0":"Download the sourcing requirements"}'>Unduh persyaratan sumber daya</a></p></div>
+<aside id="vh-order-check" style="margin:1em 0;max-width:68ch;padding:.8em 1em;border-left:3px solid currentColor;text-align:left;font-size:16px;line-height:1.55" data-vh-en='{"2":"Sample lead times are counted in working days from confirmation of the reference sample. Ask for three milestones: lab sample, approved sample in the chosen component, and release for bulk filling. For example, a 10–14 day face serum sample is not a promise that stability work or bottle testing will be finished in two weeks. "}'><strong data-vh-en='{"0":"Which date belongs in the purchase plan?"}'>Tanggal apa yang masuk dalam rencana pembelian?</strong><br>Waktu sampel dihitung dalam hari kerja dari konfirmasi sampel referensi. Minta tiga milestone: sampel lab, sampel yang disetujui dalam komponen yang dipilih, dan melepaskan untuk isian bulk. Misalnya, sampel serum wajah 10–14 hari bukanlah janji bahwa pekerjaan stabilitas atau pengujian botol akan selesai dalam dua minggu. <a style="color:inherit;text-decoration:underline" data-store-path="/products/serum/" href="/id/products/serum/" data-vh-en='{"0":"Face serum specifications"}'>Spesifikasi serum wajah</a></aside>
+
+</div></section>
+<section><div class="wrap"><h3 data-vh-en='{"0":"Week 1 — Product specifications and feasibility"}'>Minggu 1 — Spesifikasi produk dan kelayakan</h3><p data-vh-en='{"0":"Written specification, target market check, preliminary cost sheet. Output: go / no-go and a formula route."}'>Spesifikasi tertulis, periksa pasar target, biaya awal. Output: go / no-go dan rute formula.</p><h3 data-vh-en='{"0":"Week 2–3 — Lab sample"}'>Minggu 2-3 — sampel lab</h3><p data-vh-en='{"0":"200–500 g batch, colour matching under D65, texture and wear evaluation. Up to 3 revision rounds."}'>200–500 g batch, warna yang cocok di bawah D65, tekstur dan evaluasi kerusakan. Hingga 3 putaran revisi.</p><h3 data-vh-en='{"0":"Week 3–4 — Stability start"}'>Minggu 3-4 — Stabilitas dimulai</h3><p data-vh-en='{"0":"45 °C accelerated and freeze-thaw cycles begin. Nothing goes to bulk before this clears."}'>45 ° C dipercepat dan siklus beku-mencair dimulai. Tidak ada yang akan dibuang sebelum ini selesai.</p><h3 data-vh-en='{"0":"Week 5–6 — Pilot batch"}'>Minggu 5-6 — Pilot batch</h3><p data-vh-en='{"0":"5–10 kg pilot on the production line, fill trial with the actual packaging."}'>5-10 kg pilot di jalur produksi, isi percobaan dengan kemasan yang sebenarnya.</p><h3 data-vh-en='{"0":"Week 7–9 — Bulk production"}'>Minggu 7–9 — Produksi massal</h3><p data-vh-en='{"0":"Full run, in-process QC, retained samples per batch."}'>Full run, dalam proses QC, dipelihara sampel per batch.</p><h3 data-vh-en='{"0":"Week 9–10 — Documentation and shipment"}'>Minggu 9–10 — Dokumentasi dan pengiriman</h3><p data-vh-en='{"0":"COA, MSDS, and market-specific documents (CPNP for the EU, FDA registration for US OTC sunscreens)."}'>COA, MSDS, dan dokumen pasar spesifik (CPNP untuk UE, pendaftaran FDA untuk AS OTC sunscreen).</p><p><a href="/blog/chinese-cosmetics-manufacturer-for-export/" data-vh-en='{"0":"Where in China can I find a cosmetics manufacturer for export?"}'>Di mana di Cina aku bisa menemukan produsen kosmetik untuk ekspor?</a></p></div></section>
+<section><div class="wrap"><h3 data-vh-en='{"0":"What delays a project most often"}'>Apa yang menunda proyek paling sering</h3><p data-vh-en='{"0":"Packaging, not formulation. A formula is usually approved within three rounds; a custom bottle or compact can add 4–6 weeks of tooling and a further 2 weeks of transit. If your launch date is fixed, choose packaging from an existing mould first and differentiate on formula."}'>Kemasan, bukan formulasi. Sebuah formula biasanya disetujui dalam tiga putaran; botol custom atau kompak dapat menambahkan 4-6 minggu alat dan 2 minggu transit tambahan. Jika tanggal peluncuran Anda tetap, pilih kemasan dari cetakan yang ada pertama dan berbeda pada formula.</p><h3 data-vh-en='{"0":"What you should receive at each stage"}'>Apa yang harus kau terima di setiap tahap</h3><p data-vh-en='{"0":"Product specification stage: a written feasibility note and a cost range. Sample stage: a 200–500 g batch with a colour measurement under D65. Pilot stage: a 5–10 kg run report including fill weights and any line adjustments. Bulk stage: a COA per batch and retained samples."}'>Tahap spesifikasi produk: catatan kelayakan tertulis dan rentang biaya. Tahap sampel: 200–500 g batch dengan pengukuran warna di bawah D65. Tahap pilot: laporan 5–10 kg berjalan termasuk berat isi dan penyesuaian garis apapun. Tahap bulk: COA per batch dan sampel yang dipelihara.</p><h3 data-vh-en='{"0":"Where projects actually fail"}'>Dimana proyek benar-benar gagal</h3><p data-vh-en='{"0":"Three places: an unapproved packaging change made after the pilot, a stability failure discovered after bulk is scheduled, and a regulatory requirement found after artwork is printed. All three are avoidable with a written checklist at week one."}'>Tiga tempat: perubahan kemasan yang tidak disetujui yang dilakukan setelah pilot, kegagalan stabilitas ditemukan setelah bulk dijadwalkan, dan persyaratan peraturan ditemukan setelah karya seni dicetak. Semuanya bisa dihindari dengan daftar cek yang ditulis pada minggu pertama.</p></div></section>
+
+
+<section id="buyer-comparison" style="scroll-margin-top:110px"><div class="wrap"><style>
+#buyer-comparison th[scope=row]{text-transform:none;letter-spacing:normal;font-size:1em;color:inherit}
+#buyer-comparison td,#buyer-comparison th{vertical-align:top;word-break:normal}
+@media(max-width:720px){#buyer-comparison table,#buyer-comparison tbody,#buyer-comparison tr,#buyer-comparison td,#buyer-comparison th{display:block;width:100%;box-sizing:border-box;text-align:left}
+#buyer-comparison tr{border-top:1px solid #cabda8;padding:9px 0}#buyer-comparison tr>*{padding:6px 14px;border:none}
+#buyer-comparison thead{position:absolute;clip-path:inset(100%);height:1px;overflow:hidden}
+#buyer-comparison td:nth-child(3)::before{content:'Confirm: ';font-weight:600}}
+</style><h2 data-vh-en='{"0":"Who signs off each OEM decision?"}'>Siapa yang menandatangani setiap keputusan OEM?</h2><p data-vh-en='{"0":"Our factory confirms the product specifications for your quotation. Confirm the line, formula code and packaging specification with our factory before approving production."}'>Pabrik kami mengkonfirmasi spesifikasi produk untuk penawaran Anda. Konfirmasi garis, kode formula dan spesifikasi kemasan dengan pabrik kami sebelum menyetujui produksi.</p><div style="max-width:100%;overflow-x:auto"><table style="width:100%;line-height:1.55;text-align:left"><thead><tr><th scope="col" data-vh-en='{"0":"Decision"}'>Keputusan</th><th scope="col" data-vh-en='{"0":"Evidence to request"}'>Bukti untuk diminta</th><th scope="col" data-vh-en='{"0":"Hold if"}'>Tunggu jika</th></tr></thead><tbody><tr><th scope="row" data-vh-en='{"0":"Formula and shade"}'>Formula dan warna</th><td data-vh-en='{"0":"Reference ID, formula version and approved physical sample."}'>Referensi ID, versi formula dan sampel fisik yang disetujui.</td><td data-vh-en='{"0":"The lab sample has no matching record."}'>Sampel lab tidak memiliki catatan yang cocok.</td></tr><tr><th scope="row" data-vh-en='{"0":"Packaging and filling"}'>Kemasan dan pengisian</th><td data-vh-en='{"0":"Part codes, filled sample and agreed dispensing checks."}'>Kode bagian, sampel yang diisi dan periksa dispensing yang disepakati.</td><td data-vh-en='{"0":"The test uses a different pump or insert."}'>Tes menggunakan pompa atau insert yang berbeda.</td></tr><tr><th scope="row" data-vh-en='{"0":"Order release"}'>Perintah untuk melepaskan</th><td data-vh-en='{"0":"Actual production entity, lot reference, agreed checks and named approver."}'>Entitas produksi yang sebenarnya, referensi lot, periksa yang disepakati dan penerima izin yang disebut.</td><td data-vh-en='{"0":"The production site or approved version has changed."}'>Situs produksi atau versi yang disetujui telah berubah.</td></tr></tbody></table></div><p data-vh-en='{"0":"Try the ","2":" or the ","4":". Mark every unanswered item as open."}'>Cobalah <a data-store-path="/products/foundation/" href="/id/products/foundation/#buyer-comparison" data-vh-en='{"0":"three-shade specifications"}'>Spesifikasi tiga warna</a> atau <a data-store-path="/products/serum/" href="/id/products/serum/#buyer-comparison" data-vh-en='{"0":"two-pump comparison"}'>Perbandingan dua pompa</a>. Tandai setiap item yang tidak dijawab sebagai terbuka.</p></div></section>
+<aside class="room-shortcut"><b data-vh-en='{"0":"From product specifications to lab samples"}'>Dari spesifikasi produk sampai sampel lab</b><span data-vh-en='{"0":"Try a two-pack comparison before requesting samples."}'>Coba perbandingan dua paket sebelum meminta sampel.</span><a data-store-path="/sample-room/" href="/id/sample-room/" data-vh-en='{"0":"View 3 sample requests →"}'>Lihat 3 permintaan sampel →</a><a data-store-path="/launch-planner/" href="/id/launch-planner/" data-vh-en='{"0":"Calculate a launch window →"}'>Menghitung jendela peluncuran →</a></aside>
+<section id="first-run"><div class="wrap"><h2 data-vh-en='{"0":"Which first orders fit the published OEM minimums?"}'>Pesanan pertama mana yang sesuai dengan minimum OEM yang diterbitkan?</h2>
+<p data-vh-en='{"0":"Our factory in Guangdong confirms the commercial requirements for your order. These are planning ranges, not a binding quotation. Sample times start when the reference sample is confirmed. Confirm shipping, revisions and bulk release dates separately."}'>Pabrik kami di Guangdong mengkonfirmasi persyaratan komersial untuk pesanan Anda. Ini adalah rentang perencanaan, bukan kutipan yang mengikat. Waktu sampel dimulai ketika sampel referensi dikonfirmasi. Konfirmasi pengiriman, revisi dan tanggal rilis bulk secara terpisah.</p>
+<table><thead><tr><th scope="col" data-vh-en='{"0":"Product and minimum"}'>Produk dan minimum</th><th scope="col" data-vh-en='{"0":"First sample"}'>Sampel pertama</th><th scope="col" data-vh-en='{"0":"Confirm before paying"}'>Konfirmasi sebelum membayar</th></tr></thead><tbody>
+<tr><th scope="row" data-vh-en='{"2":"1,000 tubes"}'><a data-store-path="/products/lipgloss/" href="/id/products/lipgloss/" data-vh-en='{"0":"Lip gloss"}'>Lip gloss makeup</a><br>1.000 Tabung</th><td data-vh-en='{"0":"5–7 working days"}'>5–7 hari kerja</td><td data-vh-en='{"0":"Tint split, wiper fit and printed tube minimum"}'>Tint split, wiper fit dan tabung cetak minimal</td></tr>
+<tr><th scope="row" data-vh-en='{"2":"1,000 bottles per shade"}'><a data-store-path="/products/foundation/" href="/id/products/foundation/" data-vh-en='{"0":"Liquid foundation"}'>Foundation cair</a><br>1.000 botol per warna</th><td data-vh-en='{"0":"7–10 working days"}'>7–10 hari kerja</td><td data-vh-en='{"0":"Shade code and minimum for each decorated component"}'>Kode warna dan minimum untuk setiap komponen yang didekorasi</td></tr>
+<tr><th scope="row" data-vh-en='{"2":"1,000 bottles"}'><a data-store-path="/products/serum/" href="/id/products/serum/" data-vh-en='{"0":"Face serum"}'>Serum wajah</a><br>1.000 botol</th><td data-vh-en='{"0":"10–14 working days"}'>10–14 hari kerja</td><td data-vh-en='{"0":"Formula version, pump lots and compatibility clearance"}'>Versi formula, pompa lots dan kecocokan clearance</td></tr>
+<tr><th scope="row" data-vh-en='{"2":"1,000 units"}'><a data-store-path="/products/cushion/" href="/id/products/cushion/" data-vh-en='{"0":"Cushion foundation"}'>Fundasi cushion</a><br>1.000 unit</th><td data-vh-en='{"0":"10–15 working days"}'>10–15 hari kerja</td><td data-vh-en='{"0":"Case revision, insert count and written shade split"}'>Revisi kasus, hitung masukan dan pembagian warna tulisan</td></tr>
+<tr><th scope="row" data-vh-en='{"2":"1,000 sifter jars"}'><a data-store-path="/products/powder/" href="/id/products/powder/#formula-options" data-vh-en='{"0":"Loose setting powder"}'>Buah-buahan</a><br>1.000 gelas sifter</th><td data-vh-en='{"0":"10–15 working days"}'>10–15 hari kerja</td><td data-vh-en='{"0":"Minimum per blend, net weight, sifter opening and puff pickup. Quote pressed compacts separately."}'>Minimum per campuran, berat net, sifter membuka dan puff pickup. Cita dicetak kompak secara terpisah.</td></tr>
+<tr><th scope="row" data-vh-en='{"2":"1,000 tubes"}'><a data-store-path="/products/mascara/" href="/id/products/mascara/#formula-options" data-vh-en='{"0":"Mascara"}'>Maskara</a><br>1.000 Tabung</th><td data-vh-en='{"0":"10–15 working days"}'>10–15 hari kerja</td><td data-vh-en='{"0":"One brush and wiper set, fill volume and brush delivery date. Confirm a second wand separately."}'>Satu set sikat dan wiper, isi volume dan tanggal pengiriman sikat. Konfirmasi tongkat kedua terpisah.</td></tr>
+</tbody></table><h3 data-vh-en='{"0":"Who makes and releases this order?"}'>Siapa yang membuat dan merilis perintah ini?</h3>
+<p data-vh-en='{"0":"Vanya Heart manufactures and fills your product at its own factory in Guangdong. Ask us to confirm the formula code, filling line and release contact on your quotation. Match the production sample to your approved reference before release."}'>Vanya Heart memproduksi dan mengisi produk Anda di pabriknya sendiri di Guangdong. Minta kami untuk mengkonfirmasi kode formula, garis pengisian dan kontak peluncuran pada kutipan Anda. Sesuaikan sampel produksi dengan referensi yang disetujui sebelum dirilis.</p>
+<p><a href="/blog/auditing-cosmetics-oem-factory/" data-vh-en='{"0":"Read the evidence checklist"}'>Baca daftar buktinya</a> · <a data-store-path="/contact/" href="/id/contact/" data-vh-en='{"0":"Send your order requirements"}'>Kirimkan permintaanmu</a></p></div></section>
+<section id="vh-oem-brief"><div class="wrap"><h2 data-vh-en='{"0":"What starts the sample clock?"}'>Apa yang memulai jam sampel?</h2><p data-vh-en='{"0":"Ask whether the quoted lead time starts after payment, acceptance of the product specifications or receipt of the last component. Put the start event on the project sheet."}'>Tanya apakah waktu yang dikutip dimulai setelah pembayaran, penerimaan spesifikasi produk atau penerimaan komponen terakhir. Letakkan peristiwa awal pada lembar proyek.</p><p data-vh-en='{"0":"For changes after approval, record which sample or packaging checks must be repeated, who signs off and the revised dispatch date."}'>Untuk perubahan setelah persetujuan, rekaman yang sampel atau periksa kemasan harus diulang, yang menandatangani off dan tanggal pengiriman revisi.</p><p data-vh-en='{"1":" Request a breakdown of the sample fee, additional revisions and freight. Ask which costs are credited against a repeat order."}'><strong data-vh-en='{"0":"Quote check:"}'>Periksa kutipan:</strong> Mintalah keterangan tentang biaya sampel, revisi tambahan dan pengiriman. Tanya biaya yang dikreditkan terhadap pesanan ulang.</p><p><a data-store-path="/formulation/" href="/id/formulation/" data-vh-en='{"0":"Choose the formula route →"}'>Pilih rute formula →</a></p></div></section>
+<!-- vh-discovery:start --><aside id="vh-discovery" class="wrap" style="margin:1.25rem auto;padding:1rem;box-sizing:border-box;max-width:min(100%,70rem);background:#f5f3ef;color:#263531;line-height:1.55;overflow-wrap:anywhere"><h2 style="font-size:1.25rem;color:inherit" data-vh-en='{"0":"Choose the sample to sign off"}'>Pilih sampel untuk ditanda tangani</h2><p data-vh-en='{"0":"Keep the applicator, fill and package together for the approval round. A change to one part can change the result."}'>Simpan aplikator, isi dan paket bersama-sama untuk putaran persetujuan. Perubahan pada satu bagian bisa mengubah hasil.</p><ul style="list-style:disc;padding-left:1.35rem"><li><a style="text-decoration:underline;color:inherit" data-store-path="/products/cushion/" href="/id/products/cushion/" data-vh-en='{"0":"Check cushion foundation specifications"}'>Periksa spesifikasi Cushion foundation</a></li><li><a style="text-decoration:underline;color:inherit" href="/blog/cushion-vs-liquid-foundation/" data-vh-en='{"0":"Compare cushion and liquid foundation orders"}'>Bandingkan cushion dan Foundation Cair order</a></li><li><a style="text-decoration:underline;color:inherit" data-store-path="/products/lipgloss/" href="/id/products/lipgloss/" data-vh-en='{"0":"Check the lip gloss packaging and applicator"}'>Periksa kemasan dan aplikator Lip gloss</a></li><li><a style="text-decoration:underline;color:inherit" data-store-path="/design/lipstick/" href="/id/design/lipstick/" data-vh-en='{"0":"Specify a lipstick mechanism"}'>Tentukan mekanisme lipstik</a></li></ul></aside><!-- vh-discovery:end -->
+</main>
+<footer class="site"><div class="wrap"><div class="bar">
+  <div data-vh-en='{"3":"\n    Vanya Heart (Guangdong) International Trading Co., Ltd.","5":"\n    Guangdong, China · chao@vanyaheart.com · +86-131-4939-2728\n  "}'>
+    <b>Vanya Heart</b><br>
+    Vanya Heart · Perusahaan kita<br>
+    Guangdong, Cina · chao@vanyaheart.com · +86-131-4939-2728
+  </div>
+  <div>
+    <a data-store-path="/products/" href="/id/products/" data-vh-en='{"0":"Products"}'>Produk</a> · <a data-store-path="/formulation/" href="/id/formulation/" data-vh-en='{"0":"Formulation"}'>Pengembangan formula</a> ·
+    <a data-store-path="/process/" href="/id/process/" data-vh-en='{"0":"Process"}'>Proses produksi</a> · <a data-store-path="/compliance/" href="/id/compliance/" data-vh-en='{"0":"Compliance"}'>Kepatuhan</a><br>
+    <a data-store-path="/about/" href="/id/about/" data-vh-en='{"0":"About"}'>Tentang kami</a> · <a href="/blog/" data-vh-en='{"0":"Articles"}'>Artikel</a> ·
+    <a data-store-path="/faq/" href="/id/faq/" data-vh-en='{"0":"FAQ"}'>Tanya jawab</a> · <a data-store-path="/glossary/" href="/id/glossary/" data-vh-en='{"0":"Glossary"}'>Glosarium</a> ·
+    <a data-store-path="/contact/" href="/id/contact/" data-vh-en='{"0":"Contact"}'>Hubungi kami</a>
+  </div>
+</div></div></footer>
+<dialog id="language-picker" translate="no" aria-labelledby="language-title">
+  <div class="language-heading">
+    <h2 id="language-title">Bahasa</h2>
+    <button type="button" aria-label="Close">×</button>
+  </div>
+  <input type="search" placeholder="Search languages" aria-label="Search languages" autocomplete="off" dir="auto">
+  <div class="language-options"></div>
+  <p role="status" hidden></p>
+</dialog>
+</body>
+</html>

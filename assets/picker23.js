@@ -23,7 +23,7 @@
   const review=document.getElementById('sample-review');
   const controls=[...document.querySelectorAll('#choose-samples button,#choose-samples select,#pack-studio button,#pack-studio select,#pack-studio .pl-brand input')];
   const field=k=>form.elements.namedItem(k);
-  const destinations=[...document.links].filter(a=>a.origin===location.origin&&((a.pathname===`/quote/${root.dataset.kind}/`&&a.hash==='#quote')||a.pathname===(lip?'/blog/private-label-lip-gloss-cost/':'/blog/1762e18493e46ff9704f0d76/')));
+  const destinations=[...document.links].filter(a=>a.origin===location.origin&&(((a.dataset.storePath || a.pathname)===`/quote/${root.dataset.kind}/`&&a.hash==='#quote')||(a.dataset.storePath || a.pathname)===(lip?'/blog/private-label-lip-gloss-cost/':'/blog/1762e18493e46ff9704f0d76/')));
   const contactLinks=[...document.links].filter(a=>a.hostname==='wa.me'||a.protocol==='mailto:').map(a=>[a,a.href]);
   const pressed=b=>b.getAttribute('aria-pressed')==='true';
   const choice=s=>s.selectedOptions[0]?.dataset.en||'';
@@ -170,7 +170,7 @@
     draw(parts,sync);
     const next=root.querySelector('.kit22-next');if(next)next.href=sync(new URL(next.href));
     const stock=root.querySelector('.art-samples');if(ids.length&&stock)stock.open=true;
-    for(const a of document.links)if(a.origin===location.origin && a.pathname===`/design/${root.dataset.kind}/`)a.href=lab.sync(new URL(a.href)).href;
+    for(const a of document.links)if(a.origin===location.origin && (a.dataset.storePath || a.pathname)===`/design/${root.dataset.kind}/`)a.href=lab.sync(new URL(a.href)).href;
     for(const a of destinations)a.href=sync(new URL(a.href));
     const description=parts.join('\n');
     for(const [a,href] of contactLinks){
@@ -179,11 +179,11 @@
       const intro=target.searchParams.get(key)||`Hello Vanya Heart, I would like to discuss private label ${lip?'lip gloss':'liquid foundation'}.`;
       a.href=description?href.split('?')[0]+'?'+key+'='+encodeURIComponent(intro+'\nSample preferences: '+description):href;
     }
-    if(form){for(const a of document.links)if(a.origin===location.origin && a.pathname===`/products/${root.dataset.kind}/`)a.href=sync(new URL(a.href));}
+    if(form){for(const a of document.links)if(a.origin===location.origin && (a.dataset.storePath || a.pathname)===`/products/${root.dataset.kind}/`)a.href=sync(new URL(a.href));}
     if(!form){
       for(const a of document.links) {
         const u=new URL(a.href);
-        if(u.origin===location.origin && u.pathname==='/contact/' && u.searchParams.get('category')===root.dataset.kind && !u.searchParams.has('review'))a.href=sync(u);
+        if(u.origin===location.origin && (a.dataset.storePath || u.pathname)==='/contact/' && u.searchParams.get('category')===root.dataset.kind && !u.searchParams.has('review'))a.href=sync(u);
       }
       if(location.protocol.startsWith('http')){
         try{const next=sync(new URL(location.href));if(next!==location.href)history.replaceState(history.state,'',next);}catch{}

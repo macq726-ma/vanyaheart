@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="et" dir="ltr">
+<head>
+<meta charset="utf-8"><meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Valige toode · Kohanda | Vanya Heart</title>
+<meta name="description" content="Vali toode, et kohandada oma valemit, toonid ja pakend. Küsi pakkumist, kui oled valmis.">
+<link rel="canonical" href="https://vanyaheart.com/et/design/">
+<link rel="alternate" hreflang="zh-CN" href="https://www.vanyaheart.cn/design/">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Valige toode · Kohanda | Vanya Heart">
+<meta property="og:description" content="Vali toode, et kohandada oma valemit, toonid ja pakend. Küsi pakkumist, kui oled valmis.">
+<meta property="og:url" content="https://vanyaheart.com/et/design/">
+<meta property="og:site_name" content="Vanya Heart">
+
+<meta name="google-site-verification" content="MKRGpoPs-TyMj8IoGkATdz0q-k5Nlg2EXbRHwCCaoiU">
+<link rel="alternate" hreflang="en" href="https://vanyaheart.com/design/">
+<link rel="alternate" hreflang="x-default" href="https://vanyaheart.com/design/">
+<style>
+:root{
+  --ink:#141210; --ink2:#38342D; --muted:#6B665D;
+  --line:rgba(20,18,16,.10);
+  --accent:#8F6F45; --accent-deep:#6A5230;
+  --r:22px; --r-lg:30px; --r-xl:40px;
+  --sh1:0 1px 2px rgba(20,18,16,.05);
+  --sh2:0 4px 14px -6px rgba(20,18,16,.14), 0 26px 60px -34px rgba(20,18,16,.30);
+  --sh3:0 10px 30px -12px rgba(20,18,16,.20), 0 60px 120px -60px rgba(20,18,16,.42);
+}
+*{box-sizing:border-box}
+html{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;scroll-behavior:smooth}
+body{
+  margin:0;color:var(--ink);position:relative;min-height:100vh;background:#F7F4EE;
+  font:16px/1.68 ui-sans-serif,-apple-system,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+body:before{
+  content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+    radial-gradient(50vw 42vw at 4% 0%,  rgba(240,206,164,.72) 0%, rgba(240,206,164,0) 60%),
+    radial-gradient(44vw 38vw at 96% 4%, rgba(168,214,199,.62) 0%, rgba(168,214,199,0) 58%),
+    radial-gradient(48vw 44vw at 84% 92%, rgba(196,182,226,.58) 0%, rgba(196,182,226,0) 60%),
+    radial-gradient(42vw 38vw at 10% 84%, rgba(236,196,196,.55) 0%, rgba(236,196,196,0) 62%),
+    radial-gradient(40vw 36vw at 50% 48%, rgba(190,210,236,.5) 0%, rgba(190,210,236,0) 64%),
+    linear-gradient(160deg,#FBF9F4 0%,#F2EFE9 100%);
+}
+body:after{
+  content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(30vw 30vw at 30% 30%, rgba(255,255,255,.55), transparent 65%),
+    radial-gradient(26vw 26vw at 72% 62%, rgba(255,255,255,.42), transparent 68%);
+  animation:drift 26s ease-in-out infinite alternate;
+}
+@keyframes drift{
+  0%{transform:translate3d(0,0,0) scale(1)}
+  100%{transform:translate3d(-4%,3%,0) scale(1.08)}
+}
+@media (prefers-reduced-motion:reduce){body:after{animation:none}}
+
+a{color:inherit;text-decoration:none}
+::selection{background:rgba(143,111,69,.18)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+/* ---------------- glass base ---------------- */
+.glass{
+  position:relative;border-radius:var(--r);isolation:isolate;
+  background:linear-gradient(150deg,rgba(255,255,255,.62),rgba(255,255,255,.32) 52%,rgba(255,255,255,.48));
+  -webkit-backdrop-filter:blur(34px) saturate(200%);backdrop-filter:blur(34px) saturate(200%);
+  box-shadow:var(--sh2),inset 0 1px 0 rgba(255,255,255,.92),inset 0 -1px 0 rgba(255,255,255,.35);
+}
+.glass:before{
+  content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;z-index:1;pointer-events:none;
+  background:linear-gradient(150deg,rgba(255,255,255,.98),rgba(255,255,255,.16) 38%,rgba(255,255,255,.05) 62%,rgba(255,255,255,.75));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;
+}
+.glass:after{
+  content:"";position:absolute;left:8%;right:8%;top:0;height:44%;border-radius:inherit;pointer-events:none;z-index:0;opacity:.75;
+  background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0));
+  -webkit-mask:linear-gradient(180deg,#000,transparent);mask:linear-gradient(180deg,#000,transparent);
+}
+
+/* ---------------- header ---------------- */
+header.site{position:sticky;top:14px;z-index:60;max-width:1120px;margin:14px auto 0;padding:0 24px}
+header.site .bar{
+  display:flex;align-items:center;justify-content:space-between;gap:26px;height:64px;padding:0 10px 0 24px;border-radius:999px;
+  background:linear-gradient(150deg,rgba(255,255,255,.68),rgba(255,255,255,.34));
+  -webkit-backdrop-filter:blur(32px) saturate(200%);backdrop-filter:blur(32px) saturate(200%);
+  box-shadow:var(--sh2),inset 0 1px 0 rgba(255,255,255,.95);
+  border:1px solid rgba(255,255,255,.7);
+}
+.logo{font-weight:650;letter-spacing:-.015em;font-size:16.5px}
+.logo span{color:var(--accent)}
+nav.main{display:flex;gap:24px;font-size:14px}
+nav.main a{color:var(--muted);transition:color .18s}
+nav.main a:hover{color:var(--ink)}
+
+/* ---------------- buttons ---------------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  padding:13px 24px;border-radius:999px;font-size:14.5px;font-weight:600;line-height:1;
+  color:#fff;background:linear-gradient(180deg,#2A241C,#12100C);
+  box-shadow:0 1px 2px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.18),0 10px 24px -14px rgba(20,18,16,.7);
+  transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s;
+}
+.btn:hover{transform:translateY(-1.5px);box-shadow:0 2px 6px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.24),0 18px 34px -16px rgba(20,18,16,.65)}
+.btn.ghost{
+  color:var(--ink);border:1px solid rgba(255,255,255,.9);
+  background:linear-gradient(150deg,rgba(255,255,255,.8),rgba(255,255,255,.48));
+  -webkit-backdrop-filter:blur(24px) saturate(190%);backdrop-filter:blur(24px) saturate(190%);
+  box-shadow:var(--sh1),inset 0 1px 0 rgba(255,255,255,.95);
+}
+.btn.ghost:hover{background:linear-gradient(150deg,rgba(255,255,255,.92),rgba(255,255,255,.62))}
+.btn-xl{
+  padding:19px 40px;font-size:17px;letter-spacing:-.01em;
+  box-shadow:0 3px 10px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.22),0 26px 50px -22px rgba(20,18,16,.8);
+}
+.btn-xl:hover{transform:translateY(-2px)}
+.btn-xl.ghost{box-shadow:var(--sh2),inset 0 1px 0 rgba(255,255,255,.95);color:var(--ink)}
+
+/* ---------------- hero ---------------- */
+.hero{padding:82px 0 34px;position:relative}
+.hero .panel{padding:54px 54px 46px;border-radius:var(--r-xl)}
+.kicker{
+  display:inline-flex;align-items:center;gap:8px;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--accent-deep);margin-bottom:24px;padding:7px 15px;border-radius:999px;
+  background:rgba(255,255,255,.58);border:1px solid rgba(255,255,255,.9);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+}
+.hero h1{font-size:clamp(33px,4.4vw,54px);line-height:1.045;letter-spacing:-.04em;font-weight:645;margin:0 0 22px;max-width:830px}
+.hero p.lead{font-size:17.5px;line-height:1.66;color:var(--ink2);max-width:640px;margin:0 0 34px}
+.hero .cta{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.hero .hint{font-size:13px;color:var(--muted);margin-top:18px}
+
+/* ---------------- stats ---------------- */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:44px}
+.stats .cell{
+  padding:20px 22px;border-radius:var(--r-lg);border:1px solid rgba(255,255,255,.85);
+  background:linear-gradient(150deg,rgba(255,255,255,.72),rgba(255,255,255,.42));
+  -webkit-backdrop-filter:blur(28px) saturate(190%);backdrop-filter:blur(28px) saturate(190%);
+  box-shadow:var(--sh1),inset 0 1px 0 rgba(255,255,255,.95);
+}
+.stats b{display:block;font-size:27px;letter-spacing:-.035em;font-weight:650;line-height:1.2}
+.stats span{display:block;font-size:12.5px;color:var(--muted);margin-top:2px;line-height:1.45}
+
+/* ---------------- sections ---------------- */
+section{padding:74px 0;position:relative}
+h1{letter-spacing:-.035em;font-weight:645}
+h2{font-size:clamp(23px,2.5vw,30px);letter-spacing:-.03em;font-weight:635;margin:0 0 22px}
+h3{font-size:17px;letter-spacing:-.012em;margin:32px 0 9px;font-weight:635}
+p{margin:0 0 16px;color:var(--ink2)}
+
+/* ---------------- cards ---------------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(252px,1fr));gap:16px}
+.card{
+  display:block;padding:22px 22px 20px;border-radius:var(--r-lg);border:1px solid rgba(255,255,255,.85);
+  background:linear-gradient(150deg,rgba(255,255,255,.68),rgba(255,255,255,.38));
+  -webkit-backdrop-filter:blur(30px) saturate(195%);backdrop-filter:blur(30px) saturate(195%);
+  box-shadow:var(--sh1),inset 0 1px 0 rgba(255,255,255,.95);
+  transition:transform .24s cubic-bezier(.2,.8,.2,1),box-shadow .24s,background .24s;
+}
+.card:hover{
+  transform:translateY(-4px);box-shadow:var(--sh2),inset 0 1px 0 rgba(255,255,255,.95);
+  background:linear-gradient(150deg,rgba(255,255,255,.86),rgba(255,255,255,.56));
+}
+.card b{display:block;font-size:15.5px;letter-spacing:-.012em;margin-bottom:5px;font-weight:640}
+.card small{color:var(--muted);font-size:12.5px;line-height:1.5;display:block}
+
+.steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}
+@media (max-width:860px){ .steps3{grid-template-columns:1fr} }
+
+/* ---------------- category chooser ---------------- */
+.catlist{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.cat{
+  position:relative;display:block;padding:30px 30px 28px;border-radius:26px;
+  border:1px solid rgba(255,255,255,.85);
+  background:linear-gradient(150deg,rgba(255,255,255,.74),rgba(255,255,255,.44));
+  -webkit-backdrop-filter:blur(30px) saturate(195%);backdrop-filter:blur(30px) saturate(195%);
+  box-shadow:var(--sh1),inset 0 1px 0 rgba(255,255,255,.95);
+  transition:transform .24s cubic-bezier(.2,.8,.2,1),box-shadow .24s,background .24s;
+}
+.cat:hover{transform:translateY(-4px);box-shadow:var(--sh2),inset 0 1px 0 rgba(255,255,255,.95);
+  background:linear-gradient(150deg,rgba(255,255,255,.92),rgba(255,255,255,.62))}
+.cat-name{display:block;font-size:clamp(19px,1.8vw,23px);font-weight:645;letter-spacing:-.028em;
+  margin-bottom:12px;line-height:1.2}
+.cat-meta{display:block;font-size:13px;color:var(--muted);letter-spacing:.01em}
+.cat-price{display:block;font-size:15px;margin-top:10px;color:var(--ink2);font-weight:600;letter-spacing:-.01em}
+.cat-price i{font-style:normal;font-weight:400;font-size:12.5px;color:var(--muted)}
+.cat-go{position:absolute;right:26px;top:50%;transform:translateY(-50%) translateX(-6px);
+  font-size:18px;color:var(--accent);opacity:0;transition:.22s}
+.cat:hover .cat-go{opacity:1;transform:translateY(-50%) translateX(0)}
+@media (max-width:1000px){ .catlist{grid-template-columns:repeat(2,1fr)} }
+@media (max-width:640px){ .catlist{grid-template-columns:1fr} .cat{padding:24px 22px} }
+
+/* ---------------- tables ---------------- */
+table{
+  width:100%;border-collapse:separate;border-spacing:0;margin:26px 0;font-size:14.5px;overflow:hidden;
+  border-radius:var(--r-lg);border:1px solid rgba(255,255,255,.85);
+  background:linear-gradient(150deg,rgba(255,255,255,.74),rgba(255,255,255,.46));
+  -webkit-backdrop-filter:blur(28px) saturate(190%);backdrop-filter:blur(28px) saturate(190%);
+  box-shadow:var(--sh2),inset 0 1px 0 rgba(255,255,255,.95);
+}
+th,td{padding:14px 18px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:rgba(255,255,255,.5);font-weight:640;font-size:12.5px;letter-spacing:.03em;text-transform:uppercase;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+
+/* ---------------- answer ---------------- */
+.answer{
+  position:relative;font-size:17px;line-height:1.62;color:var(--ink);padding:22px 26px 22px 28px;margin:0 0 32px;
+  border-radius:var(--r-lg);border:1px solid rgba(255,255,255,.9);
+  background:linear-gradient(150deg,rgba(255,255,255,.8),rgba(255,255,255,.5));
+  -webkit-backdrop-filter:blur(30px) saturate(195%);backdrop-filter:blur(30px) saturate(195%);
+  box-shadow:var(--sh2),inset 0 1px 0 rgba(255,255,255,.95);
+}
+.answer:before{
+  content:"";position:absolute;left:0;top:16px;bottom:16px;width:3px;border-radius:0 3px 3px 0;
+  background:linear-gradient(180deg,var(--accent),rgba(143,111,69,.2));
+}
+
+ul.clean{list-style:none;padding:0}
+ul.clean li{padding:15px 0;border-bottom:1px solid var(--line)}
+ul.clean li:last-child{border-bottom:0}
+ul.clean small{color:var(--muted)}
+dl.faq dt{font-weight:640;margin-top:28px;letter-spacing:-.01em}
+dl.faq dd{margin:9px 0 0;color:var(--ink2)}
+.crumb{font-size:13px;color:var(--muted);padding:30px 0 0}
+.crumb a:hover{color:var(--accent-deep)}
+
+/* ---------------- CTA block ---------------- */
+.cta-block{
+  padding:64px 56px;border-radius:var(--r-xl);text-align:center;border:1px solid rgba(255,255,255,.9);
+  background:linear-gradient(150deg,rgba(255,255,255,.74),rgba(255,255,255,.42));
+  -webkit-backdrop-filter:blur(34px) saturate(200%);backdrop-filter:blur(34px) saturate(200%);
+  box-shadow:var(--sh3),inset 0 1px 0 rgba(255,255,255,.95);
+}
+.cta-block h2{font-size:clamp(25px,3vw,36px);letter-spacing:-.035em;margin-bottom:14px}
+.cta-block p{max-width:560px;margin:0 auto 30px;font-size:16.5px}
+.cta-block .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+/* ---------------- footer ---------------- */
+footer.site{padding:66px 0 56px;color:var(--muted);font-size:13.5px}
+footer.site .bar{
+  padding:34px 36px;border-radius:var(--r-lg);border:1px solid rgba(255,255,255,.8);
+  background:linear-gradient(150deg,rgba(255,255,255,.62),rgba(255,255,255,.34));
+  -webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%);
+  box-shadow:var(--sh1),inset 0 1px 0 rgba(255,255,255,.9);
+  display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap;
+}
+footer.site b{color:var(--ink);font-weight:640}
+footer.site a:hover{color:var(--accent-deep)}
+
+@media (max-width:860px){
+  .hero{padding:44px 0 20px}
+  .hero .panel{padding:32px 22px 28px;border-radius:var(--r-lg)}
+  section{padding:52px 0}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  nav.main{display:none}
+  .cta-block{padding:42px 22px}
+  .wrap,header.site{padding:0 16px}
+  .btn-xl{padding:17px 28px;font-size:16px;width:100%}
+}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://vanyaheart.com/#organization","name":"Vanya Heart","legalName":"Vanya Heart (Guangdong) International Trading Co., Ltd.","url":"https://vanyaheart.com/","description":"Vanya Heart owns and operates a cosmetics factory in Guangdong, China. We develop, manufacture and fill private label makeup and skincare for overseas brands.","foundingDate":"2026-10-23","telephone":"+86-131-4939-2728","email":"chao@vanyaheart.com","address":{"@type":"PostalAddress","addressRegion":"Guangdong","addressCountry":"CN","addressLocality":"Guangzhou"},"areaServed":["United States","European Union","United Kingdom","GCC","Southeast Asia"],"knowsAbout":["cosmetics OEM","private label cosmetics","custom formulation","colour cosmetics manufacturing"],"sameAs":["https://www.vanyaheart.cn/","https://directory.websdocs.com/business/vanya-heart","https://www.trade1000.com/b2b/vanya-heart-guangdong-international-trading-co-ltd/"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Kodulehekülg","item":"https://vanyaheart.com/et/"},{"@type":"ListItem","position":2,"name":"Design","item":"https://vanyaheart.com/et/design/"}]}</script>
+<script defer src="/assets/measure-v1.js?v=89f3d116"></script>
+<style>#order-notes{box-sizing:border-box;width:min(1080px,92%);margin:40px auto;padding:clamp(18px,3vw,34px);border:1px solid #dfdbd5;border-radius:18px;background:#f8f6f1;color:#282923;position:relative;text-align:left}#order-notes h2{font:500 clamp(24px,3vw,33px)/1.2 Georgia,serif;color:#282923;margin:0 0 20px;letter-spacing:-.02em;text-transform:none}#order-notes .vh-grid{display:grid;gap:18px 24px;grid-template-columns:repeat(2,minmax(0,1fr))}#order-notes .vh-cell{border-top:1px solid #d9d4ca;padding-top:12px}#order-notes strong,#order-notes a{font:600 16px/1.45 Arial,sans-serif;color:#214d43;text-transform:none}#order-notes a{text-decoration:underline;text-underline-offset:3px}#order-notes p{font:400 15px/1.65 Arial,sans-serif;color:#434840;margin:8px 0 0;max-width:none}#order-notes a:focus-visible{outline:2px solid #214d43}@media(max-width:760px){#order-notes .vh-grid{grid-template-columns:1fr}}</style>
+<link rel="stylesheet" href="/assets/series21.css"><link rel="stylesheet" href="/assets/liquid21.css"><link rel="stylesheet" href="/assets/crystal23.css"><style>
+@media(min-width:1080px){body.ser-hub .catlist{grid-template-columns:repeat(4,minmax(0,1fr))!important}body.ser-hub .catlist a.cat .cat-name{font-size:21px}}
+#collection23{scroll-margin-top:100px;padding:clamp(12px,2vw,28px) 0 22px}
+body.ser-hub .choose24 h1{font:normal clamp(36px,5vw,66px)/1.08 Georgia,serif;letter-spacing:-.045em;color:#33241d;margin:12px 0}
+.choose24 h1 em{color:#825037}.choose24 p{font:16px/1.55 'Segoe UI',sans-serif;color:#58483f;max-width:70ch;margin:0}
+body.ser-hub .vh-types{flex-wrap:wrap}body.ser-hub .catlist .cat[hidden]{display:none!important}
+@media(max-width:620px){.choose24 p{font-size:14px}body.ser-hub .vh-types{width:100%;margin-right:0;justify-content:center}body.ser-hub .vh-types button{flex:auto;padding:8px 6px}.choose24 .rubric23{font-size:10px}}
+</style><link rel="stylesheet" href="/assets/pearl26.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts29/dm-sans-normal.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts29/bodoni-moda-normal.woff2"><link rel="stylesheet" href="/assets/type29.css"><link rel="stylesheet" href="/assets/wide32.css"><link rel="stylesheet" href="/assets/foundation-language.css">
+<link rel="stylesheet" href="/assets/store-language.css?v=store2">
+<script defer data-section="catalog" data-view="catalog" src="/assets/foundation-language.js?v=intl51"></script>
+<link rel="alternate" hreflang="id" href="https://vanyaheart.com/id/design/">
+<link rel="alternate" hreflang="zh-TW" href="https://vanyaheart.com/zh-tw/design/">
+<link rel="alternate" hreflang="es" href="https://vanyaheart.com/es/design/">
+<link rel="alternate" hreflang="fr" href="https://vanyaheart.com/fr/design/">
+<link rel="alternate" hreflang="fr-CA" href="https://vanyaheart.com/fr-ca/design/">
+<link rel="alternate" hreflang="de" href="https://vanyaheart.com/de/design/">
+<link rel="alternate" hreflang="ar" href="https://vanyaheart.com/ar/design/">
+<link rel="alternate" hreflang="pt-BR" href="https://vanyaheart.com/pt-br/design/">
+<link rel="alternate" hreflang="pt-PT" href="https://vanyaheart.com/pt-pt/design/">
+<link rel="alternate" hreflang="ja" href="https://vanyaheart.com/ja/design/">
+<link rel="alternate" hreflang="ko" href="https://vanyaheart.com/ko/design/">
+<link rel="alternate" hreflang="ru" href="https://vanyaheart.com/ru/design/">
+<link rel="alternate" hreflang="vi" href="https://vanyaheart.com/vi/design/">
+<link rel="alternate" hreflang="th" href="https://vanyaheart.com/th/design/">
+<link rel="alternate" hreflang="it" href="https://vanyaheart.com/it/design/">
+<link rel="alternate" hreflang="nl" href="https://vanyaheart.com/nl/design/">
+<link rel="alternate" hreflang="tr" href="https://vanyaheart.com/tr/design/">
+<link rel="alternate" hreflang="hi" href="https://vanyaheart.com/hi/design/">
+<link rel="alternate" hreflang="ms" href="https://vanyaheart.com/ms/design/">
+<link rel="alternate" hreflang="pl" href="https://vanyaheart.com/pl/design/">
+<link rel="alternate" hreflang="fa" href="https://vanyaheart.com/fa/design/">
+<link rel="alternate" hreflang="he" href="https://vanyaheart.com/he/design/">
+<link rel="alternate" hreflang="tl" href="https://vanyaheart.com/tl/design/">
+<link rel="alternate" hreflang="sv" href="https://vanyaheart.com/sv/design/">
+<link rel="alternate" hreflang="bn" href="https://vanyaheart.com/bn/design/">
+<link rel="alternate" hreflang="uk" href="https://vanyaheart.com/uk/design/">
+<link rel="alternate" hreflang="ro" href="https://vanyaheart.com/ro/design/">
+<link rel="alternate" hreflang="el" href="https://vanyaheart.com/el/design/">
+<link rel="alternate" hreflang="da" href="https://vanyaheart.com/da/design/">
+<link rel="alternate" hreflang="cs" href="https://vanyaheart.com/cs/design/">
+<link rel="alternate" hreflang="fi" href="https://vanyaheart.com/fi/design/">
+<link rel="alternate" hreflang="no" href="https://vanyaheart.com/no/design/">
+<link rel="alternate" hreflang="hu" href="https://vanyaheart.com/hu/design/">
+<link rel="alternate" hreflang="ta" href="https://vanyaheart.com/ta/design/">
+<link rel="alternate" hreflang="ur" href="https://vanyaheart.com/ur/design/">
+<link rel="alternate" hreflang="sw" href="https://vanyaheart.com/sw/design/">
+<link rel="alternate" hreflang="bg" href="https://vanyaheart.com/bg/design/">
+<link rel="alternate" hreflang="sk" href="https://vanyaheart.com/sk/design/">
+<link rel="alternate" hreflang="hr" href="https://vanyaheart.com/hr/design/">
+<link rel="alternate" hreflang="sr" href="https://vanyaheart.com/sr/design/">
+<link rel="alternate" hreflang="af" href="https://vanyaheart.com/af/design/">
+<link rel="alternate" hreflang="ca" href="https://vanyaheart.com/ca/design/">
+<link rel="alternate" hreflang="lt" href="https://vanyaheart.com/lt/design/">
+<link rel="alternate" hreflang="lv" href="https://vanyaheart.com/lv/design/">
+<link rel="alternate" hreflang="sl" href="https://vanyaheart.com/sl/design/">
+<link rel="alternate" hreflang="et" href="https://vanyaheart.com/et/design/">
+<link rel="alternate" hreflang="az" href="https://vanyaheart.com/az/design/">
+<script type="application/json" id="vh-editions">{"en":{"url":"https://vanyaheart.com/design/","title":"Customize Makeup & Skincare Online | 19 Products for Your Brand","description":"Customize makeup or skincare with Vanya Heart. Compare 19 product categories and send your colour, finish and packaging choices to our Guangdong factory."},"et":{"title":"Valige toode · Kohanda | Vanya Heart","description":"Vali toode, et kohandada oma valemit, toonid ja pakend. Küsi pakkumist, kui oled valmis.","url":"https://vanyaheart.com/et/design/"}}</script>
+</head>
+<body class="ser-hub">
+<header class="site"><div class="bar">
+  <a class="logo" data-store-path="/" href="/et/">Vanya <span>Heart</span></a>
+  <nav class="main"><a data-store-path="/" href="/et/" data-vh-en='{"0":"Home"}'>Kodulehekülg</a><a data-store-path="/products/" href="/et/products/" data-vh-en='{"0":"Products"}'>Tooted</a><a data-store-path="/customize/" href="/et/customize/" data-vh-en='{"0":"Formula Lab"}'>Kosmeetika labor</a><a data-store-path="/formulation/" href="/et/formulation/" data-vh-en='{"0":"Formulation"}'>Formula arendus</a><a data-store-path="/process/" href="/et/process/" data-vh-en='{"0":"Process"}'>Tootmisprotsess</a><a data-store-path="/compliance/" href="/et/compliance/" data-vh-en='{"0":"Compliance"}'>Vastavus</a><a data-store-path="/about/" href="/et/about/" data-vh-en='{"0":"About"}'>Informatsioon meie kohta</a><a href="/blog/" data-vh-en='{"0":"Articles"}'>Artikkel</a><a data-store-path="/contact/" href="/et/contact/" data-vh-en='{"0":"Contact"}'>Võta meiega ühendust</a></nav><button class="foundation-language" type="button" aria-haspopup="dialog" aria-controls="language-picker" translate="no" hidden aria-label="Keel · Eesti">
+  <i aria-hidden="true"></i><span>Eesti</span><abbr>ET</abbr>
+</button>
+<details class="pl-menu"><summary data-vh-en='{"0":"Menu"}'>Menüü</summary><nav aria-label="Mobiiltelefon" data-vh-en='{"@aria-label":"Mobile"}'><a data-store-path="/" href="/et/" data-vh-en='{"0":"Home"}'>Kodulehekülg</a><a data-store-path="/products/" href="/et/products/" data-vh-en='{"0":"Products"}'>Tooted</a><a data-store-path="/customize/" href="/et/customize/" data-vh-en='{"0":"Formula Lab"}'>Kosmeetika labor</a><a data-store-path="/formulation/" href="/et/formulation/" data-vh-en='{"0":"Formulation"}'>Formula arendus</a><a data-store-path="/process/" href="/et/process/" data-vh-en='{"0":"Process"}'>Tootmisprotsess</a><a data-store-path="/compliance/" href="/et/compliance/" data-vh-en='{"0":"Compliance"}'>Vastavus</a><a data-store-path="/about/" href="/et/about/" data-vh-en='{"0":"About"}'>Informatsioon meie kohta</a><a href="/blog/" data-vh-en='{"0":"Articles"}'>Artikkel</a><a data-store-path="/contact/" href="/et/contact/" data-vh-en='{"0":"Contact"}'>Võta meiega ühendust</a></nav></details>
+  <a class="btn" href="#collection23" data-vh-en='{"0":"Choose ↓"}'>Vali ↓</a>
+</div></header>
+<main>
+
+<section style="border-top:0;padding:44px 0 12px"><div class="wrap">
+  <div class="choose24" id="collection23"><span class="rubric23" data-vh-en='{"0":"CUSTOM STUDIO　 /　 19 PRODUCTS"}'>Custom studio / 19 toodet</span><h1 data-vh-en='{"0":"Choose your "}'>Valige <em data-vh-en='{"0":"product."}'>toode</em></h1><p data-vh-en='{"0":"Pick a product to customize its formula, shades and packaging. Request a quote when you’re ready."}'>Vali toode, et kohandada oma valemit, toonid ja pakend. Küsi pakkumist, kui oled valmis.</p></div><div class="vh-types" aria-label="Filtreeri kategooriaid" data-vh-en='{"@aria-label":"Filter categories"}'><button type="button" aria-pressed="true" data-line="all" data-vh-en='{"0":"All 19"}'>Kõik (19)</button><button type="button" aria-pressed="false" data-line="complexion" data-vh-en='{"0":"Complexion"}'>Nahk</button><button type="button" aria-pressed="false" data-line="lips" data-vh-en='{"0":"Lips"}'>Huuled</button><button type="button" aria-pressed="false" data-line="eyes" data-vh-en='{"0":"Eyes &amp; brows"}'>Silmad ja kulmud</button><button type="button" aria-pressed="false" data-line="care" data-vh-en='{"0":"Skincare"}'>Nahahooldus</button></div><details class="vh-note" data-vh-en='{"1":"Confirm colors and packaging with a physical sample. Minimums are planning references. We quote after reviewing your inquiry. Confirm packaging and shade splits in writing. Sample times count working days from reference confirmation."}'><summary data-vh-en='{"0":"Samples &amp; minimums"}'>Proovid ja miinimum</summary>Kinnitage värvid ja pakend füüsilise prooviga. Minimaalsed on planeerimisviited. Tsiteerime pärast teie päringu läbivaatamist. Kinnitage pakend ja varjude lõhed kirjalikult. Prooviajad loevad tööpäevi alates viitekinnituse kinnitamisest.</details>
+
+</div></section>
+
+<section style="padding-top:18px"><div class="wrap">
+  <div class="catlist"><a class="cat" data-store-path="/products/lipgloss/" href="/et/products/lipgloss/#choose-samples"><img src="/assets/concepts/lipgloss-1-1.webp?v=solo28" width="437" height="437" loading="eager" alt="Lip Gloss pakendi kontseptsioon" data-vh-en='{"@alt":"Lip Gloss packaging concept"}'>
+  <span class="cat-name" data-vh-en='{"0":"Lip Gloss"}'>Huuleläige</span>
+  <span class="cat-meta" data-vh-en='{"0":"20 shades · MOQ 1,000 · Sample 5–7 working days"}'>20 tooni · MOQ 1 000 · Esimene näidis 5–7 tööpäeva</span>
+
+  <span class="cat-go" aria-hidden="true">→</span>
+</a>
+<a class="cat" data-store-path="/products/foundation/" href="/et/products/foundation/#choose-samples"><img src="/assets/concepts/foundation-2-1.webp?v=glass28" width="437" height="437" loading="eager" alt="Liquid Foundationi pakendi kontseptsioon" data-vh-en='{"@alt":"Liquid Foundation packaging concept"}'>
+  <span class="cat-name" data-vh-en='{"0":"Liquid Foundation"}'>Vedel jumestuskreem</span>
+  <span class="cat-meta" data-vh-en='{"0":"24 shades · MOQ 1,000 per shade · Sample 7–10 working days"}'>24 Toonid · Miinimum 1 000 tk tooni kohta · Esimene näidis 7–10 tööpäeva</span>
+
+  <span class="cat-go" aria-hidden="true">→</span>
+</a>
+<a class="cat" data-store-path="/design/foundation-stick/" href="/et/design/foundation-stick/"><img src="/assets/concepts/foundation-stick-512.webp?v=glass28" width="512" height="512" loading="lazy" decoding="async" alt="Kreemjas jumestuskreem keeratavas tuubikus – AI kontseptsioon" data-vh-en='{"@alt":"Cream foundation stick in a twist-up tube — AI concept"}'><span class="cat-name" data-vh-en='{"0":"Foundation Stick"}'>Jumestuspulk</span><span class="cat-meta" data-vh-en='{"0":"24 shades · Custom glide and coverage · MOQ by quote"}'>24 Toonid · Custom libisemine ja katvus · Minimaalne tellimus pakkumise järgi</span><span class="cat-go" aria-hidden="true">→</span></a>
+<a class="cat" data-store-path="/design/lipstick/" href="/et/design/lipstick/"><img src="/assets/series/lipstick-bullet.webp" width="437" height="437" loading="lazy" alt="Huulepulk pakendi kontseptsioon" data-vh-en='{"@alt":"Lipstick packaging concept"}'>
+  <span class="cat-name" data-vh-en='{"0":"Lipstick"}'>Huulepulk</span>
+  <span class="cat-meta" data-vh-en='{"0":"MOQ 1,000 per shade · Sample 7–10 working days"}'>Miinimum 1 000 tk tooni kohta · Esimene näidis 7–10 tööpäeva</span>
+
+  <span class="cat-go" aria-hidden="true">→</span>
+</a>
+<a class="cat" data-store-path="/design/cushion/" href="/et/design/cushion/"><img src="/assets/series/cushion-standard.webp" width="437" height="437" loading="lazy" alt="Cushion Foundationi pakendikontseptsioon" data-vh-en='{"@alt":"Cushion Foundation packaging concept"}'>
+  <span class="cat-name" data-vh-en='{"0":"Cushion Foundation"}'>Padjaga jumestuskreem</span>
+  <span class="cat-meta" data-vh-en='{"0":"MOQ 1,000 per shade · Sample 10–15 working days"}'>Miinimum 1 000 tk tooni kohta · Esimene näidis 10–15 tööpäeva</span>
+
+  <span class="cat-go" aria-hidden="true">→</span>
+</a>
+<a class="cat" data-store-path="/design/eyeshadow/" href="/et/design/eyeshadow/"><img src="/assets/series/eyeshadow-4.webp" width="437" height="437" loading="lazy" alt="Lauvärvi pakendi kontseptsioon" data-vh-en='{"@alt":"Eyeshadow packaging concept"}'>
+  <span class="cat-name" data-vh-en='{"0":"Eyeshadow"}'>Lauvärv</span>
+  <span class="cat-meta" data-vh-en='{"0":"MOQ 1,000 · Sample 10–15 working days"}'>MOQ 1 000 · Esimene näidis 10–15 tööpäeva</span>
+
+  <span class="cat-go" aria-hidden="true">→</span>
+</a>
+<a class="cat" data-store-path="/design/eyeliner/" href="/et/design/eyeliner/"><img src="/assets/series/eyeliner-pen.webp" width="437" height="437" loading="lazy" alt="Eyeliner pakendi kontseptsioon" data-vh-en='{"@alt":"Eyeliner packaging concept"}'>
+  <span class="cat-name" data-vh-en='{"0":"Eyeliner"}'>Silmalainer</span>
+  <span class="cat-meta" data-vh-en='{"0":"MOQ 1,000 · Sample 7–10 working days"}'>MOQ 1 000 · Esimene näidis 7–10 tööpäeva</span>
+
+  <span class="cat-go" aria-hidden="true">→</span>
+</a>
+<a class="cat" data-store-path="/design/mascara/" href="/et/design/mascara/"><img src="/assets/series/mascara-fibre.webp" width="437" height="437" loading="lazy" alt="Ripsmetušš pakendi kontseptsioon" data-vh-en='{"@alt":"Mascara packaging concept"}'>
+  <span class="cat-name" data-vh-en='{"0":"Mascara"}'>Ripsmetušš</span>
+  <span class="cat-meta" data-vh-en='{"0":"MOQ 1,000 · Sample 10–15 working days"}'>MOQ 1 000 · Esimene näidis 10–15 tööpäeva</span>
+
+  <span class="cat-go" aria-hidden="true">→</span>
+</a>
+<a class="cat" data-store-path="/design/blush/" href="/et/design/blush/"><img src="/assets/series/blush-compact.webp" width="437" height="437" loading="lazy" alt="Blush pakendi kontseptsioon" data-vh-en='{"@alt":"Blush packaging concept"}'>
+  <span class="cat-name" data-vh-en='{"0":"Blush"}'>Põsepuna</span>
+  <span class="cat-meta" data-vh-en='{"0":"MOQ 1,000 per blush format · Sample 10–15 working days"}'>Põsepuna · Miinimum 1 000 tk tootetüübi kohta · Esimene näidis 10–15 tööpäeva</span>
+
+  <span class="cat-go" aria-hidden="true">→</span>
+</a>
+<a class="cat" data-store-path="/design/brow/" href="/et/design/brow/"><img src="/assets/series/brow-wood.webp" width="437" height="437" loading="lazy" alt="Kulmude toodete pakendi kontseptsioon" data-vh-en='{"@alt":"Eyebrow Products packaging concept"}'>
+  <span class="cat-name" data-vh-en='{"0":"Eyebrow Products"}'>Kulmutooted</span>
+  <span class="cat-meta" data-vh-en='{"0":"MOQ 1,000 per format · Sample 10–15 working days"}'>Miinimum 1 000 tk tootetüübi kohta · Esimene näidis 10–15 tööpäeva</span>
+
+  <span class="cat-go" aria-hidden="true">→</span>
+</a>
+<a class="cat" data-store-path="/design/powder/" href="/et/design/powder/"><img src="/assets/series/powder-sifter.webp" width="437" height="437" loading="lazy" alt="Pulbri pakendi kontseptsioon" data-vh-en='{"@alt":"Setting Powder packaging concept"}'>
+  <span class="cat-name" data-vh-en='{"0":"Setting Powder"}'>Kinnituspuuder</span>
+  <span class="cat-meta" data-vh-en='{"0":"MOQ 1,000 · Sample 10–15 working days"}'>MOQ 1 000 · Esimene näidis 10–15 tööpäeva</span>
+
+  <span class="cat-go" aria-hidden="true">→</span>
+</a>
+<a class="cat" data-store-path="/design/concealer/" href="/et/design/concealer/"><img src="/assets/series/concealer-wand.webp" width="437" height="437" loading="lazy" alt="Peitekreemi pakendi kontseptsioon" data-vh-en='{"@alt":"Concealer packaging concept"}'>
+  <span class="cat-name" data-vh-en='{"0":"Concealer"}'>Peitekreem</span>
+  <span class="cat-meta" data-vh-en='{"0":"MOQ 1,000 per concealer format · Sample 7–12 working days"}'>Peitekreem · Miinimum 1 000 tk tootetüübi kohta · Esimene näidis 7–12 tööpäeva</span>
+
+  <span class="cat-go" aria-hidden="true">→</span>
+</a>
+<a class="cat" data-store-path="/design/primer/" href="/et/design/primer/"><img src="/assets/series/primer-tube.webp" width="437" height="437" loading="lazy" alt="Meigi Primer pakendi kontseptsioon" data-vh-en='{"@alt":"Makeup Primer packaging concept"}'>
+  <span class="cat-name" data-vh-en='{"0":"Makeup Primer"}'>Meigialuskreem</span>
+  <span class="cat-meta" data-vh-en='{"0":"MOQ 1,000 · Sample 7–10 working days"}'>MOQ 1 000 · Esimene näidis 7–10 tööpäeva</span>
+
+  <span class="cat-go" aria-hidden="true">→</span>
+</a>
+<a class="cat" data-store-path="/design/bb-cream/" href="/et/design/bb-cream/"><img src="/assets/series/bb-cream-tube.webp" width="437" height="437" loading="lazy" alt="BB &amp; CC kreemi pakendi kontseptsioon" data-vh-en='{"@alt":"BB &amp; CC Cream packaging concept"}'>
+  <span class="cat-name" data-vh-en='{"0":"BB &amp; CC Cream"}'>BB- ja CC-kreem</span>
+  <span class="cat-meta" data-vh-en='{"0":"MOQ 1,000 · Sample 10–12 working days"}'>MOQ 1 000 · Esimene näidis 10–12 tööpäeva</span>
+
+  <span class="cat-go" aria-hidden="true">→</span>
+</a>
+<a class="cat" data-store-path="/design/serum/" href="/et/design/serum/"><img src="/assets/series/serum-dropper.webp" width="437" height="437" loading="lazy" alt="Näoseerumi pakendi kontseptsioon" data-vh-en='{"@alt":"Face Serum packaging concept"}'>
+  <span class="cat-name" data-vh-en='{"0":"Face Serum"}'>Näoseerum</span>
+  <span class="cat-meta" data-vh-en='{"0":"MOQ 1,000 · Sample 10–14 working days"}'>MOQ 1 000 · Esimene näidis 10–14 tööpäeva</span>
+
+  <span class="cat-go" aria-hidden="true">→</span>
+</a>
+<a class="cat" data-store-path="/design/cream/" href="/et/design/cream/"><img src="/assets/series/cream-small.webp" width="437" height="437" loading="lazy" alt="Näokreemi pakendi kontseptsioon" data-vh-en='{"@alt":"Face Cream packaging concept"}'>
+  <span class="cat-name" data-vh-en='{"0":"Face Cream"}'>Näokreem</span>
+  <span class="cat-meta" data-vh-en='{"0":"MOQ 1,000 · Sample 10–14 working days"}'>MOQ 1 000 · Esimene näidis 10–14 tööpäeva</span>
+
+  <span class="cat-go" aria-hidden="true">→</span>
+</a>
+<a class="cat" data-store-path="/design/mask/" href="/et/design/mask/"><img src="/assets/series/mask-sheet.webp" width="437" height="437" loading="lazy" alt="Näomaski pakendi kontseptsioon" data-vh-en='{"@alt":"Face Mask packaging concept"}'>
+  <span class="cat-name" data-vh-en='{"0":"Face Mask"}'>Näomask</span>
+  <span class="cat-meta" data-vh-en='{"0":"MOQ 1,000 per format · Sample 7–10 working days"}'>Miinimum 1 000 tk tootetüübi kohta · Esimene näidis 7–10 tööpäeva</span>
+
+  <span class="cat-go" aria-hidden="true">→</span>
+</a>
+<a class="cat" data-store-path="/design/sunscreen/" href="/et/design/sunscreen/"><img src="/assets/series/sunscreen-tube.webp" width="437" height="437" loading="lazy" alt="Päikesekaitse pakendi kontseptsioon" data-vh-en='{"@alt":"Sunscreen packaging concept"}'>
+  <span class="cat-name" data-vh-en='{"0":"Sunscreen"}'>Päikesekaitsekreem</span>
+  <span class="cat-meta" data-vh-en='{"0":"MOQ 1,000 · Sample 10–15 working days"}'>MOQ 1 000 · Esimene näidis 10–15 tööpäeva</span>
+
+  <span class="cat-go" aria-hidden="true">→</span>
+</a>
+<a class="cat" data-store-path="/design/cleanser/" href="/et/design/cleanser/"><img src="/assets/series/cleanser-tube.webp" width="437" height="437" loading="lazy" alt="Puhastusvahendi pakendi kontseptsioon" data-vh-en='{"@alt":"Cleanser packaging concept"}'>
+  <span class="cat-name" data-vh-en='{"0":"Cleanser"}'>Näopuhastusvahend</span>
+  <span class="cat-meta" data-vh-en='{"0":"MOQ 1,000 · Sample 7–10 working days"}'>MOQ 1 000 · Esimene näidis 7–10 tööpäeva</span>
+
+  <span class="cat-go" aria-hidden="true">→</span>
+</a></div>
+</div></section>
+
+
+<div class="wrap"><aside id="brief-route" style="margin:1.3em 0;padding:1.05em 1.3em;max-width:78ch;border-left:3px solid currentColor;text-align:left;line-height:1.6;scroll-margin-top:110px"><strong style="margin:0;font-size:1.16em" data-vh-en='{"0":"Which specification should I use?"}'>Millist spetsifikatsiooni peaksin kasutama?</strong><p style="margin:.45em 0" data-vh-en='{"0":"Use the product sheet to confirm the unit and sample timing, then open the matching specification. For a replacement insert, start with the existing case code."}'>Kasutage tootelehte, et kinnitada seadme ja proovi ajastus, seejärel avage sobiv spetsifikatsioon. Asenduslisandi puhul alustage olemasoleva juhtumikoodiga.</p><p style="margin:0"><a style="color:inherit;text-decoration:underline;text-underline-offset:3px" data-store-path="/products/cushion/" href="/et/products/cushion/#specifications" data-vh-en='{"0":"Refillable cushion foundation"}'>Täidetav padi jumestuskreem</a> · <a style="color:inherit;text-decoration:underline;text-underline-offset:3px" data-store-path="/products/foundation/" href="/et/products/foundation/#specifications" data-vh-en='{"0":"Bottled liquid foundation"}'>Pudelis vedel jumestuskreem</a> · <a style="color:inherit;text-decoration:underline;text-underline-offset:3px" data-store-path="/products/serum/" href="/et/products/serum/#specifications" data-vh-en='{"0":"Face serum"}'>Näoseerum</a></p></aside></div><section id="vh-oem-brief"><div class="wrap"><h2 data-vh-en='{"0":"What should stay fixed while you compare?"}'>Mis peaks jääma fikseeritud, kui võrrelda?</h2><p data-vh-en='{"0":"Start with one product, one destination and one launch quantity. Change the packaging or finish in a second specification, not both at once."}'>Alusta ühe tootega, ühe sihtkoha ja ühe käivitatava kogusega. Muutke pakend või viimistlus teises spetsifikatsioonis, mitte mõlemad korraga.</p><p data-vh-en='{"0":"For two shades of hydrating foundation, compare 1,000 bottles per shade in the same pump. Check ","2":" before approving either shade."}'>Kahe niisutava jumestuskreemi tooni puhul võrrelge 1000 pudelit ühe tooni kohta samas pumbas. Kontrolli <a href="/blog/geo-guides/3cc7957f7847a72455031c37/" style="text-decoration:underline" data-vh-en='{"0":"the colour after dry-down"}'>värv pärast kuivamist</a> enne kui kinnitate mõlemad toonid.</p><p data-vh-en='{"1":" Compare plain and printed samples from the same component revision. Approve logo printing separately from pack function."}'><strong data-vh-en='{"0":"Quote check:"}'>Tsitaat kontrolli:</strong> Võrrelge sama komponenti revideerimise tavalisi ja trükitud näidiseid. Kinnitage logo printimine pakendifunktsioonist eraldi.</p><p><a data-store-path="/products/" href="/et/products/#first-order" data-vh-en='{"0":"Check first-order quantities →"}'>Kontrollige esimese tellimuse koguseid →</a></p></div></section>
+<section><div class="wrap"><div class="cta-block">
+  <h2 data-vh-en='{"0":"Not sure which format fits?"}'>Ei ole kindel, milline vorming sobib?</h2>
+  <p data-vh-en='{"0":"Send the reference product and the market. We will tell you which category it falls into\n  before you spend time configuring the wrong one."}'>Saada võrdlustoode ja turg. Me ütleme teile, millisesse kategooriasse see kuulub, enne kui kulutate aega vale seadistamisele.</p>
+  <div class="cta">
+    <a class="btn btn-xl" href="mailto:chao@vanyaheart.com" data-vh-en='{"0":"Email chao@vanyaheart.com"}'>E-posti aadress chao@vanyaheart.com</a>
+    <a class="btn btn-xl ghost" data-store-path="/products/" href="/et/products/" data-vh-en='{"0":"Read the category pages"}'>Loe kategooria lehekülgi</a>
+  </div>
+</div></div></section>
+
+<section lang="en" id="order-notes" aria-labelledby="order-notes-title"><h2 id="order-notes-title" data-vh-en='{"0":"Which component could change your order?"}'>Milline komponent võib muuta teie tellimuse?</h2><div class="vh-grid"><div class="vh-cell"><strong><a data-store-path="/products/powder/" href="/et/products/powder/" data-vh-en='{"0":"Check a setting powder sifter"}'>Kontrollige seadistamise pulber sõela</a></strong><p data-vh-en='{"0":"Puff, seal and mesh affect how much powder leaves the jar. Compare the amount released before checking "}'>Puff, tihend ja võrk mõjutavad seda, kui palju pulbrit purgist lahkub. Võrrelge vabastatud kogust enne kontrollimist <a href="/blog/geo-guides/1b176138291f9c572d476118/" style="text-decoration:underline" data-vh-en='{"0":"white cast in flash photos"}'>Valge valatud flash fotosid</a>.</p></div>
+<div class="vh-cell"><strong><a href="/blog/bf0804321a7199fc7dbbab13/" data-vh-en='{"0":"Review a replacement cushion insert"}'>Vaadake üle asenduspadruni sisestus</a></strong><p data-vh-en='{"0":"An insert can click into a case and still leave a gap at the seal. See how "}'>Sisend võib kinnituda korpusesse ja jätta tihendi juures ikkagi tühimiku. Vaata, kuidas <a href="/blog/geo-guides/52a616f05085ad64b8cd66fd/" style="text-decoration:underline" data-vh-en='{"0":"refill dimensions affect closure"}'>Täite mõõtmed mõjutavad sulgemist</a>.</p></div>
+</div></section>
+</main>
+<footer class="site"><div class="wrap"><div class="bar">
+  <div data-vh-en='{"5":"\n    Guangdong, China · chao@vanyaheart.com · +86-131-4939-2728\n  "}'>
+    <b>Vanya Heart</b><br>
+    Vanya Heart (Guangdong) International Trading Co., Ltd.<br>
+    Guangdong, Hiina · chao@vanyaheart.com · +86-131-4939-2728
+  </div>
+  <div>
+    <a data-store-path="/products/" href="/et/products/" data-vh-en='{"0":"Products"}'>Tooted</a> · <a data-store-path="/formulation/" href="/et/formulation/" data-vh-en='{"0":"Formulation"}'>Formula arendus</a> ·
+    <a data-store-path="/process/" href="/et/process/" data-vh-en='{"0":"Process"}'>Tootmisprotsess</a> · <a data-store-path="/compliance/" href="/et/compliance/" data-vh-en='{"0":"Compliance"}'>Vastavus</a><br>
+    <a data-store-path="/about/" href="/et/about/" data-vh-en='{"0":"About"}'>Informatsioon meie kohta</a> · <a href="/blog/" data-vh-en='{"0":"Articles"}'>Artikkel</a> ·
+    <a data-store-path="/faq/" href="/et/faq/" data-vh-en='{"0":"FAQ"}'>Korduma kippuvad küsimused</a> · <a data-store-path="/glossary/" href="/et/glossary/">Glossary</a> ·
+    <a data-store-path="/contact/" href="/et/contact/" data-vh-en='{"0":"Contact"}'>Võta meiega ühendust</a>
+  </div>
+</div></div></footer>
+<script>
+(()=>{const tabs=[...document.querySelectorAll('.vh-types button')];
+for(const b of tabs)b.addEventListener('click',()=>{
+ for(const tab of tabs)tab.setAttribute('aria-pressed',String(tab===b));
+ for(const card of document.querySelectorAll('.catlist a.cat')){
+ const slug=card.pathname.split('/')[2];const line=['lipgloss','lipstick'].includes(slug)?'lips':['eyeliner','eyeshadow','mascara','brow'].includes(slug)?'eyes':['cream','serum','mask','cleanser','sunscreen'].includes(slug)?'care':'complexion';
+ card.hidden=b.dataset.line!=='all'&&b.dataset.line!==line;
+ }
+});})();</script><dialog id="language-picker" translate="no" aria-labelledby="language-title">
+  <div class="language-heading">
+    <h2 id="language-title">Keel</h2>
+    <button type="button" aria-label="Close">×</button>
+  </div>
+  <input type="search" placeholder="Search languages" aria-label="Search languages" autocomplete="off" dir="auto">
+  <div class="language-options"></div>
+  <p role="status" hidden></p>
+</dialog>
+</body>
+</html>
