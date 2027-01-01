@@ -10,18 +10,71 @@
   const search = dialog.querySelector('input');
   const status = dialog.querySelector('[role=status]');
   const html = document.documentElement;
-  const title = document.title;
+  // Keep the language menu and the public editions in sync without reloading a buyer's draft.
+  const editionData = document.getElementById('vh-editions');
+  const editions = editionData ? JSON.parse(editionData.textContent) : null;
+  const initialLanguage = html.lang === 'pt-BR' ? 'pt' : html.lang;
+
+  function updateEdition(code) {
+    if (!editions) return;
+    const edition = editions[code] || editions.en;
+    const url = new URL(edition.url);
+    if (location.pathname !== url.pathname) {
+      history.replaceState(history.state, '', url.pathname + location.search + location.hash);
+    }
+    document.querySelector('link[rel=canonical]').href = edition.url;
+    document.querySelector('meta[property="og:url"]').content = edition.url;
+    document.querySelector('meta[property="og:title"]').content = edition.title;
+    document.querySelector('meta[property="og:description"]').content = edition.description;
+    document.querySelector('meta[name="description"]').content = edition.description;
+    if (editions[code]) document.title = edition.title;
+    if (code === 'pt') html.lang = 'pt-BR';
+    for (const link of document.querySelectorAll('a[data-store-path]')) {
+      link.setAttribute('href', edition.prefix + link.dataset.storePath);
+    }
+    for (const link of document.querySelectorAll('[data-edition]')) {
+      if (link.dataset.edition === code) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    }
+  }
+
   const originals = new WeakMap();
+  let current = 'en';
+  if (editions) {
+    // Pre-rendered pages retain the English text for subsequent in-place switches.
+    for (const element of document.querySelectorAll('[data-vh-en]')) {
+      const saved = JSON.parse(element.dataset.vhEn);
+      for (const [key, value] of Object.entries(saved)) {
+        const node = key.startsWith('@') ? element.getAttributeNode(key.slice(1)) : element.childNodes[Number(key)];
+        if (node && (node.nodeType === Node.TEXT_NODE || node.nodeType === Node.ATTRIBUTE_NODE)) {
+          originals.set(node, value);
+        }
+      }
+      element.removeAttribute('data-vh-en');
+    }
+    current = initialLanguage;
+    for (const link of document.querySelectorAll('[data-edition]')) {
+      link.addEventListener('click', event => {
+        if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        openMenu().then(() => {
+          const entry = languages?.find(row => row.code === link.dataset.edition);
+          if (entry && dialog.open) choose(entry);
+        });
+      });
+    }
+  }
+
+  const title = editions?.en.title || document.title;
   const storageKey = 'vh-store-language';
   const foundationQuote = !!document.querySelector('body.foundation #rfq');
   const privacy = document.getElementById('vh-privacy-controls')?.shadowRoot;
-  const skip = 'script, style, noscript, textarea, .pl-frame span, .ser-carton span, .opt-mono, .brief-mono, #doneSummary, [lang=zh-Hans][translate=no], #review22, #review22-localized, .proof-copy, #status p, .foundation-language, #language-picker';
+  const skip = 'script, style, noscript, textarea, .pl-frame span, .ser-carton span, .opt-mono, .brief-mono, #doneSummary, [lang=zh-Hans][translate=no], #review22, #review22-localized, .proof-copy, #status p, .foundation-language, #language-picker, [data-edition]';
   const path = '/assets/foundation-languages/';
   const label = value => labels[value] ?? value;
   const number = value => formatter.format(Number(value.replaceAll(',', '')));
   let formatter = new Intl.NumberFormat('en');
   let labels = {};
-  let current = 'en';
   let request;
   let languages;
   let browserNames;
@@ -68,7 +121,7 @@
       const link = new URL('https://translate.google.com/translate');
       link.searchParams.set('sl', 'en');
       link.searchParams.set('tl', code);
-      link.searchParams.set('u', document.querySelector('link[rel=canonical]').href);
+      link.searchParams.set('u', editions?.en.url || document.querySelector('link[rel=canonical]').href);
       item.href = link.href;
       item.target = '_blank';
       item.rel = 'noopener noreferrer';
@@ -83,7 +136,7 @@
   }
 
   async function read(file, signal, directory = path) {
-    const response = await fetch(directory + file + '.json?v=site3', {signal});
+    const response = await fetch(directory + file + '.json?v=' + (directory.includes('page-languages') ? 'lang4' : 'site3'), {signal});
     if (!response.ok) throw new Error('Language unavailable');
     return response.json();
   }
@@ -511,6 +564,7 @@
     describeBottle();
     syncSplitError();
     syncLocalizedBrief();
+    updateEdition(current);
   }
 
   // Keep the calculator's ASCII input format across localized keyboards.
@@ -550,13 +604,13 @@
       options.querySelector(':not([hidden]):is(button, a)')?.focus();
     }
   });
-  trigger.setAttribute('aria-label', 'Language · English');
+  if (initialLanguage === 'en') trigger.setAttribute('aria-label', 'Language · English');
   trigger.hidden = false;
 
   // Restore only a known local locale. Discard a late response if the shopper opens the menu.
   async function restoreLanguage() {
     try {
-      const code = sessionStorage.getItem(storageKey);
+      const code = initialLanguage !== 'en' ? initialLanguage : sessionStorage.getItem(storageKey);
       if (!code || code === 'en') return;
       request = new AbortController();
       const {signal} = request;
@@ -564,7 +618,10 @@
       const entry = entries.find(row => row.code === code && !row.external);
       if (!entry || signal.aborted) return;
       const messages = await messagesFor(code, signal);
-      if (!signal.aborted) switchTo(entry, messages);
+      if (!signal.aborted) {
+        switchTo(entry, messages);
+        if (initialLanguage !== 'en') sessionStorage.setItem(storageKey, code);
+      }
     } catch { /* Keep the original page usable if a resource is offline. */ }
   }
   restoreLanguage();
