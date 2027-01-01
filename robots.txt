@@ -28,3 +28,4 @@ Allow: /
 Sitemap: https://vanyaheart.com/sitemap.xml
 Sitemap: https://vanyaheart.com/blog/geo-guides/sitemap.xml
 Sitemap: https://vanyaheart.com/sitemap-languages.xml
+Sitemap: https://vanyaheart.com/sitemap-blog-languages.xml

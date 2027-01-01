@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="ko" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>제조업체가 제 참조 메이크업의 색상, 질감 및 마감을 일치시킬 수 있습니까? | Vanya Heart</title>
+<meta name="description" content="Vanya Heart은 세 가지 속성을 모두 대상으로 하고 각각 별도로 평가할 수 있는 샘플을 보낼 수 있습니다. 블러쉬의 경우, 한 형식에서 1,000개의 단위로 시작하고 색상 수량을 확인하십시오. 색상 일치가 제품의 블렌딩 방식을 변경하는 경우 참조를 보내고 어떤 속성이 가장 중요한지 표시하십시오.">
+<link rel="canonical" href="https://vanyaheart.com/ko/blog/match-cosmetics-colour-texture-finish/">
+<link rel="alternate" hreflang="en" href="https://vanyaheart.com/blog/match-cosmetics-colour-texture-finish/">
+<link rel="alternate" hreflang="zh-CN" href="https://www.vanyaheart.cn/blog/match-cosmetics-colour-texture-finish/">
+<link rel="alternate" hreflang="x-default" href="https://vanyaheart.com/blog/match-cosmetics-colour-texture-finish/">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:title" content="제조업체가 제 참조 메이크업의 색상, 질감 및 마감을 일치시킬 수 있습니까? | Vanya Heart">
+<meta property="og:url" content="https://vanyaheart.com/ko/blog/match-cosmetics-colour-texture-finish/">
+<meta property="og:description" content="Vanya Heart은 세 가지 속성을 모두 대상으로 하고 각각 별도로 평가할 수 있는 샘플을 보낼 수 있습니다. 블러쉬의 경우, 한 형식에서 1,000개의 단위로 시작하고 색상 수량을 확인하십시오. 색상 일치가 제품의 블렌딩 방식을 변경하는 경우 참조를 보내고 어떤 속성이 가장 중요한지 표시하십시오.">
+<meta property="og:site_name" content="Vanya Heart">
+
+<style>
+:root{
+  --ink:#141210; --ink2:#38342D; --muted:#6B665D;
+  --line:rgba(20,18,16,.10);
+  --accent:#8F6F45; --accent-deep:#6A5230;
+  --r:22px; --r-lg:30px; --r-xl:40px;
+  --sh1:0 1px 2px rgba(20,18,16,.05);
+  --sh2:0 4px 14px -6px rgba(20,18,16,.14), 0 26px 60px -34px rgba(20,18,16,.30);
+  --sh3:0 10px 30px -12px rgba(20,18,16,.20), 0 60px 120px -60px rgba(20,18,16,.42);
+}
+*{box-sizing:border-box}
+html{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;scroll-behavior:smooth}
+body{
+  margin:0;color:var(--ink);position:relative;min-height:100vh;background:#F7F4EE;
+  font:16px/1.68 ui-sans-serif,-apple-system,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+body:before{
+  content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+    radial-gradient(50vw 42vw at 4% 0%,  rgba(240,206,164,.72) 0%, rgba(240,206,164,0) 60%),
+    radial-gradient(44vw 38vw at 96% 4%, rgba(168,214,199,.62) 0%, rgba(168,214,199,0) 58%),
+    radial-gradient(48vw 44vw at 84% 92%, rgba(196,182,226,.58) 0%, rgba(196,182,226,0) 60%),
+    radial-gradient(42vw 38vw at 10% 84%, rgba(236,196,196,.55) 0%, rgba(236,196,196,0) 62%),
+    radial-gradient(40vw 36vw at 50% 48%, rgba(190,210,236,.5) 0%, rgba(190,210,236,0) 64%),
+    linear-gradient(160deg,#FBF9F4 0%,#F2EFE9 100%);
+}
+body:after{
+  content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(30vw 30vw at 30% 30%, rgba(255,255,255,.55), transparent 65%),
+    radial-gradient(26vw 26vw at 72% 62%, rgba(255,255,255,.42), transparent 68%);
+  animation:drift 26s ease-in-out infinite alternate;
+}
+@keyframes drift{
+  0%{transform:translate3d(0,0,0) scale(1)}
+  100%{transform:translate3d(-4%,3%,0) scale(1.08)}
+}
+@media (prefers-reduced-motion:reduce){body:after{animation:none}}
+
+a{color:inherit;text-decoration:none}
+::selection{background:rgba(143,111,69,.18)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+/* ---------------- glass base ---------------- */
+.glass{
+  position:relative;border-radius:var(--r);isolation:isolate;
+  background:linear-gradient(150deg,rgba(255,255,255,.62),rgba(255,255,255,.32) 52%,rgba(255,255,255,.48));
+  -webkit-backdrop-filter:blur(34px) saturate(200%);backdrop-filter:blur(34px) saturate(200%);
+  box-shadow:var(--sh2),inset 0 1px 0 rgba(255,255,255,.92),inset 0 -1px 0 rgba(255,255,255,.35);
+}
+.glass:before{
+  content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;z-index:1;pointer-events:none;
+  background:linear-gradient(150deg,rgba(255,255,255,.98),rgba(255,255,255,.16) 38%,rgba(255,255,255,.05) 62%,rgba(255,255,255,.75));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;
+}
+.glass:after{
+  content:"";position:absolute;left:8%;right:8%;top:0;height:44%;border-radius:inherit;pointer-events:none;z-index:0;opacity:.75;
+  background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0));
+  -webkit-mask:linear-gradient(180deg,#000,transparent);mask:linear-gradient(180deg,#000,transparent);
+}
+
+/* ---------------- header ---------------- */
+header.site{position:sticky;top:14px;z-index:60;max-width:1120px;margin:14px auto 0;padding:0 24px}
+header.site .bar{
+  display:flex;align-items:center;justify-content:space-between;gap:26px;height:64px;padding:0 10px 0 24px;border-radius:999px;
+  background:linear-gradient(150deg,rgba(255,255,255,.68),rgba(255,255,255,.34));
+  -webkit-backdrop-filter:blur(32px) saturate(200%);backdrop-filter:blur(32px) saturate(200%);
+  box-shadow:var(--sh2),inset 0 1px 0 rgba(255,255,255,.95);
+  border:1px solid rgba(255,255,255,.7);
+}
+.logo{font-weight:650;letter-spacing:-.015em;font-size:16.5px}
+.logo span{color:var(--accent)}
+nav.main{display:flex;gap:24px;font-size:14px}
+nav.main a{color:var(--muted);transition:color .18s}
+nav.main a:hover{color:var(--ink)}
+
+/* ---------------- buttons ---------------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  padding:13px 24px;border-radius:999px;font-size:14.5px;font-weight:600;line-height:1;
+  color:#fff;background:linear-gradient(180deg,#2A241C,#12100C);
+  box-shadow:0 1px 2px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.18),0 10px 24px -14px rgba(20,18,16,.7);
+  transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s;
+}
+.btn:hover{transform:translateY(-1.5px);box-shadow:0 2px 6px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.24),0 18px 34px -16px rgba(20,18,16,.65)}
+.btn.ghost{
+  color:var(--ink);border:1px solid rgba(255,255,255,.9);
+  background:linear-gradient(150deg,rgba(255,255,255,.8),rgba(255,255,255,.48));
+  -webkit-backdrop-filter:blur(24px) saturate(190%);backdrop-filter:blur(24px) saturate(190%);
+  box-shadow:var(--sh1),inset 0 1px 0 rgba(255,255,255,.95);
+}
+.btn.ghost:hover{background:linear-gradient(150deg,rgba(255,255,255,.92),rgba(255,255,255,.62))}
+.btn-xl{
+  padding:19px 40px;font-size:17px;letter-spacing:-.01em;
+  box-shadow:0 3px 10px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.22),0 26px 50px -22px rgba(20,18,16,.8);
+}
+.btn-xl:hover{transform:translateY(-2px)}
+.btn-xl.ghost{box-shadow:var(--sh2),inset 0 1px 0 rgba(255,255,255,.95);color:var(--ink)}
+
+/* ---------------- hero ---------------- */
+.hero{padding:82px 0 34px;position:relative}
+.hero .panel{padding:54px 54px 46px;border-radius:var(--r-xl)}
+.kicker{
+  display:inline-flex;align-items:center;gap:8px;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--accent-deep);margin-bottom:24px;padding:7px 15px;border-radius:999px;
+  background:rgba(255,255,255,.58);border:1px solid rgba(255,255,255,.9);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+}
+.hero h1{font-size:clamp(33px,4.4vw,54px);line-height:1.045;letter-spacing:-.04em;font-weight:645;margin:0 0 22px;max-width:830px}
+.hero p.lead{font-size:17.5px;line-height:1.66;color:var(--ink2);max-width:640px;margin:0 0 34px}
+.hero .cta{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.hero .hint{font-size:13px;color:var(--muted);margin-top:18px}
+
+/* ---------------- stats ---------------- */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:44px}
+.stats .cell{
+  padding:20px 22px;border-radius:var(--r-lg);border:1px solid rgba(255,255,255,.85);
+  background:linear-gradient(150deg,rgba(255,255,255,.72),rgba(255,255,255,.42));
+  -webkit-backdrop-filter:blur(28px) saturate(190%);backdrop-filter:blur(28px) saturate(190%);
+  box-shadow:var(--sh1),inset 0 1px 0 rgba(255,255,255,.95);
+}
+.stats b{display:block;font-size:27px;letter-spacing:-.035em;font-weight:650;line-height:1.2}
+.stats span{display:block;font-size:12.5px;color:var(--muted);margin-top:2px;line-height:1.45}
+
+/* ---------------- sections ---------------- */
+section{padding:74px 0;position:relative}
+h1{letter-spacing:-.035em;font-weight:645}
+h2{font-size:clamp(23px,2.5vw,30px);letter-spacing:-.03em;font-weight:635;margin:0 0 22px}
+h3{font-size:17px;letter-spacing:-.012em;margin:32px 0 9px;font-weight:635}
+p{margin:0 0 16px;color:var(--ink2)}
+
+/* ---------------- cards ---------------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(252px,1fr));gap:16px}
+.card{
+  display:block;padding:22px 22px 20px;border-radius:var(--r-lg);border:1px solid rgba(255,255,255,.85);
+  background:linear-gradient(150deg,rgba(255,255,255,.68),rgba(255,255,255,.38));
+  -webkit-backdrop-filter:blur(30px) saturate(195%);backdrop-filter:blur(30px) saturate(195%);
+  box-shadow:var(--sh1),inset 0 1px 0 rgba(255,255,255,.95);
+  transition:transform .24s cubic-bezier(.2,.8,.2,1),box-shadow .24s,background .24s;
+}
+.card:hover{
+  transform:translateY(-4px);box-shadow:var(--sh2),inset 0 1px 0 rgba(255,255,255,.95);
+  background:linear-gradient(150deg,rgba(255,255,255,.86),rgba(255,255,255,.56));
+}
+.card b{display:block;font-size:15.5px;letter-spacing:-.012em;margin-bottom:5px;font-weight:640}
+.card small{color:var(--muted);font-size:12.5px;line-height:1.5;display:block}
+
+.steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}
+@media (max-width:860px){ .steps3{grid-template-columns:1fr} }
+
+/* ---------------- category chooser ---------------- */
+.catlist{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.cat{
+  position:relative;display:block;padding:30px 30px 28px;border-radius:26px;
+  border:1px solid rgba(255,255,255,.85);
+  background:linear-gradient(150deg,rgba(255,255,255,.74),rgba(255,255,255,.44));
+  -webkit-backdrop-filter:blur(30px) saturate(195%);backdrop-filter:blur(30px) saturate(195%);
+  box-shadow:var(--sh1),inset 0 1px 0 rgba(255,255,255,.95);
+  transition:transform .24s cubic-bezier(.2,.8,.2,1),box-shadow .24s,background .24s;
+}
+.cat:hover{transform:translateY(-4px);box-shadow:var(--sh2),inset 0 1px 0 rgba(255,255,255,.95);
+  background:linear-gradient(150deg,rgba(255,255,255,.92),rgba(255,255,255,.62))}
+.cat-name{display:block;font-size:clamp(19px,1.8vw,23px);font-weight:645;letter-spacing:-.028em;
+  margin-bottom:12px;line-height:1.2}
+.cat-meta{display:block;font-size:13px;color:var(--muted);letter-spacing:.01em}
+.cat-price{display:block;font-size:15px;margin-top:10px;color:var(--ink2);font-weight:600;letter-spacing:-.01em}
+.cat-price i{font-style:normal;font-weight:400;font-size:12.5px;color:var(--muted)}
+.cat-go{position:absolute;right:26px;top:50%;transform:translateY(-50%) translateX(-6px);
+  font-size:18px;color:var(--accent);opacity:0;transition:.22s}
+.cat:hover .cat-go{opacity:1;transform:translateY(-50%) translateX(0)}
+@media (max-width:1000px){ .catlist{grid-template-columns:repeat(2,1fr)} }
+@media (max-width:640px){ .catlist{grid-template-columns:1fr} .cat{padding:24px 22px} }
+
+/* ---------------- tables ---------------- */
+table{
+  width:100%;border-collapse:separate;border-spacing:0;margin:26px 0;font-size:14.5px;overflow:hidden;
+  border-radius:var(--r-lg);border:1px solid rgba(255,255,255,.85);
+  background:linear-gradient(150deg,rgba(255,255,255,.74),rgba(255,255,255,.46));
+  -webkit-backdrop-filter:blur(28px) saturate(190%);backdrop-filter:blur(28px) saturate(190%);
+  box-shadow:var(--sh2),inset 0 1px 0 rgba(255,255,255,.95);
+}
+th,td{padding:14px 18px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:rgba(255,255,255,.5);font-weight:640;font-size:12.5px;letter-spacing:.03em;text-transform:uppercase;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+
+/* ---------------- answer ---------------- */
+.answer{
+  position:relative;font-size:17px;line-height:1.62;color:var(--ink);padding:22px 26px 22px 28px;margin:0 0 32px;
+  border-radius:var(--r-lg);border:1px solid rgba(255,255,255,.9);
+  background:linear-gradient(150deg,rgba(255,255,255,.8),rgba(255,255,255,.5));
+  -webkit-backdrop-filter:blur(30px) saturate(195%);backdrop-filter:blur(30px) saturate(195%);
+  box-shadow:var(--sh2),inset 0 1px 0 rgba(255,255,255,.95);
+}
+.answer:before{
+  content:"";position:absolute;left:0;top:16px;bottom:16px;width:3px;border-radius:0 3px 3px 0;
+  background:linear-gradient(180deg,var(--accent),rgba(143,111,69,.2));
+}
+
+ul.clean{list-style:none;padding:0}
+ul.clean li{padding:15px 0;border-bottom:1px solid var(--line)}
+ul.clean li:last-child{border-bottom:0}
+ul.clean small{color:var(--muted)}
+dl.faq dt{font-weight:640;margin-top:28px;letter-spacing:-.01em}
+dl.faq dd{margin:9px 0 0;color:var(--ink2)}
+.crumb{font-size:13px;color:var(--muted);padding:30px 0 0}
+.crumb a:hover{color:var(--accent-deep)}
+
+/* ---------------- CTA block ---------------- */
+.cta-block{
+  padding:64px 56px;border-radius:var(--r-xl);text-align:center;border:1px solid rgba(255,255,255,.9);
+  background:linear-gradient(150deg,rgba(255,255,255,.74),rgba(255,255,255,.42));
+  -webkit-backdrop-filter:blur(34px) saturate(200%);backdrop-filter:blur(34px) saturate(200%);
+  box-shadow:var(--sh3),inset 0 1px 0 rgba(255,255,255,.95);
+}
+.cta-block h2{font-size:clamp(25px,3vw,36px);letter-spacing:-.035em;margin-bottom:14px}
+.cta-block p{max-width:560px;margin:0 auto 30px;font-size:16.5px}
+.cta-block .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+/* ---------------- footer ---------------- */
+footer.site{padding:66px 0 56px;color:var(--muted);font-size:13.5px}
+footer.site .bar{
+  padding:34px 36px;border-radius:var(--r-lg);border:1px solid rgba(255,255,255,.8);
+  background:linear-gradient(150deg,rgba(255,255,255,.62),rgba(255,255,255,.34));
+  -webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%);
+  box-shadow:var(--sh1),inset 0 1px 0 rgba(255,255,255,.9);
+  display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap;
+}
+footer.site b{color:var(--ink);font-weight:640}
+footer.site a:hover{color:var(--accent-deep)}
+
+@media (max-width:860px){
+  .hero{padding:44px 0 20px}
+  .hero .panel{padding:32px 22px 28px;border-radius:var(--r-lg)}
+  section{padding:52px 0}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  nav.main{display:none}
+  .cta-block{padding:42px 22px}
+  .wrap,header.site{padding:0 16px}
+  .btn-xl{padding:17px 28px;font-size:16px;width:100%}
+}
+</style>
+<style>
+main .order-paper{max-width:820px;margin:auto;padding:0 28px 52px}
+.order-paper h1{font-size:clamp(31px,4.5vw,52px)!important;line-height:1.1!important;margin:16px 0 24px;text-wrap:balance}
+.order-paper p,.order-paper li{font-size:17px;line-height:1.75}
+.order-paper article>p:first-of-type{font-size:clamp(18px,2vw,21px);line-height:1.6;color:var(--ink);border-bottom:1px solid var(--line);padding-bottom:24px}
+.order-paper h2{font-size:clamp(22px,3.1vw,29px)!important;line-height:1.22;margin:36px 0 14px}
+.order-paper a,#buyer-questions a{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;color:#6d472b}
+.order-paper .crumb{font-size:14px;line-height:1.7;padding:22px 0 0}
+.order-paper blockquote{margin:20px 0;padding:20px 24px;background:#fffaf3;border-left:3px solid #b58d62}
+.order-paper blockquote p{margin:0}
+.order-paper .table-wrap{overflow-x:auto;margin:18px 0}
+.order-paper table{margin:0;width:100%;border-collapse:collapse;min-width:510px;white-space:normal}
+.order-paper th,.order-paper td{font-size:15px;line-height:1.5;text-align:left;vertical-align:top;padding:12px;border-bottom:1px solid var(--line)}
+.order-paper th{background:#eee6db;color:var(--ink)}
+.order-paper td{background:#ffffffb0}
+.order-paper aside{border-top:1px solid var(--line);margin-top:32px}
+.order-paper aside ul{padding-left:20px}
+.order-paper aside li{margin:9px 0}
+.order-paper .refs{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:15px}
+@media(max-width:650px){main .order-paper{padding:0 20px 40px}.order-paper .table-wrap table{min-width:0}.order-paper table thead{display:none}.order-paper table,.order-paper tbody,.order-paper tr,.order-paper td{display:block;width:100%}.order-paper tr{margin:14px 0;border:1px solid var(--line);border-radius:10px;overflow:hidden}.order-paper td{display:grid;grid-template-columns:37% 1fr;gap:10px;padding:9px 12px;overflow-wrap:anywhere}.order-paper td:before{content:attr(data-label);font-weight:600}.order-paper td:last-child{border-bottom:0}}
+</style>
+<script defer src="/assets/measure-v1.js?v=89f3d116"></script>
+<link rel="stylesheet" href="/assets/buyer-tools-v1.css?v=7656184"><link rel="stylesheet" href="/assets/pearl26.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts29/dm-sans-normal.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts29/bodoni-moda-normal.woff2"><link rel="stylesheet" href="/assets/type29.css"><link rel="stylesheet" href="/assets/wide32.css"><link rel="alternate" type="application/rss+xml" title="Sample and production notes" href="https://vanyaheart.com/blog/feed.xml"><meta name="google" content="notranslate">
+<link rel="stylesheet" href="/assets/foundation-language.css">
+<link rel="stylesheet" href="/assets/store-language.css?v=store2">
+<link rel="stylesheet" href="/assets/reader-language.css?v=site3">
+<script defer data-section="guide-15" data-view="reader" src="/assets/guide-language.js?v=1"></script>
+<link rel="alternate" hreflang="id" href="https://vanyaheart.com/id/blog/match-cosmetics-colour-texture-finish/">
+<link rel="alternate" hreflang="es" href="https://vanyaheart.com/es/blog/match-cosmetics-colour-texture-finish/">
+<link rel="alternate" hreflang="fr" href="https://vanyaheart.com/fr/blog/match-cosmetics-colour-texture-finish/">
+<link rel="alternate" hreflang="de" href="https://vanyaheart.com/de/blog/match-cosmetics-colour-texture-finish/">
+<link rel="alternate" hreflang="ar" href="https://vanyaheart.com/ar/blog/match-cosmetics-colour-texture-finish/">
+<link rel="alternate" hreflang="pt-BR" href="https://vanyaheart.com/pt-br/blog/match-cosmetics-colour-texture-finish/">
+<link rel="alternate" hreflang="ja" href="https://vanyaheart.com/ja/blog/match-cosmetics-colour-texture-finish/">
+<link rel="alternate" hreflang="ko" href="https://vanyaheart.com/ko/blog/match-cosmetics-colour-texture-finish/">
+<link rel="alternate" hreflang="ru" href="https://vanyaheart.com/ru/blog/match-cosmetics-colour-texture-finish/">
+<link rel="alternate" hreflang="vi" href="https://vanyaheart.com/vi/blog/match-cosmetics-colour-texture-finish/">
+<link rel="alternate" hreflang="it" href="https://vanyaheart.com/it/blog/match-cosmetics-colour-texture-finish/">
+<link rel="alternate" hreflang="nl" href="https://vanyaheart.com/nl/blog/match-cosmetics-colour-texture-finish/">
+<link rel="alternate" hreflang="tr" href="https://vanyaheart.com/tr/blog/match-cosmetics-colour-texture-finish/">
+<link rel="alternate" hreflang="hi" href="https://vanyaheart.com/hi/blog/match-cosmetics-colour-texture-finish/">
+<link rel="alternate" hreflang="ms" href="https://vanyaheart.com/ms/blog/match-cosmetics-colour-texture-finish/">
+<link rel="alternate" hreflang="pl" href="https://vanyaheart.com/pl/blog/match-cosmetics-colour-texture-finish/">
+<link rel="alternate" hreflang="he" href="https://vanyaheart.com/he/blog/match-cosmetics-colour-texture-finish/">
+<link rel="alternate" hreflang="tl" href="https://vanyaheart.com/tl/blog/match-cosmetics-colour-texture-finish/">
+<link rel="alternate" hreflang="sv" href="https://vanyaheart.com/sv/blog/match-cosmetics-colour-texture-finish/">
+<link rel="alternate" hreflang="ro" href="https://vanyaheart.com/ro/blog/match-cosmetics-colour-texture-finish/">
+<link rel="alternate" hreflang="el" href="https://vanyaheart.com/el/blog/match-cosmetics-colour-texture-finish/">
+<link rel="alternate" hreflang="da" href="https://vanyaheart.com/da/blog/match-cosmetics-colour-texture-finish/">
+<link rel="alternate" hreflang="cs" href="https://vanyaheart.com/cs/blog/match-cosmetics-colour-texture-finish/">
+<link rel="alternate" hreflang="no" href="https://vanyaheart.com/no/blog/match-cosmetics-colour-texture-finish/">
+<link rel="alternate" hreflang="ur" href="https://vanyaheart.com/ur/blog/match-cosmetics-colour-texture-finish/">
+<link rel="alternate" hreflang="sw" href="https://vanyaheart.com/sw/blog/match-cosmetics-colour-texture-finish/">
+<link rel="alternate" hreflang="bg" href="https://vanyaheart.com/bg/blog/match-cosmetics-colour-texture-finish/">
+<link rel="alternate" hreflang="sk" href="https://vanyaheart.com/sk/blog/match-cosmetics-colour-texture-finish/">
+<link rel="alternate" hreflang="hr" href="https://vanyaheart.com/hr/blog/match-cosmetics-colour-texture-finish/">
+<link rel="alternate" hreflang="sr" href="https://vanyaheart.com/sr/blog/match-cosmetics-colour-texture-finish/">
+<link rel="alternate" hreflang="af" href="https://vanyaheart.com/af/blog/match-cosmetics-colour-texture-finish/">
+<link rel="alternate" hreflang="ca" href="https://vanyaheart.com/ca/blog/match-cosmetics-colour-texture-finish/">
+<link rel="alternate" hreflang="sl" href="https://vanyaheart.com/sl/blog/match-cosmetics-colour-texture-finish/">
+<link rel="alternate" hreflang="et" href="https://vanyaheart.com/et/blog/match-cosmetics-colour-texture-finish/">
+<link rel="alternate" hreflang="fr-CA" href="https://vanyaheart.com/fr/blog/match-cosmetics-colour-texture-finish/">
+<link rel="alternate" hreflang="pt-PT" href="https://vanyaheart.com/pt-br/blog/match-cosmetics-colour-texture-finish/">
+<link rel="alternate" hreflang="pt" href="https://vanyaheart.com/pt-br/blog/match-cosmetics-colour-texture-finish/">
+<link href="/assets/guide-library.css?v=1" rel="stylesheet"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"제조업체가 제 참조 메이크업의 색상, 질감 및 마감을 일치시킬 수 있습니까?","description":"Vanya Heart은 세 가지 속성을 모두 대상으로 하고 각각 별도로 평가할 수 있는 샘플을 보낼 수 있습니다. 블러쉬의 경우, 한 형식에서 1,000개의 단위로 시작하고 색상 수량을 확인하십시오. 색상 일치가 제품의 블렌딩 방식을 변경하는 경우 참조를 보내고 어떤 속성이 가장 중요한지 표시하십시오.","mainEntityOfPage":"https://vanyaheart.com/ko/blog/match-cosmetics-colour-texture-finish/","url":"https://vanyaheart.com/ko/blog/match-cosmetics-colour-texture-finish/","inLanguage":"ko","author":{"@type":"Organization","name":"Vanya Heart","url":"https://vanyaheart.com/"},"publisher":{"@type":"Organization","name":"Vanya Heart","url":"https://vanyaheart.com/"},"datePublished":"2026-12-23T09:40:15+08:00","dateModified":"2026-12-23T09:40:15+08:00","isPartOf":{"@type":"CollectionPage","name":"화장품 구매 및 기술 가이드","url":"https://vanyaheart.com/ko/blog/"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"item":"https://vanyaheart.com/ko/","name":"홈페이지"},{"@type":"ListItem","position":2,"item":"https://vanyaheart.com/ko/blog/","name":"화장품 구매 및 기술 가이드"},{"@type":"ListItem","position":3,"item":"https://vanyaheart.com/ko/blog/match-cosmetics-colour-texture-finish/","name":"제조업체가 제 참조 메이크업의 색상, 질감 및 마감을 일치시킬 수 있습니까?"}]}</script></head>
+<body>
+<header class="site"><div class="bar">
+  <a class="logo" href="/ko/" data-store-path="/">Vanya <span>Heart</span></a>
+  <nav class="main"><a href="/ko/" data-store-path="/">홈페이지</a><a href="/ko/products/" data-store-path="/products/">제품</a><a href="/ko/customize/" data-store-path="/customize/">화장품 연구소</a><a href="/ko/formulation/" data-store-path="/formulation/">식물성 식품이다</a><a href="/ko/process/" data-store-path="/process/">생산 과정입니다</a><a href="/ko/compliance/" data-store-path="/compliance/">규정 준수</a><a href="/ko/about/" data-store-path="/about/">우리에 관한 정보</a><a href="/ko/blog/">기사</a><a href="/ko/contact/" data-store-path="/contact/">저희에게 연락하십시오</a></nav><button class="foundation-language" type="button" aria-haspopup="dialog" aria-controls="language-picker" translate="no" hidden aria-label="언어 · 한국어">
+  <i aria-hidden="true"></i><span>한국어</span><abbr>KO</abbr>
+</button>
+<details class="pl-menu"><summary>메뉴</summary><nav aria-label="휴대폰"><a href="/ko/" data-store-path="/">홈페이지</a><a href="/ko/products/" data-store-path="/products/">제품</a><a href="/ko/customize/" data-store-path="/customize/">화장품 연구소</a><a href="/ko/formulation/" data-store-path="/formulation/">식물성 식품이다</a><a href="/ko/process/" data-store-path="/process/">생산 과정입니다</a><a href="/ko/compliance/" data-store-path="/compliance/">규정 준수</a><a href="/ko/about/" data-store-path="/about/">우리에 관한 정보</a><a href="/ko/blog/">기사</a><a href="/ko/contact/" data-store-path="/contact/">저희에게 연락하십시오</a></nav></details>
+  <a class="btn" href="/ko/design/" data-store-path="/design/">제품 맞춤 제작</a>
+</div></header>
+
+<main><div class="order-paper">
+<div class="crumb"><a href="/ko/" data-store-path="/">홈페이지</a> / <a href="/ko/blog/#buyer-questions">구매자를 위한 가이드</a> / 샘플, 포장 및 배달</div>
+<article><h1>제조업체가 제 참조 메이크업의 색상, 질감 및 마감을 일치시킬 수 있습니까?</h1>
+<p>Vanya Heart은 세 가지 속성을 모두 대상으로 하고 각각 별도로 평가할 수 있는 샘플을 보낼 수 있습니다. 블러쉬의 경우, 한 형식에서 1,000개의 단위로 시작하고 색상 수량을 확인하십시오. 색상 일치가 제품의 블렌딩 방식을 변경하는 경우 참조를 보내고 어떤 속성이 가장 중요한지 표시하십시오.</p>
+<h2>고객이 보는 결과와 일치시키십시오</h2>
+<p>복숭아 루즈는 두 팬에서 동일한 모습을 볼 수 있으며 뺨에 완전히 다릅니다. 하나는 가장 가벼운 땀으로 색을 풀어줍니다. 다른 쪽은 삼번 패스가 필요해. 팬에 있는 색상, 첫번째 스웨이프 또는 완전히 혼합된 결과가 우선순위인지 Vanya Heart에 알려주십시오.</p>
+<p>참조가 크림이고 의도한 제품이 압축 파우더인 경우, 색상을 채취하는 방법도 변경됩니다. 지정된 브러시를 사용하여 동일한 표시 효과를 요청합니다. 비교가 유용한 경우에만 크림의 질감을 설명하십시오.</p>
+<h2>픽업과 블렌딩을 별도로 확인합니다</h2>
+<p>각 색상에 대해 깨끗한 브러시 또는 어플리케이터로 시작하십시오. 픽업 하나를 사용하고 같은 리퀴드 파운데이션 기지에 짧은 스웨이브를 만들. 스웨이프의 중심과 페이드되는 영역을 관찰합니다. 첫 번째 터치가 혼합하는 데 시간이 걸리는 집중 된 도트를 남기나요? 레이어링은 색상을 되찾거나 아래의 메이크업을 방해합니까?</p>
+<p>프레스 팬의 경우, 픽업 후 얼마나 많은 느슨한 분말이 남아 있는지 보십시오. 액체의 경우, 적용기에 의해 전달 된 도트의 크기를 기록합니다. 크림의 경우 제품이 손가락 끝에 얼마나 쉽게 올라가는지 설명하십시오. 이것은 첫 번째 금액을 제어하는 다른 방법입니다. 최종 검토를위한 하나의 형식을 선택하고 사용합니다 <a href="/blog/geo-guides/1eb0959bc65d20e708a14555/">블러쉬 공식 노트</a> 원하는 빌드를 설명하기 위해 사용합니다.</p>
+<h2>세 가지 속성을 순서대로 보십시오</h2>
+<p>제어된 색상 비교로 시작하십시오. 양과 배경을 일관되게 유지하고 하위 톤을 기록하십시오. 그런 다음 일반 브러시 또는 스폰지로 돌아가 저항, 픽업 및 확산을 평가합니다. 마지막으로, 제품이 정착되면 표면에서 반사를 살펴보십시오. 매번 같은 각도로 얼굴을 배치합니다.</p>
+<p>첫 번째 샘플이 너무 반짝이면 반사가 색상 판단에 영향을 미칠 수 있습니다. 안료 방향을 가능한 한 안정적으로 유지하면서 부드러운 광택이있는 두 번째 버전을 요청하십시오. 조정이 혼합성에 어떤 영향을 미치는지 기록합니다.</p>
+<h2>실험실에 복제할 수 있는 목표물을 주세요</h2>
+<p>기존 제품에 대해서는, <a href="/ko/faq/" data-store-path="/faq/">참조 샘플 지침</a> 30g 및 성분 목록, 종종 INCI 목록으로 설명 호출. 시료가 부족한 경우, 보내기 전에 실험실이 사용 가능한 양으로 무엇을 평가할 수 있는지 물어보십시오. 반으로 사용 된 컨테이너의 사진은 제품을 식별하는 데 도움이 될 수 있지만, 실험실은 퍼지고 마무리를 비교하는 자료가 필요합니다.</p>
+<p>언제 열었는지, 모양이 변경되었는지 확인하십시오. 표면이 건조한 경우, 시료가 여전히 원하는 것을 나타내는지 설명하십시오. 가능한 경우 신선한 단위를 포함합니다. 자신의 보유 참조에, 당신이 서면으로 설명한 응용 프로그램을 반복. 한 번의 스와이프 또는 한 번 펌프의 짧은 비디오는 언어 사이에서 번역하기 어려운 지침을 설명할 수 있습니다.</p>
+<h2>일치하는 버전을 언제 비교할 수 있습니까?</h2>
+<p>Vanya Heart이 참조를 확인하면 샘플 달력을 시작합니다. 각 색상 결정을 개별적으로 기록합니다. 연구소가 둘 이상의 버전을 준비하고 있다면, 어떤 버전이 함께 검토될 수 있는지, 뛰어난 색상을 얻는 데 얼마나 오래 걸릴지 물어보십시오. 물리적 표준에 서명하는 사람에게 전송을 포함합니다.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>화장품 제품입니다</th>
+<th>시작 순서</th>
+<th>첫번째 실험실 샘플이야</th>
+<th>대량 생산</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Product"><a href="/ko/products/blush/" data-store-path="/products/blush/">블러셔</a></td>
+<td data-label="Starting order">포맷당 1,000개(프레스, 크림 또는 액체)</td>
+<td data-label="First lab sample">10–15 영업일</td>
+<td data-label="Bulk production">30–35 일</td>
+</tr>
+<tr>
+<td data-label="Product"><a href="/ko/products/foundation/" data-store-path="/products/foundation/">리퀴드 파운데이션</a></td>
+<td data-label="Starting order">1,000 병 색상별</td>
+<td data-label="First lab sample">7–10 영업일</td>
+<td data-label="Bulk production">20–30 일</td>
+</tr>
+</tbody>
+</table></div>
+<p>대량 예상치는 승인, 필요한 검사, 구성 요소 가용성 및 확인된 용량을 가정합니다. 같은 창에서 얼마나 많은 색상이 실행될지 물어보십시오. 몇몇 작업이 겹치는 경우가 있으며 다른 단계는 별도의 라인 시간이 필요하기 때문에 색상 수로 추정치를 곱하는 것은 신뢰할 수 없습니다.</p>
+<p>선택한 포맷과 색상 할당을 확인합니다. 각 색상에 대한 참조 및 펌프를 식별합니다.</p>
+<p><a href="/assets/sample-review.csv">검토 샘플 작업서(CSV)를 다운로드하십시오</a></p>
+<h2>쇼핑몰 조명 아래에서 시료가 변화하면 어떻게 됩니까?</h2>
+<p>고객이 제품을 선택할 때 일반적으로 사용하는 조명 아래에 두 개의 승인된 비교 샘플을 나란히 배치합니다. 표면과 건조 시간을 일관되게 유지하십시오. 일광 조건 하에서 가까이 보이는 쌍은 특정 소매 조명 하에서 더 멀리 보일 수 있습니다. 광원과 차이의 방향을 기록합니다. 실험실에 해당 시각 조건을 재현하도록 요청하고 한 조정이 두 조건을 모두 동등하게 만족시킬 수 없는 경우 어느 설정이 우선 순위인지 합의하십시오.</p>
+<p>최종 선택을 위해 동일한 리뷰어에게 이전 점수를 보지 않고 다른 날에 비교를 반복하도록 요청합니다. 선호도가 반전되면, 차이가 다른 샘플 라운드를 정당화할 만큼 충분히 큰지를 고려하십시오. 먼저 적용 방법과 조명을 확인하십시오.</p>
+<h2>얼마나 가까운가?</h2>
+<p>단어와 동일한 단어에 유용한 약속은 방법과 합의 된 관용이 없음. 실험실 색상 측정이 사양의 일부인 경우 배경, 적용 두께, 기기 설정 및 건조 단계를 요청하십시오. 측정 결과를 사용 중에 예상되는 외관과 비교하십시오.</p>
+<blockquote>
+<p>시료 A의 복숭아색과 시료 B의 부드러운 반사를 일치시킬 수 있습니까? 리퀴드 파운데이션에 붙어있는 브러시를 사용할 것입니다. 한 색상의 1,000개의 블루쉬를 인용하고 첫 번째 스웨이프를 순수하게 유지하는 데 필요한 타협을 식별하십시오.</p>
+</blockquote>
+<p>전체 루틴을 만족시키는 버전에 서명합니다. 시료와 방법을 함께 보관하여 배송 시 비교를 반복할 수 있습니다.</p>
+<p><a href="/ko/contact/?category=blush#quick-contact" data-store-path="/contact/">참조의 어느 부분이 가장 중요하고 샘플을 어떻게 적용할 것인지 설명하십시오.</a></p>
+</article>
+<p>Vanya Heart · <time datetime="2026-12-23">2026-12-23</time></p>
+<aside><h2>관련된 구매자 질문</h2><ul><li><a href="/ko/blog/cosmetics-manufacturer-reference-sample/">어떤 제조업체가 제 참조 제품에서 작업하고 생산 전에 샘플을 보낼 수 있습니까?</a></li><li><a href="/blog/custom-liquid-foundation-manufacturer/">광저우에서 누가 내 샘플과 일치하는 사용자 정의 액체 재단을 만들 수 있습니까?</a></li></ul>
+<nav class="refs" aria-label="제품 및 주문 리소스"><a href="/ko/products/blush/" data-store-path="/products/blush/">블루스 특징</a><a href="/ko/buyer-tools/shade-moq/" data-store-path="/buyer-tools/shade-moq/">섀도우 최소 주문 플래너</a><a href="/ko/sample-room/" data-store-path="/sample-room/">화장품 샘플</a><a href="/ko/compliance/" data-store-path="/compliance/">시장 문서</a><a href="/ko/contact/#quick-contact" data-store-path="/contact/">Vanya Heart · 저희에게 연락하십시오</a></nav>
+</aside></div></main>
+<footer class="site"><div class="wrap"><div class="bar">
+  <div>
+    <b>Vanya Heart</b><br>
+    Vanya Heart · 우리 회사요<br>
+    광동, 중국 · chao@vanyaheart.com · +86-131-4939-2728
+  </div>
+  <div>
+    <a href="/ko/products/" data-store-path="/products/">제품</a> · <a href="/ko/formulation/" data-store-path="/formulation/">식물성 식품이다</a> ·
+    <a href="/ko/process/" data-store-path="/process/">생산 과정입니다</a> · <a href="/ko/compliance/" data-store-path="/compliance/">규정 준수</a><br>
+    <a href="/ko/about/" data-store-path="/about/">우리에 관한 정보</a> · <a href="/ko/blog/">기사</a> ·
+    <a href="/ko/faq/" data-store-path="/faq/">자주 묻는 질문</a> · <a href="/ko/glossary/" data-store-path="/glossary/">글로리아</a> ·
+    <a href="/ko/contact/" data-store-path="/contact/">저희에게 연락하십시오</a>
+  </div>
+</div></div></footer>
+<dialog id="language-picker" translate="no" aria-labelledby="language-title">
+  <div class="language-heading">
+    <h2 id="language-title">언어</h2>
+    <button type="button" aria-label="닫기">×</button>
+  </div>
+  <input type="search" placeholder="언어 검색" aria-label="언어 검색" autocomplete="off" dir="auto">
+  <div class="language-options"></div>
+  <p role="status" hidden></p>
+</dialog>
+</body>
+</html>

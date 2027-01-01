@@ -1,0 +1,15 @@
+main .guide-library{max-width:65rem;margin:0 auto;padding:clamp(22px,5vw,64px) 6% 70px;overflow-wrap:anywhere}
+.guide-library h1{font-size:clamp(28px,4vw,44px);line-height:1.15;margin:0 0 1.5rem}
+.guide-library nav{display:flex;gap:1.3rem;flex-wrap:wrap;margin-bottom:1.5rem}
+.guide-library ul{padding:0;list-style:none;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,23rem),1fr));gap:0 2rem}
+.guide-library li{border-top:1px solid #cad8d2;margin:0}
+.guide-library a{color:#16564a;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.guide-library li a{display:block;text-decoration:none;padding:1.05rem 0;line-height:1.55}
+.guide-library li a:hover{text-decoration:underline}
+html body main{overflow-wrap:anywhere}
+html body main a{overflow-wrap:anywhere}
+html body main :is(p,ul,li,aside){min-width:0}
+html body .vh-reading-bar{box-sizing:border-box}
+html body #language-picker a.vh-local:not([aria-current])::after{content:none}
+html[dir=rtl] body :is(main,article,aside,th,td){text-align:start}
+@media(max-width:640px){html body main :is(h1,h2,h3,table,section,form){max-width:100%;box-sizing:border-box}html body main :is(td,th){white-space:normal;overflow-wrap:anywhere}html body main table{display:block;overflow-x:auto}}
