@@ -48,6 +48,25 @@
       const path = link.dataset.storePath.split(/[?#]/)[0];
       link.pathname = prefix + path;
     }
+    // Canadian and Portuguese visitors share the French and Brazilian reading libraries.
+    const language = locale.toLowerCase();
+    const guides = {'fr-ca': 'fr', 'pt-pt': 'pt-br'}[language] || language;
+    for (const link of document.querySelectorAll('a[data-reading]')) {
+      const available = guides !== 'en' && !link.dataset.fallback.split(' ').includes(guides);
+      link.pathname = (available ? '/' + guides : '') + link.dataset.reading;
+    }
+    const note = document.querySelector('.vh-reading-note');
+    if (note) {
+      const choices = JSON.parse(note.querySelector('script').textContent);
+      const [href, text] = choices[language] || choices.en;
+      const anchor = note.querySelector('a');
+      anchor.href = href;
+      anchor.textContent = text;
+    }
+    const countryMenu = document.querySelector('.vh-locale-list');
+    if (countryMenu) {
+      countryMenu.querySelector('bdi').textContent = trigger.querySelector('span').textContent;
+    }
     for (const link of document.querySelectorAll('[data-edition]')) {
       if (link.dataset.edition === code) link.setAttribute('aria-current', 'page');
       else link.removeAttribute('aria-current');
@@ -86,7 +105,7 @@
   const storageKey = 'vh-store-language';
   const foundationQuote = !!document.querySelector('body.foundation #rfq');
   const privacy = document.getElementById('vh-privacy-controls')?.shadowRoot;
-  const skip = 'script, style, noscript, textarea, .pl-frame span, .ser-carton span, .opt-mono, .brief-mono, #doneSummary, [lang=zh-Hans][translate=no], #review22, #review22-localized, .proof-copy, #status p, .foundation-language, #language-picker, [data-edition]';
+  const skip = 'script, style, noscript, textarea, .pl-frame span, .ser-carton span, .opt-mono, .brief-mono, #doneSummary, [lang=zh-Hans][translate=no], #review22, #review22-localized, .proof-copy, #status p, .foundation-language, #language-picker, [data-edition], .vh-reading-note, .vh-locale-list';
   const path = '/assets/foundation-languages/';
   const label = value => labels[value] ?? value;
   const number = value => formatter.format(Number(value.replaceAll(',', '')));
