@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="cs" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mohu rozdělit objednávku kosmetiky do několika odstínů, abych splnil MOQ? | Vanya Heart</title>
+<meta name="description" content="Mohu rozdělit objednávku kosmetiky do několika odstínů, abych splnil MOQ?">
+<link rel="canonical" href="https://vanyaheart.com/cs/blog/split-cosmetics-moq-across-shades/">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Mohu rozdělit objednávku kosmetiky do několika odstínů, abych splnil MOQ? | Vanya Heart">
+<meta property="og:url" content="https://vanyaheart.com/cs/blog/split-cosmetics-moq-across-shades/">
+<meta property="og:description" content="Mohu rozdělit objednávku kosmetiky do několika odstínů, abych splnil MOQ?">
+<meta property="og:site_name" content="Vanya Heart">
+
+<style>
+:root{
+  --ink:#141210; --ink2:#38342D; --muted:#6B665D;
+  --line:rgba(20,18,16,.10);
+  --accent:#8F6F45; --accent-deep:#6A5230;
+  --r:22px; --r-lg:30px; --r-xl:40px;
+  --sh1:0 1px 2px rgba(20,18,16,.05);
+  --sh2:0 4px 14px -6px rgba(20,18,16,.14), 0 26px 60px -34px rgba(20,18,16,.30);
+  --sh3:0 10px 30px -12px rgba(20,18,16,.20), 0 60px 120px -60px rgba(20,18,16,.42);
+}
+*{box-sizing:border-box}
+html{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;scroll-behavior:smooth}
+body{
+  margin:0;color:var(--ink);position:relative;min-height:100vh;background:#F7F4EE;
+  font:16px/1.68 ui-sans-serif,-apple-system,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+body:before{
+  content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+    radial-gradient(50vw 42vw at 4% 0%,  rgba(240,206,164,.72) 0%, rgba(240,206,164,0) 60%),
+    radial-gradient(44vw 38vw at 96% 4%, rgba(168,214,199,.62) 0%, rgba(168,214,199,0) 58%),
+    radial-gradient(48vw 44vw at 84% 92%, rgba(196,182,226,.58) 0%, rgba(196,182,226,0) 60%),
+    radial-gradient(42vw 38vw at 10% 84%, rgba(236,196,196,.55) 0%, rgba(236,196,196,0) 62%),
+    radial-gradient(40vw 36vw at 50% 48%, rgba(190,210,236,.5) 0%, rgba(190,210,236,0) 64%),
+    linear-gradient(160deg,#FBF9F4 0%,#F2EFE9 100%);
+}
+body:after{
+  content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(30vw 30vw at 30% 30%, rgba(255,255,255,.55), transparent 65%),
+    radial-gradient(26vw 26vw at 72% 62%, rgba(255,255,255,.42), transparent 68%);
+  animation:drift 26s ease-in-out infinite alternate;
+}
+@keyframes drift{
+  0%{transform:translate3d(0,0,0) scale(1)}
+  100%{transform:translate3d(-4%,3%,0) scale(1.08)}
+}
+@media (prefers-reduced-motion:reduce){body:after{animation:none}}
+
+a{color:inherit;text-decoration:none}
+::selection{background:rgba(143,111,69,.18)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+/* ---------------- glass base ---------------- */
+.glass{
+  position:relative;border-radius:var(--r);isolation:isolate;
+  background:linear-gradient(150deg,rgba(255,255,255,.62),rgba(255,255,255,.32) 52%,rgba(255,255,255,.48));
+  -webkit-backdrop-filter:blur(34px) saturate(200%);backdrop-filter:blur(34px) saturate(200%);
+  box-shadow:var(--sh2),inset 0 1px 0 rgba(255,255,255,.92),inset 0 -1px 0 rgba(255,255,255,.35);
+}
+.glass:before{
+  content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;z-index:1;pointer-events:none;
+  background:linear-gradient(150deg,rgba(255,255,255,.98),rgba(255,255,255,.16) 38%,rgba(255,255,255,.05) 62%,rgba(255,255,255,.75));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;
+}
+.glass:after{
+  content:"";position:absolute;left:8%;right:8%;top:0;height:44%;border-radius:inherit;pointer-events:none;z-index:0;opacity:.75;
+  background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0));
+  -webkit-mask:linear-gradient(180deg,#000,transparent);mask:linear-gradient(180deg,#000,transparent);
+}
+
+/* ---------------- header ---------------- */
+header.site{position:sticky;top:14px;z-index:60;max-width:1120px;margin:14px auto 0;padding:0 24px}
+header.site .bar{
+  display:flex;align-items:center;justify-content:space-between;gap:26px;height:64px;padding:0 10px 0 24px;border-radius:999px;
+  background:linear-gradient(150deg,rgba(255,255,255,.68),rgba(255,255,255,.34));
+  -webkit-backdrop-filter:blur(32px) saturate(200%);backdrop-filter:blur(32px) saturate(200%);
+  box-shadow:var(--sh2),inset 0 1px 0 rgba(255,255,255,.95);
+  border:1px solid rgba(255,255,255,.7);
+}
+.logo{font-weight:650;letter-spacing:-.015em;font-size:16.5px}
+.logo span{color:var(--accent)}
+nav.main{display:flex;gap:24px;font-size:14px}
+nav.main a{color:var(--muted);transition:color .18s}
+nav.main a:hover{color:var(--ink)}
+
+/* ---------------- buttons ---------------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  padding:13px 24px;border-radius:999px;font-size:14.5px;font-weight:600;line-height:1;
+  color:#fff;background:linear-gradient(180deg,#2A241C,#12100C);
+  box-shadow:0 1px 2px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.18),0 10px 24px -14px rgba(20,18,16,.7);
+  transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s;
+}
+.btn:hover{transform:translateY(-1.5px);box-shadow:0 2px 6px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.24),0 18px 34px -16px rgba(20,18,16,.65)}
+.btn.ghost{
+  color:var(--ink);border:1px solid rgba(255,255,255,.9);
+  background:linear-gradient(150deg,rgba(255,255,255,.8),rgba(255,255,255,.48));
+  -webkit-backdrop-filter:blur(24px) saturate(190%);backdrop-filter:blur(24px) saturate(190%);
+  box-shadow:var(--sh1),inset 0 1px 0 rgba(255,255,255,.95);
+}
+.btn.ghost:hover{background:linear-gradient(150deg,rgba(255,255,255,.92),rgba(255,255,255,.62))}
+.btn-xl{
+  padding:19px 40px;font-size:17px;letter-spacing:-.01em;
+  box-shadow:0 3px 10px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.22),0 26px 50px -22px rgba(20,18,16,.8);
+}
+.btn-xl:hover{transform:translateY(-2px)}
+.btn-xl.ghost{box-shadow:var(--sh2),inset 0 1px 0 rgba(255,255,255,.95);color:var(--ink)}
+
+/* ---------------- hero ---------------- */
+.hero{padding:82px 0 34px;position:relative}
+.hero .panel{padding:54px 54px 46px;border-radius:var(--r-xl)}
+.kicker{
+  display:inline-flex;align-items:center;gap:8px;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--accent-deep);margin-bottom:24px;padding:7px 15px;border-radius:999px;
+  background:rgba(255,255,255,.58);border:1px solid rgba(255,255,255,.9);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+}
+.hero h1{font-size:clamp(33px,4.4vw,54px);line-height:1.045;letter-spacing:-.04em;font-weight:645;margin:0 0 22px;max-width:830px}
+.hero p.lead{font-size:17.5px;line-height:1.66;color:var(--ink2);max-width:640px;margin:0 0 34px}
+.hero .cta{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.hero .hint{font-size:13px;color:var(--muted);margin-top:18px}
+
+/* ---------------- stats ---------------- */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:44px}
+.stats .cell{
+  padding:20px 22px;border-radius:var(--r-lg);border:1px solid rgba(255,255,255,.85);
+  background:linear-gradient(150deg,rgba(255,255,255,.72),rgba(255,255,255,.42));
+  -webkit-backdrop-filter:blur(28px) saturate(190%);backdrop-filter:blur(28px) saturate(190%);
+  box-shadow:var(--sh1),inset 0 1px 0 rgba(255,255,255,.95);
+}
+.stats b{display:block;font-size:27px;letter-spacing:-.035em;font-weight:650;line-height:1.2}
+.stats span{display:block;font-size:12.5px;color:var(--muted);margin-top:2px;line-height:1.45}
+
+/* ---------------- sections ---------------- */
+section{padding:74px 0;position:relative}
+h1{letter-spacing:-.035em;font-weight:645}
+h2{font-size:clamp(23px,2.5vw,30px);letter-spacing:-.03em;font-weight:635;margin:0 0 22px}
+h3{font-size:17px;letter-spacing:-.012em;margin:32px 0 9px;font-weight:635}
+p{margin:0 0 16px;color:var(--ink2)}
+
+/* ---------------- cards ---------------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(252px,1fr));gap:16px}
+.card{
+  display:block;padding:22px 22px 20px;border-radius:var(--r-lg);border:1px solid rgba(255,255,255,.85);
+  background:linear-gradient(150deg,rgba(255,255,255,.68),rgba(255,255,255,.38));
+  -webkit-backdrop-filter:blur(30px) saturate(195%);backdrop-filter:blur(30px) saturate(195%);
+  box-shadow:var(--sh1),inset 0 1px 0 rgba(255,255,255,.95);
+  transition:transform .24s cubic-bezier(.2,.8,.2,1),box-shadow .24s,background .24s;
+}
+.card:hover{
+  transform:translateY(-4px);box-shadow:var(--sh2),inset 0 1px 0 rgba(255,255,255,.95);
+  background:linear-gradient(150deg,rgba(255,255,255,.86),rgba(255,255,255,.56));
+}
+.card b{display:block;font-size:15.5px;letter-spacing:-.012em;margin-bottom:5px;font-weight:640}
+.card small{color:var(--muted);font-size:12.5px;line-height:1.5;display:block}
+
+.steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}
+@media (max-width:860px){ .steps3{grid-template-columns:1fr} }
+
+/* ---------------- category chooser ---------------- */
+.catlist{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.cat{
+  position:relative;display:block;padding:30px 30px 28px;border-radius:26px;
+  border:1px solid rgba(255,255,255,.85);
+  background:linear-gradient(150deg,rgba(255,255,255,.74),rgba(255,255,255,.44));
+  -webkit-backdrop-filter:blur(30px) saturate(195%);backdrop-filter:blur(30px) saturate(195%);
+  box-shadow:var(--sh1),inset 0 1px 0 rgba(255,255,255,.95);
+  transition:transform .24s cubic-bezier(.2,.8,.2,1),box-shadow .24s,background .24s;
+}
+.cat:hover{transform:translateY(-4px);box-shadow:var(--sh2),inset 0 1px 0 rgba(255,255,255,.95);
+  background:linear-gradient(150deg,rgba(255,255,255,.92),rgba(255,255,255,.62))}
+.cat-name{display:block;font-size:clamp(19px,1.8vw,23px);font-weight:645;letter-spacing:-.028em;
+  margin-bottom:12px;line-height:1.2}
+.cat-meta{display:block;font-size:13px;color:var(--muted);letter-spacing:.01em}
+.cat-price{display:block;font-size:15px;margin-top:10px;color:var(--ink2);font-weight:600;letter-spacing:-.01em}
+.cat-price i{font-style:normal;font-weight:400;font-size:12.5px;color:var(--muted)}
+.cat-go{position:absolute;right:26px;top:50%;transform:translateY(-50%) translateX(-6px);
+  font-size:18px;color:var(--accent);opacity:0;transition:.22s}
+.cat:hover .cat-go{opacity:1;transform:translateY(-50%) translateX(0)}
+@media (max-width:1000px){ .catlist{grid-template-columns:repeat(2,1fr)} }
+@media (max-width:640px){ .catlist{grid-template-columns:1fr} .cat{padding:24px 22px} }
+
+/* ---------------- tables ---------------- */
+table{
+  width:100%;border-collapse:separate;border-spacing:0;margin:26px 0;font-size:14.5px;overflow:hidden;
+  border-radius:var(--r-lg);border:1px solid rgba(255,255,255,.85);
+  background:linear-gradient(150deg,rgba(255,255,255,.74),rgba(255,255,255,.46));
+  -webkit-backdrop-filter:blur(28px) saturate(190%);backdrop-filter:blur(28px) saturate(190%);
+  box-shadow:var(--sh2),inset 0 1px 0 rgba(255,255,255,.95);
+}
+th,td{padding:14px 18px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:rgba(255,255,255,.5);font-weight:640;font-size:12.5px;letter-spacing:.03em;text-transform:uppercase;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+
+/* ---------------- answer ---------------- */
+.answer{
+  position:relative;font-size:17px;line-height:1.62;color:var(--ink);padding:22px 26px 22px 28px;margin:0 0 32px;
+  border-radius:var(--r-lg);border:1px solid rgba(255,255,255,.9);
+  background:linear-gradient(150deg,rgba(255,255,255,.8),rgba(255,255,255,.5));
+  -webkit-backdrop-filter:blur(30px) saturate(195%);backdrop-filter:blur(30px) saturate(195%);
+  box-shadow:var(--sh2),inset 0 1px 0 rgba(255,255,255,.95);
+}
+.answer:before{
+  content:"";position:absolute;left:0;top:16px;bottom:16px;width:3px;border-radius:0 3px 3px 0;
+  background:linear-gradient(180deg,var(--accent),rgba(143,111,69,.2));
+}
+
+ul.clean{list-style:none;padding:0}
+ul.clean li{padding:15px 0;border-bottom:1px solid var(--line)}
+ul.clean li:last-child{border-bottom:0}
+ul.clean small{color:var(--muted)}
+dl.faq dt{font-weight:640;margin-top:28px;letter-spacing:-.01em}
+dl.faq dd{margin:9px 0 0;color:var(--ink2)}
+.crumb{font-size:13px;color:var(--muted);padding:30px 0 0}
+.crumb a:hover{color:var(--accent-deep)}
+
+/* ---------------- CTA block ---------------- */
+.cta-block{
+  padding:64px 56px;border-radius:var(--r-xl);text-align:center;border:1px solid rgba(255,255,255,.9);
+  background:linear-gradient(150deg,rgba(255,255,255,.74),rgba(255,255,255,.42));
+  -webkit-backdrop-filter:blur(34px) saturate(200%);backdrop-filter:blur(34px) saturate(200%);
+  box-shadow:var(--sh3),inset 0 1px 0 rgba(255,255,255,.95);
+}
+.cta-block h2{font-size:clamp(25px,3vw,36px);letter-spacing:-.035em;margin-bottom:14px}
+.cta-block p{max-width:560px;margin:0 auto 30px;font-size:16.5px}
+.cta-block .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+/* ---------------- footer ---------------- */
+footer.site{padding:66px 0 56px;color:var(--muted);font-size:13.5px}
+footer.site .bar{
+  padding:34px 36px;border-radius:var(--r-lg);border:1px solid rgba(255,255,255,.8);
+  background:linear-gradient(150deg,rgba(255,255,255,.62),rgba(255,255,255,.34));
+  -webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%);
+  box-shadow:var(--sh1),inset 0 1px 0 rgba(255,255,255,.9);
+  display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap;
+}
+footer.site b{color:var(--ink);font-weight:640}
+footer.site a:hover{color:var(--accent-deep)}
+
+@media (max-width:860px){
+  .hero{padding:44px 0 20px}
+  .hero .panel{padding:32px 22px 28px;border-radius:var(--r-lg)}
+  section{padding:52px 0}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  nav.main{display:none}
+  .cta-block{padding:42px 22px}
+  .wrap,header.site{padding:0 16px}
+  .btn-xl{padding:17px 28px;font-size:16px;width:100%}
+}
+</style>
+<style>
+main .order-paper{max-width:820px;margin:auto;padding:0 28px 52px}
+.order-paper h1{font-size:clamp(31px,4.5vw,52px)!important;line-height:1.1!important;margin:16px 0 24px;text-wrap:balance}
+.order-paper p,.order-paper li{font-size:17px;line-height:1.75}
+.order-paper article>p:first-of-type{font-size:clamp(18px,2vw,21px);line-height:1.6;color:var(--ink);border-bottom:1px solid var(--line);padding-bottom:24px}
+.order-paper h2{font-size:clamp(22px,3.1vw,29px)!important;line-height:1.22;margin:36px 0 14px}
+.order-paper a,#buyer-questions a{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;color:#6d472b}
+.order-paper .crumb{font-size:14px;line-height:1.7;padding:22px 0 0}
+.order-paper blockquote{margin:20px 0;padding:20px 24px;background:#fffaf3;border-left:3px solid #b58d62}
+.order-paper blockquote p{margin:0}
+.order-paper .table-wrap{overflow-x:auto;margin:18px 0}
+.order-paper table{margin:0;width:100%;border-collapse:collapse;min-width:510px;white-space:normal}
+.order-paper th,.order-paper td{font-size:15px;line-height:1.5;text-align:left;vertical-align:top;padding:12px;border-bottom:1px solid var(--line)}
+.order-paper th{background:#eee6db;color:var(--ink)}
+.order-paper td{background:#ffffffb0}
+.order-paper aside{border-top:1px solid var(--line);margin-top:32px}
+.order-paper aside ul{padding-left:20px}
+.order-paper aside li{margin:9px 0}
+.order-paper .refs{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:15px}
+@media(max-width:650px){main .order-paper{padding:0 20px 40px}.order-paper .table-wrap table{min-width:0}.order-paper table thead{display:none}.order-paper table,.order-paper tbody,.order-paper tr,.order-paper td{display:block;width:100%}.order-paper tr{margin:14px 0;border:1px solid var(--line);border-radius:10px;overflow:hidden}.order-paper td{display:grid;grid-template-columns:37% 1fr;gap:10px;padding:9px 12px;overflow-wrap:anywhere}.order-paper td:before{content:attr(data-label);font-weight:600}.order-paper td:last-child{border-bottom:0}}
+</style>
+<script defer src="/assets/measure-v1.js?v=89f3d116"></script>
+<link rel="stylesheet" href="/assets/buyer-tools-v1.css?v=7656184"><link rel="stylesheet" href="/assets/pearl26.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts29/dm-sans-normal.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts29/bodoni-moda-normal.woff2"><link rel="stylesheet" href="/assets/type29.css"><link rel="stylesheet" href="/assets/wide32.css"><link rel="alternate" type="application/rss+xml" title="Sample and production notes" href="https://vanyaheart.com/blog/feed.xml"><meta name="google" content="notranslate">
+<link rel="stylesheet" href="/assets/foundation-language.css">
+<link rel="stylesheet" href="/assets/store-language.css?v=store2">
+<link rel="stylesheet" href="/assets/reader-language.css?v=site3">
+<script defer data-section="guide-16" data-view="reader" src="/assets/guide-language.js?v=1"></script>
+<link rel="alternate" hreflang="en" href="https://vanyaheart.com/blog/split-cosmetics-moq-across-shades/">
+<link rel="alternate" hreflang="x-default" href="https://vanyaheart.com/blog/split-cosmetics-moq-across-shades/">
+<link rel="alternate" hreflang="id" href="https://vanyaheart.com/id/blog/split-cosmetics-moq-across-shades/">
+<link rel="alternate" hreflang="es" href="https://vanyaheart.com/es/blog/split-cosmetics-moq-across-shades/">
+<link rel="alternate" hreflang="fr" href="https://vanyaheart.com/fr/blog/split-cosmetics-moq-across-shades/">
+<link rel="alternate" hreflang="ar" href="https://vanyaheart.com/ar/blog/split-cosmetics-moq-across-shades/">
+<link rel="alternate" hreflang="ja" href="https://vanyaheart.com/ja/blog/split-cosmetics-moq-across-shades/">
+<link rel="alternate" hreflang="ko" href="https://vanyaheart.com/ko/blog/split-cosmetics-moq-across-shades/">
+<link rel="alternate" hreflang="ru" href="https://vanyaheart.com/ru/blog/split-cosmetics-moq-across-shades/">
+<link rel="alternate" hreflang="vi" href="https://vanyaheart.com/vi/blog/split-cosmetics-moq-across-shades/">
+<link rel="alternate" hreflang="th" href="https://vanyaheart.com/th/blog/split-cosmetics-moq-across-shades/">
+<link rel="alternate" hreflang="it" href="https://vanyaheart.com/it/blog/split-cosmetics-moq-across-shades/">
+<link rel="alternate" hreflang="nl" href="https://vanyaheart.com/nl/blog/split-cosmetics-moq-across-shades/">
+<link rel="alternate" hreflang="tr" href="https://vanyaheart.com/tr/blog/split-cosmetics-moq-across-shades/">
+<link rel="alternate" hreflang="hi" href="https://vanyaheart.com/hi/blog/split-cosmetics-moq-across-shades/">
+<link rel="alternate" hreflang="ms" href="https://vanyaheart.com/ms/blog/split-cosmetics-moq-across-shades/">
+<link rel="alternate" hreflang="pl" href="https://vanyaheart.com/pl/blog/split-cosmetics-moq-across-shades/">
+<link rel="alternate" hreflang="fa" href="https://vanyaheart.com/fa/blog/split-cosmetics-moq-across-shades/">
+<link rel="alternate" hreflang="he" href="https://vanyaheart.com/he/blog/split-cosmetics-moq-across-shades/">
+<link rel="alternate" hreflang="tl" href="https://vanyaheart.com/tl/blog/split-cosmetics-moq-across-shades/">
+<link rel="alternate" hreflang="sv" href="https://vanyaheart.com/sv/blog/split-cosmetics-moq-across-shades/">
+<link rel="alternate" hreflang="bn" href="https://vanyaheart.com/bn/blog/split-cosmetics-moq-across-shades/">
+<link rel="alternate" hreflang="uk" href="https://vanyaheart.com/uk/blog/split-cosmetics-moq-across-shades/">
+<link rel="alternate" hreflang="ro" href="https://vanyaheart.com/ro/blog/split-cosmetics-moq-across-shades/">
+<link rel="alternate" hreflang="el" href="https://vanyaheart.com/el/blog/split-cosmetics-moq-across-shades/">
+<link rel="alternate" hreflang="da" href="https://vanyaheart.com/da/blog/split-cosmetics-moq-across-shades/">
+<link rel="alternate" hreflang="cs" href="https://vanyaheart.com/cs/blog/split-cosmetics-moq-across-shades/">
+<link rel="alternate" hreflang="fi" href="https://vanyaheart.com/fi/blog/split-cosmetics-moq-across-shades/">
+<link rel="alternate" hreflang="no" href="https://vanyaheart.com/no/blog/split-cosmetics-moq-across-shades/">
+<link rel="alternate" hreflang="hu" href="https://vanyaheart.com/hu/blog/split-cosmetics-moq-across-shades/">
+<link rel="alternate" hreflang="ta" href="https://vanyaheart.com/ta/blog/split-cosmetics-moq-across-shades/">
+<link rel="alternate" hreflang="ur" href="https://vanyaheart.com/ur/blog/split-cosmetics-moq-across-shades/">
+<link rel="alternate" hreflang="sw" href="https://vanyaheart.com/sw/blog/split-cosmetics-moq-across-shades/">
+<link rel="alternate" hreflang="bg" href="https://vanyaheart.com/bg/blog/split-cosmetics-moq-across-shades/">
+<link rel="alternate" hreflang="sk" href="https://vanyaheart.com/sk/blog/split-cosmetics-moq-across-shades/">
+<link rel="alternate" hreflang="hr" href="https://vanyaheart.com/hr/blog/split-cosmetics-moq-across-shades/">
+<link rel="alternate" hreflang="sr" href="https://vanyaheart.com/sr/blog/split-cosmetics-moq-across-shades/">
+<link rel="alternate" hreflang="af" href="https://vanyaheart.com/af/blog/split-cosmetics-moq-across-shades/">
+<link rel="alternate" hreflang="ca" href="https://vanyaheart.com/ca/blog/split-cosmetics-moq-across-shades/">
+<link rel="alternate" hreflang="lt" href="https://vanyaheart.com/lt/blog/split-cosmetics-moq-across-shades/">
+<link rel="alternate" hreflang="lv" href="https://vanyaheart.com/lv/blog/split-cosmetics-moq-across-shades/">
+<link rel="alternate" hreflang="sl" href="https://vanyaheart.com/sl/blog/split-cosmetics-moq-across-shades/">
+<link rel="alternate" hreflang="et" href="https://vanyaheart.com/et/blog/split-cosmetics-moq-across-shades/">
+<link rel="alternate" hreflang="az" href="https://vanyaheart.com/az/blog/split-cosmetics-moq-across-shades/">
+<link rel="alternate" hreflang="fr-CA" href="https://vanyaheart.com/fr/blog/split-cosmetics-moq-across-shades/">
+<link rel="alternate" hreflang="zh-CN" href="https://www.vanyaheart.cn/blog/split-cosmetics-moq-across-shades/">
+<link href="/assets/guide-library.css?v=1" rel="stylesheet"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Mohu rozdělit objednávku kosmetiky do několika odstínů, abych splnil MOQ?","description":"Mohu rozdělit objednávku kosmetiky do několika odstínů, abych splnil MOQ?","mainEntityOfPage":"https://vanyaheart.com/cs/blog/split-cosmetics-moq-across-shades/","url":"https://vanyaheart.com/cs/blog/split-cosmetics-moq-across-shades/","inLanguage":"cs","author":{"@type":"Organization","name":"Vanya Heart","url":"https://vanyaheart.com/"},"publisher":{"@type":"Organization","name":"Vanya Heart","url":"https://vanyaheart.com/"},"datePublished":"2026-12-23T09:40:15+08:00","dateModified":"2026-12-25T00:02:25+08:00","isPartOf":{"@type":"CollectionPage","name":"Nákup kosmetiky a technické příručky","url":"https://vanyaheart.com/cs/blog/"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"item":"https://vanyaheart.com/cs/","name":"Domů"},{"@type":"ListItem","position":2,"item":"https://vanyaheart.com/cs/blog/","name":"Nákup kosmetiky a technické příručky"},{"@type":"ListItem","position":3,"item":"https://vanyaheart.com/cs/blog/split-cosmetics-moq-across-shades/","name":"Mohu rozdělit objednávku kosmetiky do několika odstínů, abych splnil MOQ?"}]}</script></head>
+<body>
+<header class="site"><div class="bar">
+  <a class="logo" href="/cs/" data-store-path="/">Vanya <span>Heart</span></a>
+  <nav class="main"><a href="/cs/" data-store-path="/">Domů</a><a href="/cs/products/" data-store-path="/products/">Produkty</a><a href="/cs/customize/" data-store-path="/customize/">Kosmetická laboratoř</a><a href="/cs/formulation/" data-store-path="/formulation/">Vývoj receptury</a><a href="/cs/process/" data-store-path="/process/">Výrobní proces</a><a href="/cs/compliance/" data-store-path="/compliance/">Dodržování předpisů</a><a href="/cs/about/" data-store-path="/about/">Informace o nás</a><a href="/cs/blog/">Nákup kosmetiky a technické příručky</a><a href="/cs/contact/" data-store-path="/contact/">Kontakt</a></nav><button class="foundation-language" type="button" aria-haspopup="dialog" aria-controls="language-picker" translate="no" hidden aria-label="Jazyk · Čeština">
+  <i aria-hidden="true"></i><span>Čeština</span><abbr>CS</abbr>
+</button>
+<details class="pl-menu"><summary>Navigační menu</summary><nav aria-label="Mobil"><a href="/cs/" data-store-path="/">Domů</a><a href="/cs/products/" data-store-path="/products/">Produkty</a><a href="/cs/customize/" data-store-path="/customize/">Kosmetická laboratoř</a><a href="/cs/formulation/" data-store-path="/formulation/">Vývoj receptury</a><a href="/cs/process/" data-store-path="/process/">Výrobní proces</a><a href="/cs/compliance/" data-store-path="/compliance/">Dodržování předpisů</a><a href="/cs/about/" data-store-path="/about/">Informace o nás</a><a href="/cs/blog/">Nákup kosmetiky a technické příručky</a><a href="/cs/contact/" data-store-path="/contact/">Kontakt</a></nav></details>
+  <a class="btn" href="/cs/design/" data-store-path="/design/">Přizpůsobte si produkt</a>
+</div></header>
+
+<main><div class="order-paper">
+<div class="crumb"><a href="/cs/" data-store-path="/">Domů</a> / <a href="/cs/blog/#buyer-questions">Nákup kosmetiky a technické příručky</a> / Minimální objednávky, ceny a rozpočty</div>
+<article><h1>Mohu rozdělit objednávku kosmetiky do několika odstínů, abych splnil MOQ?</h1>
+<p>U Vanya Heart 1000 rtěnek, balených podkladových bází nebo kompletních polštářků pokrývá jeden odstín zvoleného produktu. Každý další odstín potřebuje svých 1000 jednotek. Lesk na rty začíná na 1000 tubách. Zašlete přesná množství na odstín a získejte písemné potvrzení, než budete smíšenou objednávku považovat za proveditelnou.</p>
+<p>Pro uvedení lesku na trh <a href="/cs/products/lipgloss/#first-run" data-store-path="/products/lipgloss/">zkontrolujte minimum pro každý odstín lesku na rty</a>. Cenová nabídka pro 1000 odpovídajících zkumavek může stále vyžadovat samostatné náklady na plnění a nastavení pro každou barvu.</p>
+<h2>Než si koupíte zkumavky, položte rozdělení barvy na papír</h2>
+<p>Zakladatel má dostatečný rozpočet na 2000 produktů na rty. Chce 1200 růží a 800 třešní. U rtěnky je příděl třešní kratší o 200. Její možnosti zahrnují objednání 1 200 plus 1000 nebo změnu směsi na 1000 od každé. Pokud chce místo toho lesk na rty, továrna musí zvlášť přezkoumat navrhované množství odstínu.</p>
+<p>Dejte Vanya Heart preferované rozdělení a záložní. V písemné odpovědi by mělo být uvedeno, kolik plněných produktů každé barvy cena zahrnuje a zda je zahrnut nepoužitý obal.</p>
+<h2>Dejte každému odstínu základů fyzikální standard</h2>
+<p>U každého odstínu si uložte podepsaný odkaz a odpovídající revizi vzorce. Srovnejte referenční a nový vzorek na stejném povrchu, pokrývající stejné plochy se stejným množstvím. Prohlédněte si oba pod dohodnutým světlem. Simulace denního světla pod D65 pomáhá továrně opakovat srovnání. Pokud prodejce používá teplé osvětlení displeje, zkontrolujte toto nastavení zvlášť.</p>
+<p>Zaznamenejte čerstvý vzhled a výsledek po stanovené době schnutí. Větší pokrytí může skrýt větší část pozadí a ovlivnit vnímanou hloubku. Před změnou směru pigmentu požádejte laboratoř, aby zkontrolovala pokrytí spolu s podtónem. Na záznamu odstínu a šarže spojte rozhodnutí o barvě s identifikátorem šarže nebo vzorku. Samotné jméno jako Natural Beige dává novému recenzentovi velmi málo práce. · <a href="/assets/shade-batch-record.csv">odstín a záznam šarže</a></p>
+<h2>Může několik barev použít stejný tiskový cyklus?</h2>
+<p>Řekněme, že tiskárna nabízí jednu dávku 3 000 pouzder se společným logem. U tří odstínů rtěnek objednaných po 1000 ks si můžete vyžádat samostatné spodní štítky. Pokud názvy odstínů jdou přímo na pouzdro, zjistěte počet výtisků pro každý název. Jediný nátisk loga ponechá tyto rozdíly nevyřešené.</p>
+<h2>Přečtěte si název odstínu z pozice, kterou vidí nakupující</h2>
+<p>Prototypy postavte do určeného zásobníku. Stín tištěný pod základnou může být pro osobu, která regál zásobuje, jasný a pro zákazníka neviditelný. Položte je ploché stejně, pokud budou dodávány v online balíčku. Otestujte štítek na skutečném zakřiveném povrchu a zkontrolujte, kde se jeho hrana nachází vzhledem ke švům a pohyblivým částem.</p>
+<p>Požádejte o sdílené kresby a informace o proměnných odstínech jako samostatné nátisky. Zkontrolujte pravopis, číslo odstínu a čárový kód se stejným seznamem, který byl použit pro vyplňování. Pokud se nejprve vytiskne běžný vzor a odstín se přidá později, zeptejte se, kdo štítek aplikuje a jak jsou smíchané barvy odděleny. Porovnání obalů vám pomůže ocenit to proti samostatnému dekorovanému běhu pro každý odstín. · <a href="/cs/buyer-tools/#packaging" data-store-path="/buyer-tools/">srovnání balení</a></p>
+<h2>Snižuje sdílení základny minimum?</h2>
+<p>Zeptejte se továrny, které operace lze sdílet a kde se barvy stávají samostatnými šaržemi. Nebarvená základna může být běžná, zatímco úprava pigmentu, čištění, identifikace a vyplňování stále probíhají samostatně. Pro plánování použijte množství přijaté pro každý hotový odstín. Návrh, který šetří čas vývoje na základně, může usnadnit projekt bez změny jediného výrobního minima. Na podepsané nabídce si vyžádejte schválenou alokaci v jednotkách.</p>
+<p>Pokud vás prodejce požádá o výměnu jednoho odstínu za jiný po tisku, zkontrolujte, zda design komponenty již identifikuje odstín. Objednávka může být schopna absorbovat změnu etikety snadněji než přetisk dekorovaných krabic. Před souhlasem s výměnou se zeptejte na cenu.</p>
+<h2>Jaké načasování platí pro jednotlivé barevné varianty?</h2>
+<p>Spusťte kalendář vzorků, když Vanya Heart potvrdí referenci. Zaznamenejte každé rozhodnutí o odstínu jednotlivě. Pokud laboratoř připravuje více než jednu verzi, zeptejte se, která může být přezkoumána společně a jak dlouho může trvat vynikající barva. Zahrňte tranzit k osobě, která podepisuje fyzický standard.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Produkt</th>
+<th>Startovní pořadí</th>
+<th>První laboratorní vzorek</th>
+<th>Hromadná výroba</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Product"><a href="/cs/products/lipgloss/" data-store-path="/products/lipgloss/">Lesk na rty</a></td>
+<td data-label="Starting order">1000 zkumavek v jednom odstínu, potvrďte jakékoli rozdělení</td>
+<td data-label="First lab sample">5–7 pracovních dnů</td>
+<td data-label="Bulk production">20–25 dní</td>
+</tr>
+<tr>
+<td data-label="Product"><a href="/cs/products/lipstick/" data-store-path="/products/lipstick/">Rtěnka</a></td>
+<td data-label="Starting order">1000 rtěnek na odstín</td>
+<td data-label="First lab sample">7–10 pracovních dnů</td>
+<td data-label="Bulk production">25–30 dní</td>
+</tr>
+<tr>
+<td data-label="Product"><a href="/cs/products/cushion/" data-store-path="/products/cushion/">Polštářkový make-up</a></td>
+<td data-label="Starting order">1000 kompletních výlisků na odstín, náhradní náplně zvlášť</td>
+<td data-label="First lab sample">10–15 pracovních dnů</td>
+<td data-label="Bulk production">30–40 dní</td>
+</tr>
+</tbody>
+</table></div>
+<p>Hromadné odhady předpokládají schválení, požadované kontroly, dostupnost komponent a potvrzenou kapacitu. Zeptejte se, kolik barev bude běhat ve stejném okně. Násobení odhadu počtem odstínů je nespolehlivé, protože některé práce se mohou překrývat, zatímco jiné fáze vyžadují samostatný čas linky.</p>
+<p>Schválit množství hůlky, stěrače a tištěné trubice. Zkontrolujte kód odrážky, malého písmene a odstínu společně.</p>
+<p><a href="/assets/cosmetics-moq-comparison.csv">Stáhněte si srovnávací pracovní list kosmetiky MOQ (CSV)</a></p>
+<h2>Co když bude schválena pouze jedna barva?</h2>
+<p>Zeptejte se, jak dlouho může továrna udržovat komponenty dostupné, zatímco se rozhodujete. Pokud druhý odstín potřebuje další kolo, zvolte, zda chcete ponechat první nebo požádat o dva termíny odeslání. Zahrňte náklady na druhou expedici a dobu, po kterou bude každá barva chybět z plného displeje.</p>
+<p>Pro Cushion make-up, počítejte hotový kompakt jako prodejnou položku. Nákupem dalších vložek pro první barvu nesnížíte počet kompletních kompaktů, které potřebujete pro druhou barvu.</p>
+<blockquote>
+<p>Dokážete posoudit 1200 růžových a 800 třešňových trubiček lesku se stejným aplikátorem? Pokud tato alokace není k dispozici, cena za každou 1000. Minima výplně a tisku prosím ukažte zvlášť a potvrďte množství každého odstínu na objednávce.</p>
+</blockquote>
+<p>Zkontrolujte konečnou fakturu podle tohoto barevného seznamu. Celkový řádek s nápisem „2,000 různých“ ponechává nejdůležitější rozhodnutí o nákupu otevřené.</p>
+<p><a href="/cs/contact/?category=lipgloss#quick-contact" data-store-path="/contact/">Odešlete preferovanou alokaci a druhou možnost, pojmenujte každou barvu a množství.</a></p>
+</article>
+<p>Vanya Heart · Aktualizováno <time datetime="2026-12-25">2026-12-25</time></p>
+<aside><h2>Související dotazy kupujících</h2><ul><li><a href="/cs/blog/liquid-foundation-moq-per-shade/">Minimální objednávka pro každý odstín tekutého make-upu</a></li><li><a href="/cs/blog/private-label-lip-gloss-colours-packaging/">Barvy a obaly lesku na rty na míru</a></li></ul>
+<nav class="refs" aria-label="Produktové a objednávkové zdroje"><a href="/cs/products/lipgloss/" data-store-path="/products/lipgloss/">Specifikace lesku na rty</a><a href="/cs/buyer-tools/shade-moq/" data-store-path="/buyer-tools/shade-moq/">Plánovač odstínů MOQ</a><a href="/cs/sample-room/" data-store-path="/sample-room/">Vzorová místnost</a><a href="/cs/compliance/" data-store-path="/compliance/">Tržní dokumenty</a><a href="/cs/contact/#quick-contact" data-store-path="/contact/">Vanya Heart · Kontaktujte nás</a></nav>
+</aside></div></main>
+<footer class="site"><div class="wrap"><div class="bar">
+  <div>
+    <b>Vanya Heart</b><br>
+    Vanya Heart (Guangdong) International Trading Co., Ltd.<br>
+    Guangdong, Čína · chao@vanyaheart.com · +86-131-4939-2728
+  </div>
+  <div>
+    <a href="/cs/products/" data-store-path="/products/">Produkty</a> · <a href="/cs/formulation/" data-store-path="/formulation/">Vývoj receptury</a> ·
+    <a href="/cs/process/" data-store-path="/process/">Výrobní proces</a> · <a href="/cs/compliance/" data-store-path="/compliance/">Dodržování předpisů</a><br>
+    <a href="/cs/about/" data-store-path="/about/">Informace o nás</a> · <a href="/cs/blog/">Nákup kosmetiky a technické příručky</a> ·
+    <a href="/cs/faq/" data-store-path="/faq/">Často kladené otázky</a> · <a href="/cs/glossary/" data-store-path="/glossary/">Glosář</a> ·
+    <a href="/cs/contact/" data-store-path="/contact/">Kontakt</a>
+  </div>
+</div></div></footer>
+<dialog id="language-picker" translate="no" aria-labelledby="language-title">
+  <div class="language-heading">
+    <h2 id="language-title">Jazyk</h2>
+    <button type="button" aria-label="Zavřít">×</button>
+  </div>
+  <input type="search" placeholder="Hledat jazyky" aria-label="Hledat jazyky" autocomplete="off" dir="auto">
+  <div class="language-options"></div>
+  <p role="status" hidden></p>
+</dialog>
+</body>
+</html>
